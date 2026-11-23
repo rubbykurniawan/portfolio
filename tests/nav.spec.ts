@@ -1,0 +1,54 @@
+import { test, expect } from '@playwright/test';
+
+test('skip link muncul saat fokus', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: /lompat ke konten/i });
+  await expect(skip).toBeVisible();
+});
+
+test('drawer mobile bisa dibuka, ditutup dengan Esc, dan fokus kembali', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const toggle = page.locator('.nav-toggle');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toHaveAccessibleName(/buka menu/i);
+
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(toggle).toHaveAccessibleName(/tutup menu/i);
+  await expect(page.locator('html')).toHaveCSS('overflow', 'hidden');
+
+  await page.keyboard.press('Escape');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toBeFocused();
+  await expect(page.locator('html')).not.toHaveCSS('overflow', 'hidden');
+});
+
+test('drawer mobile bisa ditutup lewat scrim', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const toggle = page.locator('.nav-toggle');
+  await toggle.click();
+  await page.locator('.nav-scrim').click({ position: { x: 10, y: 10 } });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('scroll spy menandai section aktif', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#projects').scrollIntoViewIfNeeded();
+  await expect(page.getByRole('link', { name: 'Proyek' })).toHaveAttribute(
+    'aria-current',
+    'location',
+  );
+});
+
+test('semua tautan nav punya target', async ({ page }) => {
+  await page.goto('/');
+  const broken = await page.$$eval('.nav__link', (links) =>
+    links
+      .map((a) => a.getAttribute('href') ?? '')
+      .filter((h) => h.startsWith('#') && !document.querySelector(h)),
+  );
+  expect(broken).toEqual([]);
+});

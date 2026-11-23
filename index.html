@@ -5,6 +5,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rubby Kurniawan - Portfolio</title>
+    <meta name="description" content="Senior Backend Engineer dengan 5 tahun pengalaman membangun sistem logistik, pricing, dan inventory dengan Golang, Ruby on Rails, dan PostgreSQL." />
+    <link rel="canonical" href="https://rubbykurniawan.dev/" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0B0F14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rubby Kurniawan - Senior Backend Engineer" />
+    <meta property="og:description" content="Golang & Ruby on Rails. Sistem logistik, pricing, dan inventory yang dipakai harian." />
+    <meta property="og:image" content="https://rubbykurniawan.dev/assets/img/og-image.png" />
+    <meta property="og:url" content="https://rubbykurniawan.dev/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Rubby Kurniawan",
+      "jobTitle": "Senior Backend Engineer",
+      "url": "https://rubbykurniawan.dev/",
+      "sameAs": [
+        "https://www.linkedin.com/in/rubby-kurniawan-85b739155",
+        "https://github.com/rubbykurniawan",
+        "https://www.instagram.com/rubby_kurniawan_/"
+      ]
+    }
+    </script>
     <script>
       (() => {
         const s = localStorage.getItem('rk-theme');
@@ -20,56 +45,32 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="assets/css/tokens.css">
     <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components.css">
 </head>
 
 <body>
-    <!-- Loading Screen -->
-    <div id="loading-screen" class="loading-screen">
-        <div class="loader-container">
-            <div class="loader"></div>
-            <div class="loader-text">Loading Portfolio...</div>
+    <a class="skip-link" href="#main">Lompat ke konten</a>
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="#home">Rubby Kurniawan</a>
+            <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Buka menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="site-menu" class="nav-sheet" aria-label="Navigasi utama">
+                <ul class="nav__list">
+                    <li><a class="nav__link" href="#home">Beranda</a></li>
+                    <li><a class="nav__link" href="#experience">Pengalaman</a></li>
+                    <li><a class="nav__link" href="#education">Pendidikan</a></li>
+                    <li><a class="nav__link" href="#tech-stack">Teknologi</a></li>
+                    <li><a class="nav__link" href="#projects">Proyek</a></li>
+                    <li><a class="nav__link" href="#contact">Kontak</a></li>
+                    <li><button class="theme-toggle" data-theme-toggle aria-pressed="true" aria-label="Ganti ke mode terang"><i class="fas fa-sun" aria-hidden="true"></i></button></li>
+                </ul>
+            </nav>
+            <div class="nav-scrim" hidden></div>
         </div>
-    </div>
-
-    <!-- Scroll Progress Indicator -->
-    <div class="scroll-progress-bar"></div>
-
-    <!-- Floating Action Buttons -->
-    <div class="floating-actions">
-        <button class="fab-btn scroll-to-top" title="Back to Top">
-            <i class="fas fa-arrow-up"></i>
-        </button>
-    </div>
-
-    <!-- Background Effects -->
-    <div class="bg-animated">
-        <div class="bg-circle circle1"></div>
-        <div class="bg-circle circle2"></div>
-        <div class="bg-circle circle3"></div>
-    </div>
-
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="navbar-brand">Rubby Kurniawan</div>
-        <button class="mobile-menu-btn">
-            <i class="fas fa-bars"></i>
-        </button>
-        <ul class="navbar-nav">
-            <li><a href="#home" class="nav-link">Home</a></li>
-            <li><a href="#experience" class="nav-link">Experience</a></li>
-            <li><a href="#education" class="nav-link">Education</a></li>
-            <li><a href="#tech-stack" class="nav-link">Tech Stack</a></li>
-            <li><a href="#projects" class="nav-link">Projects</a></li>
-            <li><a href="#contact" class="nav-link">Contact</a></li>
-            <li><a href="#feedback" class="nav-link">Feedback</a></li>
-            <li>
-                <button class="theme-toggle" data-theme-toggle aria-pressed="true" aria-label="Ganti ke mode terang">
-                    <i class="fas fa-sun" aria-hidden="true"></i>
-                </button>
-            </li>
-        </ul>
-    </nav>
-
+    </header>
+    <main id="main">
     <!-- Home Section -->
     <section id="home">
         <!-- Enhanced Animated Background with Particles -->
@@ -686,29 +687,18 @@
     </div>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <h3>Rubby Kurniawan</h3>
-                <p>Backend Developer | Golang & Ruby on Rails</p>
-                <div class="footer-social">
-                    <a href="mailto:rubbyk21@gmail.com" class="social-link">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/rubby-kurniawan-85b739155" class="social-link">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="https://www.instagram.com/rubby_kurniawan_/" class="social-link">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="https://github.com/" class="social-link">
-                        <i class="fab fa-github"></i>
-                    </a>
-                </div>
-                <p class="footer-credits">&copy; 2025 Rubby Kurniawan. All Rights Reserved.</p>
-            </div>
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <a class="brand" href="#home">Rubby Kurniawan</a>
+            <p>Backend Engineer · © <span id="year"></span> Rubby Kurniawan.</p>
+            <ul class="contact-links">
+                <li><a href="https://www.linkedin.com/in/rubby-kurniawan-85b739155" rel="me">LinkedIn</a></li>
+                <li><a href="https://github.com/rubbykurniawan" rel="me">GitHub</a></li>
+                <li><a href="https://www.instagram.com/rubby_kurniawan_/" rel="me">Instagram</a></li>
+            </ul>
         </div>
     </footer>
+</main>
 
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
