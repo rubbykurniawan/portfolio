@@ -30,7 +30,13 @@ test('drawer mobile bisa ditutup lewat scrim', async ({ page }) => {
   await page.goto('/');
   const toggle = page.locator('.nav-toggle');
   await toggle.click();
-  await page.locator('.nav-scrim').click({ position: { x: 10, y: 10 } });
+
+  // Scrim harus menutupi seluruh viewport, bukan hanya strip header.
+  const scrim = page.locator('.nav-scrim');
+  const box = await scrim.boundingBox();
+  expect(box?.height).toBeGreaterThanOrEqual(800);
+
+  await scrim.click({ position: { x: 10, y: 400 } });
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
 

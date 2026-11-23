@@ -1,9 +1,12 @@
 import { initTheme } from './theme.js';
 import { initNav } from './nav.js';
+import { initGallery } from './gallery.js';
+import { initReveal, initCounters, initCopyEmail, initYear } from './motion.js';
 
 initTheme();
 initNav();
-
-// Perbarui tahun di footer (pindah ke motion.js di Task 8).
-const yearEl = document.querySelector('#year');
-if (yearEl) yearEl.textContent = new Date().getFullYear().toString();
+initGallery();
+initReveal();
+initCounters();
+initCopyEmail();
+initYear();

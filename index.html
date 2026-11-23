@@ -36,13 +36,10 @@
         const d = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         const r = document.documentElement;
         r.dataset.theme = d ? 'dark' : 'light';
-        r.classList.toggle('dark', d);
         r.style.colorScheme = d ? 'dark' : 'light';
+        r.classList.add('js');
       })();
     </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
-    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="assets/css/tokens.css">
     <link rel="stylesheet" href="assets/css/base.css">
     <link rel="stylesheet" href="assets/css/components.css">
@@ -54,9 +51,6 @@
     <header class="site-header">
         <div class="container site-header__inner">
             <a class="brand" href="#home">Rubby Kurniawan</a>
-            <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Buka menu">
-                <span></span><span></span><span></span>
-            </button>
             <nav id="site-menu" class="nav-sheet" aria-label="Navigasi utama">
                 <ul class="nav__list">
                     <li><a class="nav__link" href="#home">Beranda</a></li>
@@ -65,12 +59,25 @@
                     <li><a class="nav__link" href="#tech-stack">Teknologi</a></li>
                     <li><a class="nav__link" href="#projects">Proyek</a></li>
                     <li><a class="nav__link" href="#contact">Kontak</a></li>
-                    <li><button class="theme-toggle" data-theme-toggle aria-pressed="true" aria-label="Ganti ke mode terang"><i class="fas fa-sun" aria-hidden="true"></i></button></li>
                 </ul>
             </nav>
-            <div class="nav-scrim" hidden></div>
+            <div class="header-actions">
+                <button class="theme-toggle" data-theme-toggle aria-pressed="true" aria-label="Ganti ke mode terang">
+                    <svg data-icon="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                        <g class="icon-sun" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="4.2"></circle>
+                            <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"></path>
+                        </g>
+                        <path class="icon-moon" d="M20 14.4A8.3 8.3 0 0 1 9.6 4 8.5 8.5 0 1 0 20 14.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                    </svg>
+                </button>
+                <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Buka menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
     </header>
+    <div class="nav-scrim" hidden></div>
     <main id="main">
     <!-- Home Section -->
     <section id="home" class="hero">
@@ -106,13 +113,13 @@
     <!-- Experience Section -->
         <section id="experience" class="section">
         <div class="container">
-            <header class="section__head">
+            <header class="section__head" data-reveal>
                 <p class="eyebrow">Pengalaman</p>
                 <h2 class="section__title">Membangun sistem yang dipakai setiap hari</h2>
                 <p class="section__lead">Fokus pada backend yang andal: API, integrasi, dan data.</p>
             </header>
-            <ol class="timeline" data-reveal>
-                <li class="timeline__item">
+            <ol class="timeline">
+                <li class="timeline__item" data-reveal>
                     <p class="timeline__meta">2021 — sekarang</p>
                     <div class="timeline__body">
                         <h3 class="timeline__role">Senior Backend Engineer</h3>
@@ -124,7 +131,7 @@
                         </ul>
                     </div>
                 </li>
-                <li class="timeline__item">
+                <li class="timeline__item" data-reveal>
                     <p class="timeline__meta">2020 — 2021</p>
                     <div class="timeline__body">
                         <h3 class="timeline__role">Backend Developer — Travel Haji &amp; Umrah</h3>
@@ -143,13 +150,13 @@
 
     <section id="education" class="section">
         <div class="container">
-            <header class="section__head">
+            <header class="section__head" data-reveal>
                 <p class="eyebrow">Pendidikan</p>
                 <h2 class="section__title">Dasar saya dibangun di kampus ilmu</h2>
                 <p class="section__lead">Sarjana Teknik Informasi · 2016–2023 · Langlangbuana University.</p>
             </header>
-            <ul class="timeline" data-reveal>
-                <li class="timeline__item">
+            <ul class="timeline">
+                <li class="timeline__item" data-reveal>
                     <p class="timeline__meta">2016 — 2023</p>
                     <div class="timeline__body">
                         <h3 class="timeline__role">Sarjana (Bachelor of Information Technology)</h3>
@@ -163,13 +170,13 @@
 
     <section id="tech-stack" class="section">
         <div class="container">
-            <header class="section__head">
+            <header class="section__head" data-reveal>
                 <p class="eyebrow">Teknologi</p>
                 <h2 class="section__title">Toolbelt yang saya pegang</h2>
                 <p class="section__lead">Bermodal bahasa, framework, dan data — tanpa klaim tanpa bukti.</p>
             </header>
-            <div class="stack-grid" data-reveal>
-                <div class="stack-group">
+            <div class="stack-grid">
+                <div class="stack-group" data-reveal>
                     <h3 class="stack-group__title">Bahasa</h3>
                     <ul class="stack-list">
                         <li class="stack-item"><span class="stack-glyph">G</span><span>Go</span></li>
@@ -178,7 +185,7 @@
                         <li class="stack-item"><span class="stack-glyph">J</span><span>JavaScript</span></li>
                     </ul>
                 </div>
-                <div class="stack-group">
+                <div class="stack-group" data-reveal>
                     <h3 class="stack-group__title">Framework</h3>
                     <ul class="stack-list">
                         <li class="stack-item"><span class="stack-glyph">R</span><span>Ruby on Rails</span></li>
@@ -187,7 +194,7 @@
                         <li class="stack-item"><span class="stack-glyph">J</span><span>jQuery</span></li>
                     </ul>
                 </div>
-                <div class="stack-group">
+                <div class="stack-group" data-reveal>
                     <h3 class="stack-group__title">Data &amp; Infrastruktur</h3>
                     <ul class="stack-list">
                         <li class="stack-item"><span class="stack-glyph">M</span><span>MySQL</span></li>
@@ -197,7 +204,7 @@
                         <li class="stack-item"><span class="stack-glyph">L</span><span>Linux</span></li>
                     </ul>
                 </div>
-                <div class="stack-group">
+                <div class="stack-group" data-reveal>
                     <h3 class="stack-group__title">Web &amp; API</h3>
                     <ul class="stack-list">
                         <li class="stack-item"><span class="stack-glyph">H</span><span>HTML5</span></li>
@@ -212,19 +219,19 @@
 
     <section id="projects" class="section">
         <div class="container">
-            <header class="section__head">
+            <header class="section__head" data-reveal>
                 <p class="eyebrow">Proyek</p>
                 <h2 class="section__title">Belajar beda terjadi pada studi kasus</h2>
                 <p class="section__lead">Selalu cari deskripsi yang cocok dengan screenshot — teks sering berbeda dari skor sebelumnya.</p>
             </header>
-            <div class="projects-grid" data-reveal>
+            <div class="projects-grid">
                 <a class="project-card project-card--link" href="#project-ara" data-project-trigger="ara" aria-haspopup="dialog">
                     <picture>
                             <source type="image/avif" srcset="assets/img/projects/ara-cover-640.avif 640w, assets/img/projects/ara-cover-1024.avif 1024w, assets/img/projects/ara-cover-1600.avif 1600w" sizes="(min-width: 768px) 50vw, 100vw">
                             <source type="image/webp" srcset="assets/img/projects/ara-cover-640.webp 640w, assets/img/projects/ara-cover-1024.webp 1024w, assets/img/projects/ara-cover-1600.webp 1600w" sizes="(min-width: 768px) 50vw, 100vw">
                             <img src="assets/img/projects/ara-cover-640.jpg" width="1024" height="640" alt="Modul ARA — Tangkapan layar CMS" loading="lazy" decoding="async">
                         </picture>
-                    <div class="project-card__body">
+                    <div class="project-card__body" data-reveal>
                         <p class="project-card__meta">2024 · Backend</p>
                         <h3 class="project-card__title">Automation Route Assignments (ARA) - (Core Module)</h3>
                         <p class="project-card__summary">Membangun sistem pengaturan jadwal pembelian di CMS serta penjadwalan otomatis yang terintegrasi dengan aplikasi mobile. Dukungan dengan auto loading suggestion berdasarkan request tanggal pengiriman terdekat, total berat (Kg) &amp; Volume (m3) pesanan dari setiap toko.</p>
@@ -245,7 +252,7 @@
                             <source type="image/webp" srcset="assets/img/projects/stock-card-cover-640.webp 640w, assets/img/projects/stock-card-cover-1024.webp 1024w, assets/img/projects/stock-card-cover-1600.webp 1600w" sizes="(min-width: 768px) 50vw, 100vw">
                             <img src="assets/img/projects/stock-card-cover-640.jpg" width="1024" height="640" alt="Stock Card — Tangkapan layar tabel stok" loading="lazy" decoding="async">
                         </picture>
-                    <div class="project-card__body">
+                    <div class="project-card__body" data-reveal>
                         <p class="project-card__meta">2023 · Backend</p>
                         <h3 class="project-card__title">Stock Card &amp; Auto recalculate Hpp</h3>
                         <p class="project-card__summary">Modul yang terintegrasi dengan seluruh trigger transaksi pada CMS, mobile, dan scheduler. Dengan recording perpindahan stok serta recalculate HPP sebagai basis harga jual yang terintegrasi dengan modul pricing.</p>
@@ -267,7 +274,7 @@
                             <source type="image/webp" srcset="assets/img/projects/pricing-cover-640.webp 640w, assets/img/projects/pricing-cover-1024.webp 1024w, assets/img/projects/pricing-cover-1600.webp 1600w" sizes="(min-width: 768px) 50vw, 100vw">
                             <img src="assets/img/projects/pricing-cover-640.jpg" width="1024" height="640" alt="Pricing — Tangkapan layar tabel pricing" loading="lazy" decoding="async">
                         </picture>
-                    <div class="project-card__body">
+                    <div class="project-card__body" data-reveal>
                         <p class="project-card__meta">2023 · Backend</p>
                         <h3 class="project-card__title">Pricing</h3>
                         <p class="project-card__summary">Modul pricing dengan tabel kampanye serta koneksi ke API Gateway autentikasi dan rate limiting — jadi terlihat transparan di UI dokumen.</p>
@@ -288,7 +295,7 @@
                             <source type="image/webp" srcset="assets/img/projects/bpm-cover-640.webp 640w, assets/img/projects/bpm-cover-1024.webp 1024w, assets/img/projects/bpm-cover-1600.webp 1600w" sizes="(min-width: 768px) 50vw, 100vw">
                             <img src="assets/img/projects/bpm-cover-640.jpg" width="1024" height="640" alt="BPM — Tangkapan layar dashboard promotor" loading="lazy" decoding="async">
                         </picture>
-                    <div class="project-card__body">
+                    <div class="project-card__body" data-reveal>
                         <p class="project-card__meta">2022 · Backend</p>
                         <h3 class="project-card__title">Brand Promotor Marketing (BPM)</h3>
                         <p class="project-card__summary">CMS berbasis Web dan Mobile yang saling terintegrasi, dikembangkan menggunakan Ruby on Rails dan Golang dengan PostgreSQL sebagai database utama. Sistem ini dipakai oleh tim sampai sekarang.</p>
@@ -316,6 +323,7 @@
                 <div class="contact-panel__actions">
                     <a class="btn btn--primary" href="mailto:rubbyk21@gmail.com?subject=Peran%20Senior%20Backend">Email saya</a>
                     <button class="btn btn--ghost" id="copy-email" data-email="rubbyk21@gmail.com">Salin email</button>
+                    <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
                 </div>
                 <ul class="contact-links">
                     <li><a href="https://www.linkedin.com/in/rubby-kurniawan-85b739155" rel="me">LinkedIn</a></li>
@@ -444,12 +452,7 @@
 </main>
 
     <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-    <script src="scripts.js"></script>
     <script type="module" src="assets/js/main.js"></script>
-    <!-- <script>
-        
-    </script> -->
 </body>
 
 </html>

@@ -64,6 +64,11 @@ ol {
   padding: 0;
 }
 
+dl,
+dd {
+  margin: 0;
+}
+
 ul[class],
 ol[class] {
   list-style: none;
@@ -173,6 +178,31 @@ section {
   }
 }
 
+/* ------------------------------------------------------------------
+   Reveal — hanya aktif bila JS aktif (html.js), supaya konten tetap
+   terlihat ketika JavaScript dimatikan.
+   ------------------------------------------------------------------ */
+
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+html.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media print {
   body {
     background: #fff;
@@ -184,5 +214,10 @@ section {
   .floating-actions,
   .scroll-progress-bar {
     display: none !important;
+  }
+
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
   }
 }

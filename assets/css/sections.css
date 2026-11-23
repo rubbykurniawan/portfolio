@@ -34,6 +34,26 @@
   color: var(--color-muted);
 }
 
+.section__head {
+  margin-bottom: var(--space-6);
+}
+
+/* ------------------------------------------------------------------
+   Teknologi — grid kelompok
+   ------------------------------------------------------------------ */
+
+.stack-grid {
+  display: grid;
+  gap: 0;
+}
+
+@media (min-width: 900px) {
+  .stack-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-8);
+  }
+}
+
 .stack-group {
   padding: var(--space-5) 0;
   border-top: 1px solid var(--color-border);
@@ -98,8 +118,19 @@
   border-top: 1px solid var(--color-border);
 }
 
+.timeline__body {
+  min-width: 0;
+}
+
 .timeline__item--single {
   grid-template-columns: 1fr;
+}
+
+@media (max-width: 640px) {
+  .timeline__item {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
 }
 
 .timeline__meta {
@@ -134,7 +165,13 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: var(--space-7);
+  padding: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .contact-panel {
+    padding: var(--space-7);
+  }
 }
 
 .contact-panel__actions {
@@ -145,7 +182,9 @@
 
 .contact-links {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-4);
+  margin-top: var(--space-5);
 }
 
 .contact-links a {
@@ -178,6 +217,10 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+}
+
+.hero__eyebrow {
+  margin-bottom: var(--space-4);
 }
 
 .hero__title {

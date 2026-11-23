@@ -4,7 +4,6 @@ const media = window.matchMedia('(prefers-color-scheme: dark)');
 function apply(theme) {
   const root = document.documentElement;
   root.dataset.theme = theme;
-  root.classList.toggle('dark', theme === 'dark'); // kompatibilitas sampai Task 8
   root.style.colorScheme = theme;
 
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
@@ -13,12 +12,20 @@ function apply(theme) {
       'aria-label',
       theme === 'dark' ? 'Ganti ke mode terang' : 'Ganti ke mode gelap',
     );
+    const icon = btn.querySelector('svg[data-icon]');
+    if (icon) icon.dataset.icon = theme === 'dark' ? 'moon' : 'sun';
   });
 }
 
 export function initTheme() {
   const stored = localStorage.getItem(KEY);
-  apply(stored === 'light' || stored === 'dark' ? stored : media.matches ? 'dark' : 'light');
+  apply(
+    stored === 'light' || stored === 'dark'
+      ? stored
+      : media.matches
+        ? 'dark'
+        : 'light',
+  );
 
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {

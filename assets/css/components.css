@@ -56,6 +56,12 @@
   background: var(--color-surface-2);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -64,6 +70,9 @@
   height: 40px;
   border-radius: var(--radius-sm);
   color: var(--color-muted);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
 .theme-toggle:hover {
@@ -71,15 +80,25 @@
   background: var(--color-surface-2);
 }
 
-.theme-toggle i {
-  font-size: 1rem;
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
 }
 
-.nav-toggle {
+/* Ikon matahari/bulan inline — tanpa CDN pihak ketiga. */
+.theme-toggle .icon-moon {
   display: none;
 }
 
-.nav-scrim {
+:root[data-theme='dark'] .theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme='dark'] .theme-toggle .icon-moon {
+  display: block;
+}
+
+.nav-toggle {
   display: none;
 }
 
@@ -87,8 +106,7 @@
   display: none;
 }
 
-.nav-sheet .nav__link,
-.nav-sheet .theme-toggle {
+.nav-sheet .nav__link {
   min-height: 44px;
 }
 
@@ -186,39 +204,11 @@
 }
 
 /* ------------------------------------------------------------------
-   Panel kontak
+   Panel kontak lived di sections.css (bagian halaman).
    ------------------------------------------------------------------ */
 
-.contact-panel {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-7);
-}
-
-.contact-panel__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.contact-links {
-  display: flex;
-  gap: var(--space-4);
-  margin-top: var(--space-5);
-}
-
-.contact-links a {
-  color: var(--color-accent);
-}
-
-.contact-links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 /* ------------------------------------------------------------------
-   Tombol salin email (aktif Task 8)
+   Tombol salin email
    ------------------------------------------------------------------ */
 
 #copy-email.btn--ghost {
@@ -236,6 +226,12 @@
     position: relative;
   }
 
+  /* Tombol header (tema + X) tetap di atas drawer saat terbuka. */
+  .header-actions {
+    position: relative;
+    z-index: 60;
+  }
+
   /* Agar tombol X tetap klik saat drawer terbuka (budget Safari: Task 2). */
   .site-header:has(.nav-sheet.is-open) {
     z-index: 60;
@@ -249,6 +245,9 @@
     width: min(88vw, 360px);
     height: 100dvh;
     display: none;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
     transition: transform var(--dur-base) var(--ease-out);
     background: var(--color-surface);
     border-left: 1px solid var(--color-border);
@@ -305,33 +304,26 @@
     gap: var(--space-2);
     margin-top: calc(var(--nav-h) + var(--space-6));
   }
+}
 
-  .nav-scrim {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    z-index: 45;
-    display: none;
-    transition: opacity var(--dur-base) var(--ease-out);
-  }
+/* Scrim menutupi seluruh viewport (berada di level body, bukan di dalam
+   header yang memakai backdrop-filter). */
+.nav-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: none;
+  background: rgba(0, 0, 0, 0.55);
+}
 
-  .nav-sheet.is-open + .nav-scrim {
-    display: block;
-  }
-
-  .nav-scrim[hidden] {
-    display: none;
-  }
+.nav-scrim:not([hidden]) {
+  display: block;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .nav-sheet,
   .nav-toggle span {
     transition: none;
-  }
-
-  .nav-scrim[hidden] {
-    display: none;
   }
 }
 
@@ -341,40 +333,47 @@
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--space-5);
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .project-card {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--color-border);
-  padding-top: var(--space-4);
   gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
 
-.project-card__cover {
-  flex: 1 0 180px;
-  display: flex;
-  border-radius: var(--radius-md);
+.project-card:hover,
+.project-card:focus-visible {
+  border-color: var(--color-accent);
+}
+
+.project-card picture {
+  display: block;
   overflow: hidden;
-  background: var(--color-surface-2);
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  aspect-ratio: 16 / 10;
 }
 
-.project-card__cover picture {
-  display: contents;
-}
-
-.project-card__cover img {
-  flex: 1 0 0;
+.project-card picture img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform var(--dur-base) var(--ease-out);
 }
 
-.project-card__cover:hover img {
+.project-card:hover picture img {
   transform: scale(1.02);
 }
 
