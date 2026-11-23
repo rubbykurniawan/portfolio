@@ -2749,3 +2749,45 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* Google Form Section */
+        #feedback {
+            background-color: rgba(79, 70, 229, 0.03);
+        }
+
+        .google-form-container {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        html.dark .google-form-container {
+            background: rgba(31, 41, 55, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .google-form-container iframe {
+            border-radius: 12px;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .google-form-container {
+                padding: 1rem;
+            }
+
+            .google-form-container iframe {
+                height: 900px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .google-form-container iframe {
+                height: 1000px;
+            }
+        }
