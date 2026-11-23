@@ -1,16 +1,25 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rubby Kurniawan - Portfolio</title>
+    <script>
+      (() => {
+        const s = localStorage.getItem('rk-theme');
+        const d = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        const r = document.documentElement;
+        r.dataset.theme = d ? 'dark' : 'light';
+        r.classList.toggle('dark', d);
+        r.style.colorScheme = d ? 'dark' : 'light';
+      })();
+    </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
-    <!-- <style>
-
-    </style> -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
 </head>
 
 <body>
@@ -54,8 +63,8 @@
             <li><a href="#contact" class="nav-link">Contact</a></li>
             <li><a href="#feedback" class="nav-link">Feedback</a></li>
             <li>
-                <button id="theme-toggle" class="theme-toggle">
-                    <i class="fas fa-sun"></i>
+                <button class="theme-toggle" data-theme-toggle aria-pressed="true" aria-label="Ganti ke mode terang">
+                    <i class="fas fa-sun" aria-hidden="true"></i>
                 </button>
             </li>
         </ul>
@@ -704,6 +713,7 @@
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
     <script src="scripts.js"></script>
+    <script type="module" src="assets/js/main.js"></script>
     <!-- <script>
         
     </script> -->

@@ -1,26 +1,4 @@
-        /* Variables */
-        :root {
-            --primary-color: #4f46e5;
-            --secondary-color: #ec4899;
-            --text-color: #374151;
-            --bg-color: #f9fafb;
-            --card-bg: #ffffff;
-            --nav-bg: rgba(255, 255, 255, 0.9);
-            --border-color: #e5e7eb;
-            --transition: all 0.3s ease;
-            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            --gradient: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-        }
-
-        /* Dark mode */
-        html.dark {
-            --text-color: #e5e7eb;
-            --bg-color: #111827;
-            --card-bg: #1f2937;
-            --nav-bg: rgba(31, 41, 55, 0.9);
-            --border-color: #374151;
-            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
+        /* Variabel warna, tipografi, dan spacing dipindahkan ke assets/css/tokens.css */
 
         /* Base Styles */
         * {
@@ -229,7 +207,6 @@
         section {
             min-height: 100vh;
             padding: 100px 2rem 2rem;
-            transition: var(--transition);
             position: relative;
             z-index: 1;
             scroll-margin-top: 80px;
@@ -248,25 +225,6 @@
 
         h1 {
             font-size: 2.5rem;
-        }
-
-        h2 {
-            font-size: 2rem;
-            position: relative;
-            display: inline-block;
-            margin-bottom: 2.5rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        h2::after {
-            content: '';
-            position: absolute;
-            width: 60%;
-            height: 3px;
-            background: var(--gradient);
-            bottom: -10px;
-            left: 0;
         }
 
         p {

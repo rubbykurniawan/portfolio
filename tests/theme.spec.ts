@@ -1,0 +1,52 @@
+import { test, expect } from '@playwright/test';
+import { contrastRatio } from './helpers';
+
+async function readTokens(page) {
+  return page.evaluate(() => {
+    const s = getComputedStyle(document.documentElement);
+    const get = (n: string) => s.getPropertyValue(n).trim();
+    return {
+      bg: get('--color-bg'),
+      text: get('--color-text'),
+      accent: get('--color-accent'),
+      onAccent: get('--color-on-accent'),
+      muted: get('--color-muted'),
+    };
+  });
+}
+
+test('token kontras memenuhi AA di dark', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('rk-theme', 'dark'));
+  await page.goto('/');
+  const t = await readTokens(page);
+  expect(contrastRatio(t.accent, t.bg)).toBeGreaterThanOrEqual(4.5);
+  expect(contrastRatio(t.text, t.bg)).toBeGreaterThanOrEqual(4.5);
+  expect(contrastRatio(t.muted, t.bg)).toBeGreaterThanOrEqual(4.5);
+  expect(contrastRatio(t.onAccent, t.accent)).toBeGreaterThanOrEqual(4.5);
+});
+
+test('token kontras memenuhi AA di light', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('rk-theme', 'light'));
+  await page.goto('/');
+  const t = await readTokens(page);
+  expect(contrastRatio(t.accent, t.bg)).toBeGreaterThanOrEqual(4.5);
+  expect(contrastRatio(t.text, t.bg)).toBeGreaterThanOrEqual(4.5);
+  expect(contrastRatio(t.onAccent, t.accent)).toBeGreaterThanOrEqual(4.5);
+});
+
+test('theme mengikuti sistem dan tersimpan setelah reload', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+  await page.getByRole('button', { name: /ganti ke mode/i }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('tipografi memakai Plus Jakarta Sans', async ({ page }) => {
+  await page.goto('/');
+  const family = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
+  expect(family).toContain('Plus Jakarta Sans');
+});

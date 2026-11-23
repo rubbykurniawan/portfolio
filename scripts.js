@@ -9,9 +9,6 @@ document.addEventListener('DOMContentLoaded', function() {
             // Set initial active navigation
             updateActiveNavigation();
 
-            // Set initial theme icon
-            updateThemeIcon();
-
             // Initialize scroll progress bar
             initScrollProgress();
 
@@ -186,22 +183,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
 
-        // Theme Toggler
-        document.getElementById('theme-toggle')?.addEventListener('click', function() {
-            document.documentElement.classList.toggle('dark');
-            updateThemeIcon();
-        });
-        
-        // Update theme icon based on current mode
-        function updateThemeIcon() {
-            const icon = document.querySelector('#theme-toggle i');
-            if (!icon) return;
-            if (document.documentElement.classList.contains('dark')) {
-                icon.className = 'fas fa-sun';
-            } else {
-                icon.className = 'fas fa-moon';
-            }
-        }
+        // Theme Toggler dipindahkan ke assets/js/theme.js (satu sumber kebenaran).
 
         // Smooth Scrolling for Navigation
         document.querySelectorAll('a[href^="#"]').forEach(link => {
