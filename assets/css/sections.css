@@ -97,8 +97,8 @@
   border-radius: var(--radius-sm);
   font-size: 0.7rem;
   font-weight: 700;
-  color: var(--color-accent);
-  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  color: var(--color-glyph-text);
+  background: var(--color-glyph-bg);
 }
 
 /* ------------------------------------------------------------------
@@ -136,7 +136,7 @@
 .timeline__meta {
   font-family: var(--font-mono);
   font-size: 0.875rem;
-  color: var(--color-accent);
+  color: var(--color-muted);
 }
 
 .timeline__role {
@@ -189,10 +189,13 @@
 
 .contact-links a {
   color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
 .contact-links a:hover {
-  text-decoration: underline;
+  color: var(--color-accent-strong);
+  text-decoration: text-decoration-line-through;
   text-underline-offset: 3px;
 }
 
@@ -314,4 +317,84 @@
     grid-area: stats;
     justify-content: flex-start;
   }
+}
+
+/* ------------------------------------------------------------------
+   Timeline modern with vertical line indicator
+   ------------------------------------------------------------------ */
+
+.timeline-modern {
+  position: relative;
+  padding-left: calc(var(--space-6) * 3);
+}
+
+.timeline-modern::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--space-5) + 6px);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+.timeline__item--modern {
+  position: relative;
+  padding-left: calc(var(--space-6) + 18px);
+  margin-bottom: var(--space-6);
+}
+
+.timeline__item--modern::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(var(--space-2) + 2px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-surface);
+}
+
+.timeline__item--modern:last-child {
+  margin-bottom: 0;
+}
+
+/* ------------------------------------------------------------------
+   Stack tech items - refined styling
+   ------------------------------------------------------------------ */
+
+.stack-group {
+  margin-top: var(--space-6);
+}
+
+.stack-group:first-child {
+  margin-top: 0;
+}
+
+.stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.stack-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  background: var(--color-surface-2);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.stack-item:hover {
+  color: var(--color-text);
+  background: var(--color-surface);
+  transform: translateY(-1px);
 }

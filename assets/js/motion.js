@@ -8,47 +8,6 @@
 
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-export function initReveal() {
-  const targets = [...document.querySelectorAll('[data-reveal]')];
-  if (!targets.length) return;
-
-  const showAll = () => targets.forEach((el) => el.classList.add('is-visible'));
-
-  if (REDUCED.matches || !('IntersectionObserver' in window)) {
-    showAll();
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    },
-    { threshold: 0.05, rootMargin: '0px 0px -5% 0px' },
-  );
-
-  const isInViewport = (el) => {
-    const r = el.getBoundingClientRect();
-    return (
-      r.top < window.innerHeight - 100 &&
-      r.bottom > 100 &&
-      r.left < window.innerWidth &&
-      r.right > 0
-    );
-  };
-
-  targets.forEach((el) => {
-    if (isInViewport(el)) {
-      el.classList.add('is-visible');
-    } else {
-      observer.observe(el);
-    }
-  });
-}
-
 export function initCounters() {
   const counters = [...document.querySelectorAll('[data-count-to]')];
   if (!counters.length) return;

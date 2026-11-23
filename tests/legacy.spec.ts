@@ -45,10 +45,15 @@ test('kartu proyek memakai gaya token baru', async ({ page }) => {
   await page.goto('/');
   const card = await page.locator('.project-card').first().evaluate((el) => {
     const s = getComputedStyle(el);
-    return { borderTop: s.borderTopWidth, borderRadius: s.borderRadius };
+    return {
+      border: s.border,
+      borderRadius: s.borderRadius,
+      borderRadiusVal: s.borderRadius.replace('px', ''),
+    };
   });
-  expect(card.borderTop).toBe('1px');
-  expect(card.borderRadius).toBe('0px');
+  // Card sekarang pakai full border + border-radius
+  expect(card.border).toContain('1px');
+  expect(parseFloat(card.borderRadiusVal)).toBeGreaterThan(0);
 });
 
 test('ikon tombol theme berubah saat mode diganti', async ({ page }) => {

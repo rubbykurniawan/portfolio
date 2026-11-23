@@ -29,37 +29,43 @@
 :root[data-theme='light'] {
   color-scheme: light;
 
-  --color-bg: #fafaf9;
+  --color-bg: #f8f9fa;
   --color-surface: #ffffff;
-  --color-surface-2: #f4f4f5;
-  --color-border: #e4e4e7;
-  --color-text: #16181d;
-  --color-muted: #565e6b;
-  --color-accent: #4338ca;
-  --color-accent-strong: #3730a3;
+  --color-surface-2: #f1f3f4;
+  --color-border: #d1d5db;
+  --color-text: #171923;
+  --color-muted: #5a6268;
+  --color-accent: #3b5bdb;
+  --color-accent-strong: #2d44b8;
   --color-on-accent: #ffffff;
   --color-success: #15803d;
   --color-danger: #b91c1c;
 
-  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.06), 0 8px 24px rgb(16 24 40 / 0.06);
+  --color-glyph-bg: #e5e7eb;
+  --color-glyph-text: #1a1a1a;
+
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.04), 0 6px 16px rgb(0 0 0 / 0.05);
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --color-bg: #0b0f14;
-  --color-surface: #111721;
-  --color-surface-2: #172033;
-  --color-border: #232c3b;
-  --color-text: #e6eaf2;
-  --color-muted: #a3aec2;
-  --color-accent: #8b9bff;
-  --color-accent-strong: #6f82ff;
-  --color-on-accent: #0b0f14;
+  --color-bg: #0c0f17;
+  --color-surface: #111726;
+  --color-surface-2: #17203b;
+  --color-border: #29324a;
+  --color-text: #e4eaf3;
+  --color-muted: #8a96a8;
+  --color-accent: #6c85ff;
+  --color-accent-strong: #5a76e6;
+  --color-on-accent: #0c0f17;
   --color-success: #4ade80;
   --color-danger: #fda4af;
 
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.28);
+  --color-glyph-bg: rgba(255, 255, 255, 0.1);
+  --color-glyph-text: #e6eaf2;
+
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.5), 0 8px 24px rgb(0 0 0 / 0.3);
 }
 
 :root {
@@ -72,7 +78,7 @@
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
-  --space-5: 24px;
+  --space-5: 20px;
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
@@ -88,9 +94,9 @@
   --gutter: 24px;
   --nav-h: 56px;
 
-  --dur-fast: 150ms;
-  --dur-base: 300ms;
-  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 250ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.03, 1);
 }
 
 @media (min-width: 768px) {
