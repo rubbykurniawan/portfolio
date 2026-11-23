@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   Bagian — hero, pengalaman, teknologi, proyek.
+   Bagian — hero, pengalaman, pendidikan, teknologi, kontak.
    ------------------------------------------------------------------ */
 
 .section {
@@ -32,6 +32,116 @@
   margin-top: var(--space-2);
   max-width: 60ch;
   color: var(--color-muted);
+}
+
+.stack-group {
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.stack-group__title {
+  margin: 0 0 var(--space-3);
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.stack-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  background: var(--color-surface-2);
+}
+
+.stack-item:hover {
+  color: var(--color-text);
+}
+
+/* ------------------------------------------------------------------
+   Timeline & education
+   ------------------------------------------------------------------ */
+
+.timeline {
+  display: grid;
+  gap: 0;
+}
+
+.timeline__item {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: var(--space-5);
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.timeline__item--single {
+  grid-template-columns: 1fr;
+}
+
+.timeline__meta {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+}
+
+.timeline__role {
+  margin-bottom: var(--space-2);
+}
+
+.timeline__company {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  margin: 0 0 var(--space-3);
+}
+
+.timeline__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+/* ------------------------------------------------------------------
+   Contact
+   ------------------------------------------------------------------ */
+
+.contact-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-7);
+}
+
+.contact-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.contact-links {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.contact-links a {
+  color: var(--color-accent);
+}
+
+.contact-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ------------------------------------------------------------------
