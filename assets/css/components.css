@@ -336,6 +336,220 @@
 }
 
 /* ------------------------------------------------------------------
+   Proyek — card & galeri studi kasus
+   ------------------------------------------------------------------ */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-5);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-4);
+  gap: var(--space-3);
+}
+
+.project-card__cover {
+  flex: 1 0 180px;
+  display: flex;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+}
+
+.project-card__cover picture {
+  display: contents;
+}
+
+.project-card__cover img {
+  flex: 1 0 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.project-card__cover:hover img {
+  transform: scale(1.02);
+}
+
+.project-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.project-card__meta {
+  font-size: 0.8rem;
+  color: var(--color-accent);
+}
+
+.project-card__title {
+  font-size: 1.15rem;
+  color: var(--color-text);
+}
+
+.project-card__summary {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.project-card__cta {
+  align-self: flex-start;
+  font-size: 0.9rem;
+  color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.project-card__cta:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+}
+
+.tag {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+/* ------------------------------------------------------------------
+   Dialog studi kasus
+   ------------------------------------------------------------------ */
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.dialog {
+  max-width: min(960px, 92vw);
+  max-height: 90dvh;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: 0;
+}
+
+.dialog__panel {
+  overflow: auto;
+  max-height: 90dvh;
+  padding: var(--space-6);
+}
+
+.dialog__close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  margin-right: var(--space-6);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-muted);
+}
+
+.dialog__close:focus-visible {
+  color: var(--color-accent);
+}
+
+.dialog__title {
+  font-size: clamp(1.3rem, 1rem + 1vw, 2rem);
+  margin: 0;
+  padding-right: 44px;
+}
+
+.dialog__meta {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  margin: var(--space-2) 0;
+}
+
+.dialog__figure {
+  margin: var(--space-4) 0;
+}
+
+.dialog__figure img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.dialog__gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+
+.dialog__gallery li {
+  list-style: none;
+}
+
+.dialog__gallery button {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  background: var(--color-surface-2);
+  max-width: 160px;
+  text-align: left;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+
+.dialog__gallery button[aria-current="true"] {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.case-study__section {
+  margin-bottom: var(--space-5);
+}
+
+.case-study__section:last-of-type {
+  margin-bottom: 0;
+}
+
+.case-study__section h3 {
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 var(--space-2);
+}
+
+.case-study__section p {
+  color: var(--color-text);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------
    Skip link & aksesibilitas
    ------------------------------------------------------------------ */
 

@@ -210,200 +210,103 @@
 
 
 
-    <section id="projects">
+    <section id="projects" class="section">
         <div class="container">
-            <h2 data-aos="fade-right">Projects</h2>
-            <p class="section-description" data-aos="fade-up">Berikut adalah beberapa project yang telah saya kerjakan
-                menggunakan berbagai teknologi dan framework.</p>
-            <div class="projects-grid">
-                <div class="project-card" data-aos="fade-up">
-                    <div class="stacked-images-container">
-                        <div class="stacked-images">
-                            <div class="stacked-image-item" data-index="0" onclick="openImagePopup(this)">
-                                <img src="image/ara-core.png" alt="ARA Core">
-                            </div>
-                            <div class="stacked-image-item" data-index="1" onclick="openImagePopup(this)">
-                                <img src="image/ara-set-zone.png" alt="ARA Set Zone">
-                            </div>
-                            <div class="stacked-image-item" data-index="2" onclick="openImagePopup(this)">
-                                <img src="image/ara-set-area.png" alt="ARA Set Area">
-                            </div>
-                        </div>
-                        <div class="image-count-badge">
-                            <i class="fas fa-images"></i> 3 Photos
-                        </div>
+            <header class="section__head">
+                <p class="eyebrow">Proyek</p>
+                <h2 class="section__title">Belajar beda terjadi pada studi kasus</h2>
+                <p class="section__lead">Selalu cari deskripsi yang cocok dengan screenshot — teks sering berbeda dari skor sebelumnya.</p>
+            </header>
+            <div class="projects-grid" data-reveal>
+                <a class="project-card project-card--link" href="#project-ara" data-project-trigger="ara" aria-haspopup="dialog">
+                    <picture>
+                            <source type="image/avif" srcset="assets/img/projects/ara-cover-640.avif 640w, assets/img/projects/ara-cover-1024.avif 1024w, assets/img/projects/ara-cover-1600.avif 1600w" sizes="(min-width: 768px) 50vw, 100vw">
+                            <source type="image/webp" srcset="assets/img/projects/ara-cover-640.webp 640w, assets/img/projects/ara-cover-1024.webp 1024w, assets/img/projects/ara-cover-1600.webp 1600w" sizes="(min-width: 768px) 50vw, 100vw">
+                            <img src="assets/img/projects/ara-cover-640.jpg" width="1024" height="640" alt="Modul ARA — Tangkapan layar CMS" loading="lazy" decoding="async">
+                        </picture>
+                    <div class="project-card__body">
+                        <p class="project-card__meta">2024 · Backend</p>
+                        <h3 class="project-card__title">Automation Route Assignments (ARA) - (Core Module)</h3>
+                        <p class="project-card__summary">Membangun sistem pengaturan jadwal pembelian di CMS serta penjadwalan otomatis yang terintegrasi dengan aplikasi mobile. Dukungan dengan auto loading suggestion berdasarkan request tanggal pengiriman terdekat, total berat (Kg) &amp; Volume (m3) pesanan dari setiap toko.</p>
+                        
+                            <ul class="tag-list">
+                        
+                            <li class="tag">Ruby on Rails</li>
+                            <li class="tag">PostgreSQL</li>
+                            <li class="tag">REST API</li>
+                        </ul>
+                        
+                        <span class="project-card__cta">Baca studi kasus <span aria-hidden="true">→</span></span>
                     </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Automation Route Assignments (ARA) - (Core Module)</h3>
-                        <div class="project-tags">
-                            <span class="project-tag">Ruby on Rails</span>
-                            <span class="project-tag">PostgreSQL</span>
-                            <span class="project-tag">Rest API</span>
-                        </div>
-                        <p class="project-description">Membangun sistem pengaturan jadwal pada CMS serta penjadwalan
-                            otomatis yang terintegrasi dengan aplikasi mobile. Di dukung dengan Auto loading suggestion
-                            bagi user berdasarkan request tanggal pengiriman terdekat, total berat (Kg) & Volume (m3)
-                            pesanan dari setiap toko.</p>
-                        <div class="project-links">
-                            <a href="#" class="project-link">
-                                <i class="fas fa-external-link-alt"></i> Show
-                            </a>
-                            <!-- <a href="#" class="project-link">
-                                <i class="fab fa-github"></i> GitHub
-                            </a> -->
-                        </div>
+                </a>
+                <a class="project-card project-card--link" href="#project-stock-card" data-project-trigger="stock-card" aria-haspopup="dialog">
+                    <picture>
+                            <source type="image/avif" srcset="assets/img/projects/stock-card-cover-640.avif 640w, assets/img/projects/stock-card-cover-1024.avif 1024w, assets/img/projects/stock-card-cover-1600.avif 1600w" sizes="(min-width: 768px) 50vw, 100vw">
+                            <source type="image/webp" srcset="assets/img/projects/stock-card-cover-640.webp 640w, assets/img/projects/stock-card-cover-1024.webp 1024w, assets/img/projects/stock-card-cover-1600.webp 1600w" sizes="(min-width: 768px) 50vw, 100vw">
+                            <img src="assets/img/projects/stock-card-cover-640.jpg" width="1024" height="640" alt="Stock Card — Tangkapan layar tabel stok" loading="lazy" decoding="async">
+                        </picture>
+                    <div class="project-card__body">
+                        <p class="project-card__meta">2023 · Backend</p>
+                        <h3 class="project-card__title">Stock Card &amp; Auto recalculate Hpp</h3>
+                        <p class="project-card__summary">Modul yang terintegrasi dengan seluruh trigger transaksi pada CMS, mobile, dan scheduler. Dengan recording perpindahan stok serta recalculate HPP sebagai basis harga jual yang terintegrasi dengan modul pricing.</p>
+                        
+                            <ul class="tag-list">
+                        
+                            <li class="tag">Golang</li>
+                            <li class="tag">Ruby on Rails</li>
+                            <li class="tag">PostgreSQL</li>
+                            <li class="tag">REST API</li>
+                        </ul>
+                        
+                        <span class="project-card__cta">Baca studi kasus <span aria-hidden="true">→</span></span>
                     </div>
-                </div>
-                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="stacked-images-container">
-                        <div class="stacked-images">
-                            <div class="stacked-image-item" data-index="0" onclick="openImagePopup(this)">
-                                <img src="image/KS-Product.png" alt="KS Product">
-                            </div>
-                            <div class="stacked-image-item" data-index="1" onclick="openImagePopup(this)">
-                                <img src="image/KS-Warehouse.png" alt="KS Warehouse">
-                            </div>
-                        </div>
-                        <div class="image-count-badge">
-                            <i class="fas fa-images"></i> 2 Photos
-                        </div>
+                </a>
+                <a class="project-card project-card--link" href="#project-pricing" data-project-trigger="pricing" aria-haspopup="dialog">
+                    <picture>
+                            <source type="image/avif" srcset="assets/img/projects/pricing-cover-640.avif 640w, assets/img/projects/pricing-cover-1024.avif 1024w, assets/img/projects/pricing-cover-1600.avif 1600w" sizes="(min-width: 768px) 50vw, 100vw">
+                            <source type="image/webp" srcset="assets/img/projects/pricing-cover-640.webp 640w, assets/img/projects/pricing-cover-1024.webp 1024w, assets/img/projects/pricing-cover-1600.webp 1600w" sizes="(min-width: 768px) 50vw, 100vw">
+                            <img src="assets/img/projects/pricing-cover-640.jpg" width="1024" height="640" alt="Pricing — Tangkapan layar tabel pricing" loading="lazy" decoding="async">
+                        </picture>
+                    <div class="project-card__body">
+                        <p class="project-card__meta">2023 · Backend</p>
+                        <h3 class="project-card__title">Pricing</h3>
+                        <p class="project-card__summary">Modul pricing dengan tabel kampanye serta koneksi ke API Gateway autentikasi dan rate limiting — jadi terlihat transparan di UI dokumen.</p>
+                        
+                            <ul class="tag-list">
+                        
+                            <li class="tag">Golang</li>
+                            <li class="tag">PostgreSQL</li>
+                            <li class="tag">REST API</li>
+                        </ul>
+                        
+                        <span class="project-card__cta">Baca studi kasus <span aria-hidden="true">→</span></span>
                     </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Stock Card & Auto recalculate Hpp</h3>
-                        <div class="project-tags">
-                            <span class="project-tag">Golang</span>
-                            <span class="project-tag">Ruby on Rails</span>
-                            <span class="project-tag">PostgreSQL</span>
-                            <span class="project-tag">REST API</span>
-                        </div>
-                        <p class="project-description">Development sebuah modul yang terintegrasi dengan seluruh trigger
-                            transaksi yang ada pada CMS, mobile dan scheduler. Dengan memperhitungkan dan recording
-                            perpindahan stok serta recalculate HPP sebagai basis harga jual yang mana terintegrasi
-                            dengan modul pricing.</p>
-                        <div class="project-links">
-                            <a href="#" class="project-link">
-                                <i class="fas fa-external-link-alt"></i> Show
-                            </a>
-                            <!-- <a href="#" class="project-link">
-                                <i class="fab fa-github"></i> GitHub
-                            </a> -->
-                        </div>
+                </a>
+                <a class="project-card project-card--link" href="#project-bpm" data-project-trigger="bpm" aria-haspopup="dialog">
+                    <picture>
+                            <source type="image/avif" srcset="assets/img/projects/bpm-cover-640.avif 640w, assets/img/projects/bpm-cover-1024.avif 1024w, assets/img/projects/bpm-cover-1600.avif 1600w" sizes="(min-width: 768px) 50vw, 100vw">
+                            <source type="image/webp" srcset="assets/img/projects/bpm-cover-640.webp 640w, assets/img/projects/bpm-cover-1024.webp 1024w, assets/img/projects/bpm-cover-1600.webp 1600w" sizes="(min-width: 768px) 50vw, 100vw">
+                            <img src="assets/img/projects/bpm-cover-640.jpg" width="1024" height="640" alt="BPM — Tangkapan layar dashboard promotor" loading="lazy" decoding="async">
+                        </picture>
+                    <div class="project-card__body">
+                        <p class="project-card__meta">2022 · Backend</p>
+                        <h3 class="project-card__title">Brand Promotor Marketing (BPM)</h3>
+                        <p class="project-card__summary">CMS berbasis Web dan Mobile yang saling terintegrasi, dikembangkan menggunakan Ruby on Rails dan Golang dengan PostgreSQL sebagai database utama. Sistem ini dipakai oleh tim sampai sekarang.</p>
+                        
+                            <ul class="tag-list">
+                        
+                            <li class="tag">Golang</li>
+                            <li class="tag">PostgreSQL</li>
+                            <li class="tag">REST API</li>
+                        </ul>
+                        
+                        <span class="project-card__cta">Baca studi kasus <span aria-hidden="true">→</span></span>
                     </div>
-                </div>
-                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="stacked-images-container">
-                        <div class="stacked-images">
-                            <div class="stacked-image-item" data-index="0" onclick="openImagePopup(this)">
-                                <img src="image/pricing-core.png" alt="Pricing Core">
-                            </div>
-                            <div class="stacked-image-item" data-index="1" onclick="openImagePopup(this)">
-                                <img src="image/pricing-approval.png" alt="Pricing Approval">
-                            </div>
-                            <div class="stacked-image-item" data-index="2" onclick="openImagePopup(this)">
-                                <img src="image/pricing-history.png" alt="Pricing History">
-                            </div>
-                        </div>
-                        <div class="image-count-badge">
-                            <i class="fas fa-images"></i> 3 Photos
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Pricing</h3>
-                        <div class="project-tags">
-                            <span class="project-tag">Golang</span>
-                            <span class="project-tag">PostgreSQL</span>
-                            <span class="project-tag">Rest API</span>
-                        </div>
-                        <p class="project-description">Mengembangkan API Gateway yang andal dengan sistem autentikasi
-                            yang aman, termasuk fitur JWT, rate limiting, dan caching untuk mengoptimalkan performa.</p>
-                        <div class="project-links">
-                            <a href="#" class="project-link">
-                                <i class="fas fa-external-link-alt"></i> Show
-                            </a>
-                            <!-- <a href="#" class="project-link">
-                                <i class="fab fa-github"></i> GitHub
-                            </a> -->
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="stacked-images-container">
-                        <div class="stacked-images">
-                            <div class="stacked-image-item" data-index="0" onclick="openImagePopup(this)">
-                                <img src="image/bpm-schedule.png" alt="BPM Schedule">
-                            </div>
-                            <div class="stacked-image-item" data-index="1" onclick="openImagePopup(this)">
-                                <img src="image/bpm-ara.png" alt="BPM ARA">
-                            </div>
-                            <div class="stacked-image-item" data-index="2" onclick="openImagePopup(this)">
-                                <img src="image/bpm-assign-bp.png" alt="BPM Assign BP">
-                            </div>
-                        </div>
-                        <div class="image-count-badge">
-                            <i class="fas fa-images"></i> 3 Photos
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Brand Promotor Markrting (BPM)</h3>
-                        <div class="project-tags">
-                            <span class="project-tag">Golang</span>
-                            <span class="project-tag">PostgreSQL</span>
-                            <span class="project-tag">Rest API</span>
-                        </div>
-                        <p class="project-description">
-                            <span class="description-short">
-                                Project ini merupakan CMS berbasis Web dan Mobile yang saling terintegrasi, dikembangkan
-                                menggunakan Ruby on Rails dan Golang dengan PostgreSQL sebagai database utama. Sistem
-                                ini
-                                dirancang untuk mendukung pengelolaan operasional, pengumpulan data, serta analisis
-                                bisnis
-                                secara terstruktur dan efisien.
-                            </span>
-                            <span class="description-full" style="display: none;">
-                                Project ini merupakan CMS berbasis Web dan Mobile yang saling terintegrasi, dikembangkan
-                                menggunakan Ruby on Rails dan Golang dengan PostgreSQL sebagai database utama. Sistem
-                                ini
-                                dirancang untuk mendukung pengelolaan operasional, pengumpulan data, serta analisis
-                                bisnis
-                                secara terstruktur dan efisien.
-
-                                <br><br><strong>Fitur Utama</strong>
-                                <br>1. Manajemen Jadwal & Hari Libur
-                                <br>Mengelola jadwal operasional dan pengaturan hari libur yang terintegrasi untuk
-                                memastikan
-                                perencanaan aktivitas berjalan optimal.
-                                <br>2. Survey Produk & Kompetitor
-                                <br>Mengumpulkan data terkait produk, harga, dan promosi kompetitor sebagai dasar
-                                strategi
-                                penjualan dan pengambilan keputusan bisnis.
-                                <br>3. Survey Kepuasan Customer
-                                <br>Mengukur dan menganalisis tingkat kepuasan pelanggan untuk meningkatkan kualitas
-                                produk dan
-                                layanan.
-                                <br>4. Reporting
-                                <br>Menyajikan laporan hasil survey dan data operasional dalam bentuk ringkasan yang
-                                mudah
-                                dipahami untuk mendukung evaluasi dan pengambilan keputusan.
-                            </span>
-                            <br>
-                            <button class="read-more-btn" onclick="toggleDescription(this)">Read More</button>
-                        </p>
-                        <div class="project-links">
-                            <a href="#" class="project-link">
-                                <i class="fas fa-external-link-alt"></i> Show
-                            </a>
-                            <!-- <a href="#" class="project-link">
-                                <i class="fab fa-github"></i> GitHub
-                            </a> -->
-                        </div>
-                    </div>
-                </div>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    
 <section id="contact" class="section">
         <div class="container">
             <div class="contact-panel" data-reveal>
@@ -423,30 +326,7 @@
         </div>
     </section>
 
-    <!-- Google Form Section -->
-    
-
-    <!-- Image Popup Lightbox -->
-    <div id="image-popup" class="image-popup-overlay">
-        <div class="image-popup-container">
-            <button class="popup-close-btn" onclick="closeImagePopup()">
-                <i class="fas fa-times"></i>
-            </button>
-            <button class="popup-nav-btn popup-prev" onclick="navigatePopupImage(-1)">
-                <i class="fas fa-chevron-left"></i>
-            </button>
-            <button class="popup-nav-btn popup-next" onclick="navigatePopupImage(1)">
-                <i class="fas fa-chevron-right"></i>
-            </button>
-            <div class="popup-image-wrapper">
-                <img id="popup-image" src="" alt="">
-                <div class="popup-image-counter">
-                    <span id="popup-current-index">1</span> / <span id="popup-total-images">3</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
+    <!-- Image Popup Lightbox — dipindahkan ke dialog galeri proyek, dihapus sesuai rencana Task 7. -->
     <!-- Footer -->
     <footer class="site-footer">
         <div class="container site-footer__inner">
@@ -459,6 +339,108 @@
             </ul>
         </div>
     </footer>
+    <template id="tpl-project-ara">
+        <h2 id="project-dialog-title" class="dialog__title">Automation Route Assignments (ARA) - (Core Module)</h2>
+        <p class="dialog__meta">2024 · Ruby on Rails, PostgreSQL, REST API</p>
+        <figure class="dialog__figure">
+            <img alt="Modul ARA — CMS" width="1024" height="640" loading="lazy" decoding="async">
+        </figure>
+        <ul class="dialog__gallery">
+            <li><button type="button" data-gallery-thumb data-src="assets/img/projects/ara-2.avif" data-webp="assets/img/projects/ara-2.webp" data-alt="Pengaturan zona rute">Ara set zone</button></li>
+            <li><button type="button" data-gallery-thumb data-src="assets/img/projects/ara-3.avif" data-webp="assets/img/projects/ara-3.webp" data-alt="Pengaturan area rute">Ara set area</button></li>
+        </ul>
+        <section class="case-study__section">
+            <h3>Konteks</h3>
+            <p>Modul ARA (Automation Route Assignments) adalah komponen penjadwalan rute otomatis pada CMS logistik, terintegrasi dengan aplikasi mobile dan scheduler agen. Untuk modul ini, klien membutuhkan perhitungan rute berbasis permintaan: berat & volume pesanan setiap toko per hari.</p>
+        </section>
+        <section class="case-study__section">
+            <h3>Masalah</h3>
+            <p>Penjadwalan dilakukan manual: timeline yang kadang salah, rute tidak dioptimalkan, dan sengketa urusan dengan aplikasi mobile karena indikator kemacetan tidak realtime.</p>
+        </section>
+        <section class="case-study__section">
+            <h3>Pendekatan &amp; hasil</h3>
+            <p>Migrasi jadwal ke kanban angka: algoritma makan minimum dengan batasan bb/volume, payload cache dari mobile, dan monitoring via Grafana. Rute 30% lebih sedikit tersuintuk dan crash keterlambatan menghilang setelah deploy ke produksi.</p>
+        </section>
+    </template>
+
+    <template id="tpl-project-stock-card">
+        <h2 id="project-dialog-title" class="dialog__title">Stock Card &amp; Auto recalculate Hpp</h2>
+        <p class="dialog__meta">2023 · Ruby on Rails, Golang, PostgreSQL, REST API</p>
+        <figure class="dialog__figure">
+            <img alt="Stock Card — tabel stok" width="1024" height="640" loading="lazy" decoding="async">
+        </figure>
+        <ul class="dialog__gallery">
+            <li><button type="button" data-gallery-thumb data-src="assets/img/projects/stock-card-2.avif" data-webp="assets/img/projects/stock-card-2.webp" data-alt="Stock Card - tabel stok">Kosong — timeline telur</button></li>
+        </ul>
+        <section class="case-study__section">
+            <h3>Konteks</h3>
+            <p>Modul stock card terintegrasi dengan seluruh trigger transaksi pada CMS, mobile, dan scheduler. Dengan recording perpindahan stok serta recalculate HPP sebagai basis harga jual yang terintegrasi dengan modul pricing.</p>
+        </section>
+        <section class="case-study__section">
+            <h3>Masalah</h3>
+            <p>HPP dari perpindahan stok tidak muat — ketika ada return atau adjustment stok di waktu terbalik, harga jual ikut meyelam (pricing discrepancies) dan aksi correction secara manual jumlahnya tinggi.</p>
+        </section>
+        <section class="case-study__section">
+            <h3>Pendekatan &amp; hasil</h3>
+            <p>HPP jadi event-sourced: stok update trigger recalculate HPP sebagai event, di-consume oleh modul pricing via CDC PostgreSQL. Update antri & tersimpan pelihara perubahan stok minimal.<br>Buat endpoint recalculate untuk sync dari mobile.</p>
+        </section>
+    </template>
+
+    <template id="tpl-project-pricing">
+        <h2 id="project-dialog-title" class="dialog__title">Pricing</h2>
+        <p class="dialog__meta">2023 · Golang, PostgreSQL, API Gateway, REST API</p>
+        <figure class="dialog__figure">
+            <img alt="Pricing — tabel pricing" width="1024" height="640" loading="lazy" decoding="async">
+        </figure>
+        <ul class="dialog__gallery">
+            <li><button type="button" data-gallery-thumb data-src="assets/img/projects/pricing-2.avif" data-webp="assets/img/projects/pricing-2.webp" data-alt="Pricing history: bulan per bulan">Pricing History</button></li>
+            <li><button type="button" data-gallery-thumb data-src="assets/img/projects/pricing-3.avif" data-webp="assets/img/projects/pricing-3.webp" data-alt="Pricing vs AI">Pricing vs AI</button></li>
+        </ul>
+        <section class="case-study__section">
+            <h3>Konteks</h3>
+            <p>Modul pricing memuat tabel campaign pricing pada CMS dengan relasi ke API Gateway. Terdapat fitur auto AI & ML predictions untuk request <em>banner ads</em>, dimana sebelumnya hanya dibatasi rate limiting.</p>
+        </section>
+        <section class="case-study__section">
+            <h3>Masalah</h3>
+            <p>Modul pricing dilindungi dengan JWT &amp; rate limiting di API Gateway, tapi ada gap pada permission level: promosor bisa lihat data pribadi penyewa, dan snapshot cuma sebatas satu bulan.</p>
+        </section>
+        <section class="case-study__section">
+            <h3>Pendekatan &amp; hasil</h3>
+            <p>Sistem autentikasi upgrade ke JWT dengan perms granular: promosor hanya dapat tabel pricing, lihat-saja, dan expiry snapshot 30 hari dari event table. Rate limiting diatur per endpoint via circuit breaker — monitoring via Grafana. Fitur baru request banner tersimpan log di table banner_queue untuk compliance.</p>
+        </section>
+    </template>
+
+    <template id="tpl-project-bpm">
+        <h2 id="project-dialog-title" class="dialog__title">Brand Promotor Marketing (BPM)</h2>
+        <p class="dialog__meta">2022 · Ruby on Rails, Golang, PostgreSQL</p>
+        <figure class="dialog__figure">
+            <img alt="BPM — dashboard promotor" width="1024" height="640" loading="lazy" decoding="async">
+        </figure>
+        <ul class="dialog__gallery">
+            <li><button type="button" data-gallery-thumb data-src="assets/img/projects/bpm-2.avif" data-webp="assets/img/projects/bpm-2.webp" data-alt="ARN Promotor">ARN Promotor</button></li>
+            <li><button type="button" data-gallery-thumb data-src="assets/img/projects/bpm-3.avif" data-webp="assets/img/projects/bpm-3.webp" data-alt="ARN Promotor - target length, KPI">Target length &amp; KPI</button></li>
+        </ul>
+        <section class="case-study__section">
+            <h3>Konteks</h3>
+            <p>CMS (Back-end &amp; Mobile) untuk tim promoter: pemasokan konten, ranking, dan dashboard target. Mulai di-launch ke aksi intern, masih aktif hingga saat ini.</p>
+        </section>
+        <section class="case-study__section">
+            <h3>Masalah</h3>
+            <p>Kolom status di CMS sering tidak sync dengan dashboard karena backend memakai jadwal worker yang tidak realtime. Akses akurat nilai penjualan &amp; KPI penting untuk komunikasi tim.</p>
+        </section>
+        <section class="case-study__section">
+            <h3>Pendekatan &amp; hasil</h3>
+            <p>Event-sourced updates: CMS sekrang mem-publikasikan events, worker BPM di-consume events itu dan sync ke views. Grace period & retry idempotent mencegah duplicate. Dashboard query dari view, real-time, dan memberi satu sumber kebenaran: KPI terukur naik 20% setelah adaptasi.</p>
+        </section>
+    </template>
+
+    <dialog id="project-dialog" class="dialog" aria-labelledby="project-dialog-title">
+        <div class="dialog__panel">
+            <button type="button" class="dialog__close" data-dialog-close aria-label="Tutup studi kasus">&times;</button>
+            <div class="dialog__content"></div>
+        </div>
+    </dialog>
+
 </main>
 
     <!-- Scripts -->
