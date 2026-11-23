@@ -86,11 +86,14 @@
                 </div>
             </div>
             <figure class="hero__media">
-                <picture>
-                    <source type="image/avif" srcset="profile-photo.jpg" sizes="360px">
-                    <img class="hero__portrait" src="profile-photo.jpg" alt="Rubby Kurniawan" width="960" height="1200"
-                         fetchpriority="high" decoding="async">
-                </picture>
+    <picture>
+        <source type="image/avif" srcset="assets/img/profile-480.avif 480w, assets/img/profile-720.avif 720w, assets/img/profile-960.avif 960w" sizes="(min-width: 1024px) 380px, 60vw">
+        <source type="image/webp" srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w" sizes="(min-width: 1024px) 380px, 60vw">
+        <img class="hero__portrait" src="assets/img/profile-720.jpg"
+             srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w"
+             width="960" height="1200" alt="Rubby Kurniawan"
+             loading="eager" fetchpriority="high" decoding="async">
+    </picture>
             </figure>
             <dl class="hero__stats">
                 <div class="stat"><dt class="stat__label">Tahun pengalaman</dt><dd class="stat__value" data-count-to="5">5+</dd></div>
