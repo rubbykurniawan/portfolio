@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Loading Screen
         window.addEventListener('load', function() {
             const loadingScreen = document.getElementById('loading-screen');
+            if (!loadingScreen) return;
             setTimeout(() => {
                 loadingScreen.classList.add('hidden');
             }, 1500);
@@ -30,6 +31,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Scroll Progress Bar
         function initScrollProgress() {
             const progressBar = document.querySelector('.scroll-progress-bar');
+            if (!progressBar) return;
 
             window.addEventListener('scroll', () => {
                 const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -41,6 +43,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Floating Action Buttons
         function initFloatingButtons() {
             const scrollToTopBtn = document.querySelector('.scroll-to-top');
+            if (!scrollToTopBtn) return;
 
             window.addEventListener('scroll', () => {
                 if (window.scrollY > 300) {
@@ -61,6 +64,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Navbar scroll effect
         window.addEventListener('scroll', () => {
             const navbar = document.querySelector('.navbar');
+            if (!navbar) return;
             if (window.scrollY > 50) {
                 navbar.classList.add('scrolled');
             } else {
@@ -183,7 +187,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         // Theme Toggler
-        document.getElementById('theme-toggle').addEventListener('click', function() {
+        document.getElementById('theme-toggle')?.addEventListener('click', function() {
             document.documentElement.classList.toggle('dark');
             updateThemeIcon();
         });
@@ -191,6 +195,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Update theme icon based on current mode
         function updateThemeIcon() {
             const icon = document.querySelector('#theme-toggle i');
+            if (!icon) return;
             if (document.documentElement.classList.contains('dark')) {
                 icon.className = 'fas fa-sun';
             } else {
@@ -228,7 +233,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
         const navbarNav = document.querySelector('.navbar-nav');
         
-        mobileMenuBtn.addEventListener('click', function() {
+        mobileMenuBtn?.addEventListener('click', function() {
             navbarNav.classList.toggle('active');
             
             const icon = mobileMenuBtn.querySelector('i');
@@ -261,7 +266,8 @@ document.addEventListener('DOMContentLoaded', function() {
             link.addEventListener('click', function() {
                 if (navbarNav && navbarNav.classList.contains('active')) {
                     navbarNav.classList.remove('active');
-                    const icon = mobileMenuBtn.querySelector('i');
+                    const icon = mobileMenuBtn?.querySelector('i');
+                    if (!icon) return;
                     icon.classList.remove('fa-times');
                     icon.classList.add('fa-bars');
                 }
@@ -578,6 +584,7 @@ function openImagePopup(imageElement) {
 
 function closeImagePopup() {
     const popup = document.getElementById('image-popup');
+    if (!popup) return;
     popup.classList.remove('active');
     document.body.style.overflow = ''; // Re-enable scrolling
 }
@@ -594,6 +601,7 @@ function navigatePopupImage(direction) {
 
     // Update the popup image
     const popupImage = document.getElementById('popup-image');
+    if (!popupImage) return;
     popupImage.src = allImages[currentImageIndex].src;
     popupImage.alt = allImages[currentImageIndex].alt;
 
@@ -605,6 +613,7 @@ function updateImageCounter() {
     const currentIndexElement = document.getElementById('popup-current-index');
     const totalImagesElement = document.getElementById('popup-total-images');
 
+    if (!currentIndexElement || !totalImagesElement) return;
     currentIndexElement.textContent = currentImageIndex + 1;
     totalImagesElement.textContent = allImages.length;
 }
@@ -620,7 +629,7 @@ document.addEventListener('click', function(e) {
 // Close popup with Escape key
 document.addEventListener('keydown', function(e) {
     const popup = document.getElementById('image-popup');
-    if (popup.classList.contains('active')) {
+    if (popup?.classList.contains('active')) {
         if (e.key === 'Escape') {
             closeImagePopup();
         } else if (e.key === 'ArrowLeft') {
