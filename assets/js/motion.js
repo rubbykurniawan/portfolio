@@ -30,7 +30,23 @@ export function initReveal() {
     { threshold: 0.05, rootMargin: '0px 0px -5% 0px' },
   );
 
-  targets.forEach((el) => observer.observe(el));
+  const isInViewport = (el) => {
+    const r = el.getBoundingClientRect();
+    return (
+      r.top < window.innerHeight - 100 &&
+      r.bottom > 100 &&
+      r.left < window.innerWidth &&
+      r.right > 0
+    );
+  };
+
+  targets.forEach((el) => {
+    if (isInViewport(el)) {
+      el.classList.add('is-visible');
+    } else {
+      observer.observe(el);
+    }
+  });
 }
 
 export function initCounters() {
