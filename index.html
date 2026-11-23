@@ -46,6 +46,7 @@
     <link rel="stylesheet" href="assets/css/tokens.css">
     <link rel="stylesheet" href="assets/css/base.css">
     <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/sections.css">
 </head>
 
 <body>
@@ -72,165 +73,32 @@
     </header>
     <main id="main">
     <!-- Home Section -->
-    <section id="home">
-        <!-- Enhanced Animated Background with Particles -->
-        <div class="animated-background">
-            <div class="particle particle1"></div>
-            <div class="particle particle2"></div>
-            <div class="particle particle3"></div>
-            <div class="particle particle4"></div>
-            <div class="particle particle5"></div>
-        </div>
-
-        <!-- Floating Code Snippets Background -->
-        <div class="code-snippets-bg">
-            <div class="code-snippet">const developer = 'passionate';</div>
-            <div class="code-snippet">func BuildAwesome() {}</div>
-            <div class="code-snippet">SELECT * FROM skills;</div>
-            <div class="code-snippet">&lt;Backend /&gt;</div>
-        </div>
-
-        <div class="container home-container">
-            <div class="home-content-wrapper">
-                <!-- Left Side: Profile & Stats Combined -->
-                <div class="profile-section" data-aos="fade-right">
-                    <!-- Enhanced Profile Picture with Multiple Rings -->
-                    <div class="profile-pic-container">
-                        <div class="profile-ring-outer"></div>
-                        <div class="profile-ring-middle"></div>
-                        <div class="profile-pic-border">
-                            <img src="profile-photo.jpg" alt="Rubby Kurniawan" class="profile-pic">
-                            <div class="profile-status-badge">
-                                <span class="status-dot"></span> Available
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Enhanced Social Links -->
-                    <div class="profile-social-links">
-                        <a href="https://www.linkedin.com/in/rubby-kurniawan-85b739155" class="profile-social-link"
-                            title="LinkedIn" data-aos="zoom-in" data-aos-delay="100">
-                            <i class="fab fa-linkedin-in"></i>
-                            <span class="social-tooltip">LinkedIn</span>
-                        </a>
-                        <a href="https://github.com/" class="profile-social-link" title="GitHub" data-aos="zoom-in"
-                            data-aos-delay="200">
-                            <i class="fab fa-github"></i>
-                            <span class="social-tooltip">GitHub</span>
-                        </a>
-                        <a href="https://www.instagram.com/rubby_kurniawan_/" class="profile-social-link"
-                            title="Instagram" data-aos="zoom-in" data-aos-delay="300">
-                            <i class="fab fa-instagram"></i>
-                            <span class="social-tooltip">Instagram</span>
-                        </a>
-                    </div>
-
-                    <!-- Achievement Stats - Moved to Left -->
-                    <div class="achievement-stats-vertical" data-aos="fade-up" data-aos-delay="400">
-                        <div class="stat-card-vertical">
-                            <div class="stat-icon">
-                                <i class="fas fa-briefcase"></i>
-                            </div>
-                            <div class="stat-content">
-                                <h3 class="stat-number" data-target="5">0</h3>
-                                <p class="stat-label">Years Experience</p>
-                            </div>
-                        </div>
-                        <div class="stat-card-vertical">
-                            <div class="stat-icon">
-                                <i class="fas fa-project-diagram"></i>
-                            </div>
-                            <div class="stat-content">
-                                <h3 class="stat-number" data-target="20">0</h3>
-                                <p class="stat-label">Projects Completed</p>
-                            </div>
-                        </div>
-                        <div class="stat-card-vertical">
-                            <div class="stat-icon">
-                                <i class="fas fa-code"></i>
-                            </div>
-                            <div class="stat-content">
-                                <h3 class="stat-number" data-target="10">0</h3>
-                                <p class="stat-label">Technologies</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Right Side: Hero Content -->
-                <div class="hero-section" data-aos="fade-left">
-                    <div class="intro-text">
-                        <span class="greeting-text" id="dynamic-greeting">Hello, I'm</span>
-                        <h1 class="gradient-text">Rubby Kurniawan</h1>
-                    </div>
-
-                    <div class="typing-container">
-                        <span class="typed-text" id="profession-text"></span>
-                        <span class="cursor"></span>
-                    </div>
-
-                    <div class="hero-description-container">
-                        <p class="hero-description">
-                            <span id="description-text"></span>
-                            <span class="cursor-description"></span>
-                        </p>
-                    </div>
-
-                    <!-- Tech Stack Preview -->
-                    <div class="tech-stack-preview" data-aos="fade-up" data-aos-delay="300">
-                        <p class="tech-preview-label">Tech Stack:</p>
-                        <div class="tech-icons-row">
-                            <div class="tech-icon-item" data-aos="flip-left" data-aos-delay="400">
-                                <i class="fab fa-golang"></i>
-                                <span class="tech-icon-label">Golang</span>
-                            </div>
-                            <div class="tech-icon-item" data-aos="flip-left" data-aos-delay="450">
-                                <i class="fas fa-gem"></i>
-                                <span class="tech-icon-label">Rails</span>
-                            </div>
-                            <div class="tech-icon-item" data-aos="flip-left" data-aos-delay="500">
-                                <i class="fas fa-database"></i>
-                                <span class="tech-icon-label">PostgreSQL</span>
-                            </div>
-                            <div class="tech-icon-item" data-aos="flip-left" data-aos-delay="550">
-                                <i class="fas fa-server"></i>
-                                <span class="tech-icon-label">REST API</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Enhanced CTA Buttons -->
-                    <div class="cta-buttons">
-                        <a href="#contact" class="cta-btn primary-btn">
-                            <span class="btn-content">
-                                <i class="fas fa-envelope"></i>
-                                <span>Contact Me</span>
-                            </span>
-                            <span class="btn-shimmer"></span>
-                        </a>
-                        <a href="#projects" class="cta-btn secondary-btn">
-                            <span class="btn-content">
-                                <i class="fas fa-code"></i>
-                                <span>View Projects</span>
-                            </span>
-                            <span class="btn-shimmer"></span>
-                        </a>
-                    </div>
+    <section id="home" class="hero">
+        <div class="container hero__inner">
+            <div class="hero__copy">
+                <p class="hero__eyebrow"><span class="badge"><span class="badge__dot"></span>Tersedia untuk peran senior</span></p>
+                <h1 class="hero__title">Rubby Kurniawan</h1>
+                <p class="hero__role">Senior Backend Engineer · Golang &amp; Ruby on Rails</p>
+                <p class="hero__lead">5 tahun membangun sistem logistik, pricing, dan inventory yang dipakai harian - dari desain API sampai optimasi query PostgreSQL.</p>
+                <div class="hero__actions">
+                    <a class="btn btn--primary" href="mailto:rubbyk21@gmail.com">Email saya</a>
+                    <a class="btn btn--ghost" href="#projects">Lihat studi kasus</a>
                 </div>
             </div>
-        </div>
-
-        <!-- Enhanced Scroll Indicator -->
-        <div class="scroll-indicator">
-            <a href="#experience" class="scroll-explore-btn">
-                <span class="scroll-text">Scroll to Explore</span>
-                <span class="scroll-icon">
-                    <i class="fas fa-chevron-down"></i>
-                </span>
-            </a>
+            <figure class="hero__media">
+                <picture>
+                    <source type="image/avif" srcset="profile-photo.jpg" sizes="360px">
+                    <img class="hero__portrait" src="profile-photo.jpg" alt="Rubby Kurniawan" width="960" height="1200"
+                         fetchpriority="high" decoding="async">
+                </picture>
+            </figure>
+            <dl class="hero__stats">
+                <div class="stat"><dt class="stat__label">Tahun pengalaman</dt><dd class="stat__value" data-count-to="5">5+</dd></div>
+                <div class="stat"><dt class="stat__label">Rilis produksi</dt><dd class="stat__value" data-count-to="20">20+</dd></div>
+                <div class="stat"><dt class="stat__label">Studi kasus</dt><dd class="stat__value" data-count-to="4">4</dd></div>
+            </dl>
         </div>
     </section>
-    <!-- Home Section -->
-
 
     <!-- Experience Section -->
     <section id="experience">
