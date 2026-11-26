@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('skip link muncul saat fokus', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Tab');
-  const skip = page.getByRole('link', { name: /lompat ke konten/i });
+  const skip = page.getByRole('link', { name: /skip to content/i });
   await expect(skip).toBeVisible();
 });
 
@@ -12,11 +12,11 @@ test('drawer mobile bisa dibuka, ditutup dengan Esc, dan fokus kembali', async (
   await page.goto('/');
   const toggle = page.locator('.nav-toggle');
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await expect(toggle).toHaveAccessibleName(/buka menu/i);
+  await expect(toggle).toHaveAccessibleName(/open menu/i);
 
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  await expect(toggle).toHaveAccessibleName(/tutup menu/i);
+  await expect(toggle).toHaveAccessibleName(/close menu/i);
   await expect(page.locator('html')).toHaveCSS('overflow', 'hidden');
 
   await page.keyboard.press('Escape');
@@ -43,7 +43,7 @@ test('drawer mobile bisa ditutup lewat scrim', async ({ page }) => {
 test('scroll spy menandai section aktif', async ({ page }) => {
   await page.goto('/');
   await page.locator('#projects').scrollIntoViewIfNeeded();
-  await expect(page.getByRole('link', { name: 'Proyek' })).toHaveAttribute(
+  await expect(page.locator('.nav__link[href="#projects"]')).toHaveAttribute(
     'aria-current',
     'location',
   );

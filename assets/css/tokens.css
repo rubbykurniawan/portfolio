@@ -47,6 +47,46 @@
   --shadow-card: 0 1px 3px rgb(0 0 0 / 0.04), 0 6px 16px rgb(0 0 0 / 0.05);
 }
 
+:root[data-theme='system'] {
+  color-scheme: light dark;
+
+  --color-bg: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f3f4;
+  --color-border: #d1d5db;
+  --color-text: #171923;
+  --color-muted: #5a6268;
+  --color-accent: #3b5bdb;
+  --color-accent-strong: #2d44b8;
+  --color-on-accent: #ffffff;
+  --color-success: #15803d;
+  --color-danger: #b91c1c;
+  --color-glyph-bg: #e5e7eb;
+  --color-glyph-text: #1a1a1a;
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.04), 0 6px 16px rgb(0 0 0 / 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] {
+    color-scheme: dark;
+
+    --color-bg: #0c0f17;
+    --color-surface: #111726;
+    --color-surface-2: #17203b;
+    --color-border: #29324a;
+    --color-text: #e4eaf3;
+    --color-muted: #aab4c4;
+    --color-accent: #a5b4fc;
+    --color-accent-strong: #c7d2fe;
+    --color-on-accent: #0c0f17;
+    --color-success: #4ade80;
+    --color-danger: #fda4af;
+    --color-glyph-bg: rgb(255 255 255 / 0.1);
+    --color-glyph-text: #e6eaf2;
+    --shadow-card: 0 1px 3px rgb(0 0 0 / 0.5), 0 8px 24px rgb(0 0 0 / 0.3);
+  }
+}
+
 :root[data-theme='dark'] {
   color-scheme: dark;
 

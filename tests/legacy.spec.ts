@@ -56,22 +56,20 @@ test('kartu proyek memakai gaya token baru', async ({ page }) => {
   expect(parseFloat(card.borderRadiusVal)).toBeGreaterThan(0);
 });
 
-test('ikon tombol theme berubah saat mode diganti', async ({ page }) => {
+test('theme selector persists an explicit mode', async ({ page }) => {
   await page.goto('/');
-  const sun = await page.locator('[data-theme-toggle] svg').getAttribute('data-icon');
-  await page.locator('[data-theme-toggle]').click();
-  const moon = await page.locator('[data-theme-toggle] svg').getAttribute('data-icon');
-  expect(sun).toBe('sun');
-  expect(moon).toBe('moon');
+  const theme = page.locator('#theme-select');
+  await expect(theme).toHaveValue('system');
+  await theme.selectOption('dark');
   await page.reload();
-  expect(await page.locator('[data-theme-toggle] svg').getAttribute('data-icon')).toBe('moon');
+  await expect(theme).toHaveValue('dark');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
-test('tema gelap benar-benar mengubah warna latar halaman', async ({ page }) => {
+test('dark theme changes the page background', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
   const lightBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  await page.locator('[data-theme-toggle]').click();
-  await page.waitForTimeout(200);
-  const darkBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(lightBg).not.toBe(darkBg);
+  await page.locator('#theme-select').selectOption('dark');
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe(lightBg);
 });

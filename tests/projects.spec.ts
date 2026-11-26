@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { expectNoSeriousA11y } from './helpers';
 
-const expectedCount = 4;
+const expectedCount = 5;
 
 test('setiap kartu proyek membuka dialog studi kasus', async ({ page }) => {
   await page.goto('/');
@@ -24,21 +24,25 @@ test('dialog bisa ditutup dengan Esc dan mengembalikan fokus', async ({ page }) 
   await expect(trigger).toBeFocused();
 });
 
-test('galeri bisa dioperasikan dengan keyboard dan ganti gambar', async ({ page }) => {
+test('dialog detail memakai layout ringkas dua kolom pada layar lebar', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/#projects');
+  await page.locator('[data-project-trigger="stock"]').click();
+  const metrics = await page.locator('#project-dialog .dialog__content').evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { columns: style.gridTemplateColumns, width: element.getBoundingClientRect().width };
+  });
+  expect(metrics.columns.split(' ').length).toBe(2);
+  expect(metrics.width).toBeLessThan(800);
+});
+
+test('project details contain readable text and no unapproved media', async ({ page }) => {
   await page.goto('/');
   await page.locator('[data-project-trigger]').first().click();
-  const thumbs = page.locator('[data-gallery-thumb]');
-  expect(await thumbs.count()).toBeGreaterThan(1);
-  const mainImg = page.locator('.dialog__figure img');
-  await expect(mainImg).toHaveAttribute('src', /ara-2/);
-  await thumbs.first().focus();
-  await page.keyboard.press('Enter');
-  await expect(mainImg).toHaveAttribute('src', /ara-2/);
-  await expect(thumbs.first()).toHaveAttribute('aria-current', 'true');
-  await thumbs.nth(1).focus();
-  await page.keyboard.press('Enter');
-  await expect(mainImg).toHaveAttribute('src', /ara-3/);
-  await expect(thumbs.nth(1)).toHaveAttribute('aria-current', 'true');
+  const dialog = page.locator('#project-dialog');
+  await expect(dialog).toContainText('Stock Card & Inventory Valuation');
+  await expect(dialog.locator('img')).toHaveCount(0);
+  await expect(dialog.locator('h3')).toHaveCount(6);
 });
 
 test('kartu proyek bebas pelanggaran aksesibilitas', async ({ page }) => {
@@ -47,10 +51,8 @@ test('kartu proyek bebas pelanggaran aksesibilitas', async ({ page }) => {
   await expectNoSeriousA11y(page);
 });
 
-test('semua link proyek valid (tidak href "#")', async ({ page }) => {
+test('all project detail controls are native buttons', async ({ page }) => {
   await page.goto('/');
-  const hrefs = await page.$$eval('#projects a', (links) =>
-    links.map((a) => a.getAttribute('href') ?? ''),
-  );
-  expect(hrefs.filter((h) => h === '#')).toEqual([]);
+  await expect(page.locator('#projects [data-project-trigger]')).toHaveCount(expectedCount);
+  await expect(page.locator('#projects [data-project-trigger]').first()).toHaveJSProperty('tagName', 'BUTTON');
 });

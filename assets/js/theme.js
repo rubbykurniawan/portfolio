@@ -1,43 +1,40 @@
 const KEY = 'rk-theme';
 const media = window.matchMedia('(prefers-color-scheme: dark)');
+const choices = new Set(['system', 'light', 'dark']);
 
-function apply(theme) {
+function storedPreference() {
+  try {
+    const stored = localStorage.getItem(KEY);
+    return choices.has(stored) ? stored : 'system';
+  } catch {
+    return 'system';
+  }
+}
+
+function apply(preference) {
   const root = document.documentElement;
-  root.dataset.theme = theme;
-  root.style.colorScheme = theme;
-
-  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-    btn.setAttribute('aria-pressed', String(theme === 'dark'));
-    btn.setAttribute(
-      'aria-label',
-      theme === 'dark' ? 'Ganti ke mode terang' : 'Ganti ke mode gelap',
-    );
-    const icon = btn.querySelector('svg[data-icon]');
-    if (icon) icon.dataset.icon = theme === 'dark' ? 'moon' : 'sun';
-  });
+  root.dataset.theme = preference;
+  root.style.colorScheme = preference === 'system' ? 'light dark' : preference;
 }
 
 export function initTheme() {
-  const stored = localStorage.getItem(KEY);
-  apply(
-    stored === 'light' || stored === 'dark'
-      ? stored
-      : media.matches
-        ? 'dark'
-        : 'light',
-  );
+  const select = document.querySelector('#theme-select');
+  let preference = storedPreference();
+  if (select) select.value = preference;
+  apply(preference);
 
-  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem(KEY, next);
-      apply(next);
-    });
+  select?.addEventListener('change', () => {
+    preference = choices.has(select.value) ? select.value : 'system';
+    try {
+      if (preference === 'system') localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, preference);
+    } catch {
+      // Theme selection still applies when browser storage is unavailable.
+    }
+    apply(preference);
   });
 
-  media.addEventListener('change', (event) => {
-    if (!localStorage.getItem(KEY)) {
-      apply(event.matches ? 'dark' : 'light');
-    }
+  media.addEventListener('change', () => {
+    if (preference === 'system') apply('system');
   });
 }

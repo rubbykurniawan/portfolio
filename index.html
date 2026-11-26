@@ -1,458 +1,335 @@
-<!DOCTYPE html>
-<html lang="id" data-theme="dark">
-
+<!doctype html>
+<html lang="en" data-theme="system">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rubby Kurniawan - Portfolio</title>
-    <meta name="description" content="Senior Backend Engineer dengan 5 tahun pengalaman membangun sistem logistik, pricing, dan inventory dengan Golang, Ruby on Rails, dan PostgreSQL." />
-    <link rel="canonical" href="https://rubbykurniawan.dev/" />
-    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0B0F14" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Rubby Kurniawan - Senior Backend Engineer" />
-    <meta property="og:description" content="Golang & Ruby on Rails. Sistem logistik, pricing, dan inventory yang dipakai harian." />
-    <meta property="og:image" content="https://rubbykurniawan.dev/assets/img/og-image.png" />
-    <meta property="og:url" content="https://rubbykurniawan.dev/" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Rubby Kurniawan",
-      "jobTitle": "Senior Backend Engineer",
-      "url": "https://rubbykurniawan.dev/",
-      "sameAs": [
-        "https://www.linkedin.com/in/rubby-kurniawan-85b739155",
-        "https://github.com/rubbykurniawan",
-        "https://www.instagram.com/rubby_kurniawan_/"
-      ]
-    }
-    </script>
-    <script>
-      (() => {
-        const s = localStorage.getItem('rk-theme');
-        const d = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-        const r = document.documentElement;
-        r.dataset.theme = d ? 'dark' : 'light';
-        r.style.colorScheme = d ? 'dark' : 'light';
-        r.classList.add('js');
-      })();
-    </script>
-    <link rel="stylesheet" href="assets/css/tokens.css">
-    <link rel="stylesheet" href="assets/css/base.css">
-    <link rel="stylesheet" href="assets/css/components.css">
-    <link rel="stylesheet" href="assets/css/sections.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Rubby Kurniawan — Backend Engineer</title>
+  <meta name="description" content="Backend Engineer building reliable backend systems for retail and logistics operations with Go, Ruby on Rails, and PostgreSQL.">
+  <link rel="canonical" href="https://rubbykurniawan.netlify.app/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#f8f9fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0f17" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rubby Kurniawan — Backend Engineer">
+  <meta property="og:description" content="Backend systems for retail and logistics operations. Go, Ruby on Rails, and PostgreSQL.">
+  <meta property="og:image" content="https://rubbykurniawan.netlify.app/assets/img/og-image.png">
+  <meta property="og:url" content="https://rubbykurniawan.netlify.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Rubby Kurniawan",
+    "jobTitle": "Backend Engineer",
+    "url": "https://rubbykurniawan.netlify.app/",
+    "sameAs": [
+      "https://www.linkedin.com/in/rubby-kurniawan-85b739155",
+      "https://github.com/rubbykurniawan"
+    ]
+  }
+  </script>
+  <script>
+    (() => {
+      let preference = 'system';
+      try {
+        const stored = localStorage.getItem('rk-theme');
+        if (['system', 'light', 'dark'].includes(stored)) preference = stored;
+      } catch {}
+      document.documentElement.dataset.theme = preference;
+      document.documentElement.style.colorScheme = preference === 'system' ? 'light dark' : preference;
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
 </head>
-
 <body>
-    <a class="skip-link" href="#main">Lompat ke konten</a>
-    <header class="site-header">
-        <div class="container site-header__inner">
-            <a class="brand" href="#home">Rubby Kurniawan</a>
-            <nav id="site-menu" class="nav-sheet" aria-label="Navigasi utama">
-                <ul class="nav__list">
-                    <li><a class="nav__link" href="#home">Beranda</a></li>
-                    <li><a class="nav__link" href="#experience">Pengalaman</a></li>
-                    <li><a class="nav__link" href="#education">Pendidikan</a></li>
-                    <li><a class="nav__link" href="#tech-stack">Teknologi</a></li>
-                    <li><a class="nav__link" href="#projects">Proyek</a></li>
-                    <li><a class="nav__link" href="#contact">Kontak</a></li>
-                </ul>
-            </nav>
-            <div class="header-actions">
-                <button class="theme-toggle" data-theme-toggle aria-pressed="true" aria-label="Ganti ke mode terang">
-                    <svg data-icon="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-                        <g class="icon-sun" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                            <circle cx="12" cy="12" r="4.2"></circle>
-                            <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"></path>
-                        </g>
-                        <path class="icon-moon" d="M20 14.4A8.3 8.3 0 0 1 9.6 4 8.5 8.5 0 1 0 20 14.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
-                    </svg>
-                </button>
-                <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Buka menu">
-                    <span></span><span></span><span></span>
-                </button>
-            </div>
-        </div>
-    </header>
-    <div class="nav-scrim" hidden></div>
-    <main id="main">
-    <!-- Home Section -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#home">Rubby Kurniawan</a>
+      <nav id="site-menu" class="nav-sheet" aria-label="Main navigation">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#about">About</a></li>
+          <li><a class="nav__link" href="#experience">Experience</a></li>
+          <li><a class="nav__link" href="#projects">Projects</a></li>
+          <li><a class="nav__link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <label class="sr-only" for="theme-select">Color theme</label>
+        <select class="theme-select" id="theme-select" aria-label="Color theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-scrim" hidden></div>
+
+  <main id="main">
     <section id="home" class="hero">
-        <div class="container hero__inner">
-            <div class="hero__copy">
-                <p class="hero__eyebrow"><span class="badge"><span class="badge__dot"></span>Tersedia untuk peran senior</span></p>
-                <h1 class="hero__title">Rubby Kurniawan</h1>
-                <p class="hero__role">Senior Backend Engineer · Golang &amp; Ruby on Rails</p>
-                <p class="hero__lead">5 tahun membangun sistem logistik, pricing, dan inventory yang dipakai harian - dari desain API sampai optimasi query PostgreSQL.</p>
-                <div class="hero__actions">
-                    <a class="btn btn--primary" href="mailto:rubbyk21@gmail.com">Email saya</a>
-                    <a class="btn btn--ghost" href="#projects">Lihat studi kasus</a>
-                </div>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="hero__eyebrow"><span class="eyebrow">Backend Engineer · Indonesia</span></p>
+          <h1 class="hero__title">Rubby Kurniawan</h1>
+          <p class="hero__role">Backend Engineer</p>
+          <p class="hero__stack">Go · Ruby on Rails · PostgreSQL</p>
+          <p class="hero__lead">I build reliable backend systems for retail and logistics operations, with a focus on APIs, data integrity, and maintainable business workflows.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#projects">Explore projects</a>
+            <a class="btn btn--ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <figure class="hero__media">
+          <picture>
+            <source type="image/avif" srcset="assets/img/profile-480.avif 480w, assets/img/profile-720.avif 720w, assets/img/profile-960.avif 960w" sizes="(min-width: 1024px) 380px, 60vw">
+            <source type="image/webp" srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w" sizes="(min-width: 1024px) 380px, 60vw">
+            <img class="hero__portrait" src="assets/img/profile-720.jpg" srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w" width="960" height="1200" alt="Rubby Kurniawan" loading="eager" fetchpriority="high" decoding="async">
+          </picture>
+        </figure>
+        <dl class="hero__stats" aria-label="Professional scope">
+          <div class="stat"><dt class="stat__label">Professional experience</dt><dd class="stat__value">6+ years</dd></div>
+          <div class="stat"><dt class="stat__label">REST API endpoints</dt><dd class="stat__value">50+</dd></div>
+          <div class="stat"><dt class="stat__label">Inventory transaction types</dt><dd class="stat__value">15</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">About</p>
+          <h2 class="section__title">Engineering with business context</h2>
+          <p class="section__lead">I develop backend services for retail and logistics applications, translating operational requirements into dependable APIs and data workflows.</p>
+        </header>
+        <p class="body-copy">My work includes inventory, order fulfillment, pricing, and payment workflows. I collaborate with product, business, frontend, and mobile teams to align API contracts and validation rules, then define regression scenarios around the changes.</p>
+      </div>
+    </section>
+
+    <section id="expertise" class="section section--surface">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Expertise</p>
+          <h2 class="section__title">Reliable systems for operational workflows</h2>
+        </header>
+        <div class="expertise-grid">
+          <article class="expertise-card"><h3>Backend &amp; APIs</h3><p>REST API development, service integration, and backend workflow maintenance.</p></article>
+          <article class="expertise-card"><h3>Data integrity</h3><p>Database transactions, duplicate checks, stock processing, and query optimization.</p></article>
+          <article class="expertise-card"><h3>Business rules</h3><p>Validation across orders, promotions, credit limits, and payments.</p></article>
+          <article class="expertise-card"><h3>Modernization &amp; quality</h3><p>Contributing to Rails-to-Go migration and planning regression scenarios before release.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Experience</p>
+          <h2 class="section__title">Professional experience</h2>
+        </header>
+        <ol class="timeline">
+          <li class="timeline__item">
+            <p class="timeline__meta">Aug 2020 — Present</p>
+            <div class="timeline__body">
+              <h3 class="timeline__role">Backend Developer</h3>
+              <p class="timeline__company">PT Asia Hakarya Abadi Indonesia (aha.id)</p>
+              <ul class="timeline__list">
+                <li>Develop and maintain 50+ REST API endpoints in Go and Ruby on Rails for retail and logistics web and mobile applications.</li>
+                <li>Designed Go-based stock card processing for 15 inventory transaction types, using duplicate checks and database transactions with rollback.</li>
+                <li>Develop delivery route assignment logic using geofences, location coordinates, product volumes, and vehicle capacity.</li>
+                <li>Contribute to pricing workflows, Midtrans payment integration, and regression test planning.</li>
+              </ul>
             </div>
-            <figure class="hero__media">
-    <picture>
-        <source type="image/avif" srcset="assets/img/profile-480.avif 480w, assets/img/profile-720.avif 720w, assets/img/profile-960.avif 960w" sizes="(min-width: 1024px) 380px, 60vw">
-        <source type="image/webp" srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w" sizes="(min-width: 1024px) 380px, 60vw">
-        <img class="hero__portrait" src="assets/img/profile-720.jpg"
-             srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w"
-             width="960" height="1200" alt="Rubby Kurniawan"
-             loading="eager" fetchpriority="high" decoding="async">
-    </picture>
-            </figure>
-            <dl class="hero__stats">
-                <div class="stat"><dt class="stat__label">Tahun pengalaman</dt><dd class="stat__value" data-count-to="5">5+</dd></div>
-                <div class="stat"><dt class="stat__label">Rilis produksi</dt><dd class="stat__value" data-count-to="20">20+</dd></div>
-                <div class="stat"><dt class="stat__label">Studi kasus</dt><dd class="stat__value" data-count-to="4">4</dd></div>
-            </dl>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-        <section id="experience" class="section">
-        <div class="container">
-            <header class="section__head">
-                <p class="eyebrow">Pengalaman</p>
-                <h2 class="section__title">Membangun sistem yang dipakai setiap hari</h2>
-                <p class="section__lead">Fokus pada backend yang andal: API, integrasi, dan data.</p>
-            </header>
-            <ol class="timeline">
-                <li class="timeline__item">
-                    <p class="timeline__meta">2021 — sekarang</p>
-                    <div class="timeline__body">
-                        <h3 class="timeline__role">Senior Backend Engineer</h3>
-                        <p class="timeline__company">Perusahaan produk (NDA) · Jakarta</p>
-                        <ul class="timeline__list">
-                            <li>Merancang API dan mikroservis Golang/Rails untuk modul logistik, pricing, dan inventory.</li>
-                            <li>Mengoptimalkan query PostgreSQL/MySQL pada alur transaksi dan perhitungan stok.</li>
-                            <li>Menerapkan pipeline CI/CD dan berkolaborasi dengan tim frontend serta mobile.</li>
-                        </ul>
-                    </div>
-                </li>
-                <li class="timeline__item">
-                    <p class="timeline__meta">2020 — 2021</p>
-                    <div class="timeline__body">
-                        <h3 class="timeline__role">Backend Developer — Travel Haji &amp; Umrah</h3>
-                        <p class="timeline__company">Proyek khusus · 6 bulan</p>
-                        <ul class="timeline__list">
-                            <li>Membangun reservasi, autentikasi pengguna, dan integrasi pembayaran elektronik.</li>
-                            <li>Mengembangkan notifikasi status perjalanan untuk operasional dan jamaah.</li>
-                            <li>Menjaga konsistensi data booking lintas modul.</li>
-                        </ul>
-                    </div>
-                </li>
-            </ol>
-        </div>
-    </section>
-
-
-    <section id="education" class="section">
-        <div class="container">
-            <header class="section__head">
-                <p class="eyebrow">Pendidikan</p>
-                <h2 class="section__title">Dasar saya dibangun di kampus ilmu</h2>
-                <p class="section__lead">Sarjana Teknik Informasi · 2016–2023 · Langlangbuana University.</p>
-            </header>
-            <ul class="timeline">
-                <li class="timeline__item">
-                    <p class="timeline__meta">2016 — 2023</p>
-                    <div class="timeline__body">
-                        <h3 class="timeline__role">Sarjana (Bachelor of Information Technology)</h3>
-                        <p class="timeline__company">Langlangbuana University</p>
-                    </div>
-                </li>
-            </ul>
-        </div>
-    </section>
-
-
-    <section id="tech-stack" class="section">
-        <div class="container">
-            <header class="section__head">
-                <p class="eyebrow">Teknologi</p>
-                <h2 class="section__title">Toolbelt yang saya pegang</h2>
-                <p class="section__lead">Bermodal bahasa, framework, dan data — tanpa klaim tanpa bukti.</p>
-            </header>
-            <div class="stack-grid">
-                <div class="stack-group">
-                    <h3 class="stack-group__title">Bahasa</h3>
-                    <ul class="stack-list">
-                        <li class="stack-item"><span class="stack-glyph">G</span><span>Go</span></li>
-                        <li class="stack-item"><span class="stack-glyph">R</span><span>Ruby</span></li>
-                        <li class="stack-item"><span class="stack-glyph">S</span><span>SQL</span></li>
-                        <li class="stack-item"><span class="stack-glyph">J</span><span>JavaScript</span></li>
-                    </ul>
-                </div>
-                <div class="stack-group">
-                    <h3 class="stack-group__title">Framework</h3>
-                    <ul class="stack-list">
-                        <li class="stack-item"><span class="stack-glyph">R</span><span>Ruby on Rails</span></li>
-                        <li class="stack-item"><span class="stack-glyph">L</span><span>Laravel</span></li>
-                        <li class="stack-item"><span class="stack-glyph">P</span><span>PHP</span></li>
-                        <li class="stack-item"><span class="stack-glyph">J</span><span>jQuery</span></li>
-                    </ul>
-                </div>
-                <div class="stack-group">
-                    <h3 class="stack-group__title">Data &amp; Infrastruktur</h3>
-                    <ul class="stack-list">
-                        <li class="stack-item"><span class="stack-glyph">M</span><span>MySQL</span></li>
-                        <li class="stack-item"><span class="stack-glyph">P</span><span>PostgreSQL</span></li>
-                        <li class="stack-item"><span class="stack-glyph">D</span><span>Docker</span></li>
-                        <li class="stack-item"><span class="stack-glyph">R</span><span>Redis</span></li>
-                        <li class="stack-item"><span class="stack-glyph">L</span><span>Linux</span></li>
-                    </ul>
-                </div>
-                <div class="stack-group">
-                    <h3 class="stack-group__title">Web &amp; API</h3>
-                    <ul class="stack-list">
-                        <li class="stack-item"><span class="stack-glyph">H</span><span>HTML5</span></li>
-                        <li class="stack-item"><span class="stack-glyph">C</span><span>CSS</span></li>
-                        <li class="stack-item"><span class="stack-glyph">R</span><span>REST API</span></li>
-                        <li class="stack-item"><span class="stack-glyph">S</span><span>Socket.IO</span></li>
-                    </ul>
-                </div>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__meta">Mar 2020 — Jul 2020</p>
+            <div class="timeline__body">
+              <h3 class="timeline__role">Backend Developer</h3>
+              <p class="timeline__company">PT Kode Karya Abadi (iteacode)</p>
+              <ul class="timeline__list">
+                <li>Developed backend features for retail applications and investigated issues in existing workflows.</li>
+                <li>Optimized database queries and supported application improvements.</li>
+              </ul>
             </div>
-
-
-
-    <section id="projects" class="section">
-        <div class="container">
-            <header class="section__head">
-                <p class="eyebrow">Proyek</p>
-                <h2 class="section__title">Belajar beda terjadi pada studi kasus</h2>
-                <p class="section__lead">Selalu cari deskripsi yang cocok dengan screenshot — teks sering berbeda dari skor sebelumnya.</p>
-            </header>
-            <div class="projects-grid">
-                <a class="project-card project-card--link" href="#project-ara" data-project-trigger="ara" aria-haspopup="dialog">
-                    <picture>
-                            <source type="image/avif" srcset="assets/img/projects/ara-cover-640.avif 640w, assets/img/projects/ara-cover-1024.avif 1024w, assets/img/projects/ara-cover-1600.avif 1600w" sizes="(min-width: 768px) 50vw, 100vw">
-                            <source type="image/webp" srcset="assets/img/projects/ara-cover-640.webp 640w, assets/img/projects/ara-cover-1024.webp 1024w, assets/img/projects/ara-cover-1600.webp 1600w" sizes="(min-width: 768px) 50vw, 100vw">
-                            <img src="assets/img/projects/ara-cover-640.jpg" width="1024" height="640" alt="Modul ARA — Tangkapan layar CMS" loading="lazy" decoding="async">
-                        </picture>
-                    <div class="project-card__body">
-                        <p class="project-card__meta">2024 · Backend</p>
-                        <h3 class="project-card__title">Automation Route Assignments (ARA) - (Core Module)</h3>
-                        <p class="project-card__summary">Membangun sistem pengaturan jadwal pembelian di CMS serta penjadwalan otomatis yang terintegrasi dengan aplikasi mobile. Dukungan dengan auto loading suggestion berdasarkan request tanggal pengiriman terdekat, total berat (Kg) &amp; Volume (m3) pesanan dari setiap toko.</p>
-                        
-                            <ul class="tag-list">
-                        
-                            <li class="tag">Ruby on Rails</li>
-                            <li class="tag">PostgreSQL</li>
-                            <li class="tag">REST API</li>
-                        </ul>
-                        
-                        <span class="project-card__cta">Baca studi kasus <span aria-hidden="true">→</span></span>
-                    </div>
-                </a>
-                <a class="project-card project-card--link" href="#project-stock-card" data-project-trigger="stock-card" aria-haspopup="dialog">
-                    <picture>
-                            <source type="image/avif" srcset="assets/img/projects/stock-card-cover-640.avif 640w, assets/img/projects/stock-card-cover-1024.avif 1024w, assets/img/projects/stock-card-cover-1600.avif 1600w" sizes="(min-width: 768px) 50vw, 100vw">
-                            <source type="image/webp" srcset="assets/img/projects/stock-card-cover-640.webp 640w, assets/img/projects/stock-card-cover-1024.webp 1024w, assets/img/projects/stock-card-cover-1600.webp 1600w" sizes="(min-width: 768px) 50vw, 100vw">
-                            <img src="assets/img/projects/stock-card-cover-640.jpg" width="1024" height="640" alt="Stock Card — Tangkapan layar tabel stok" loading="lazy" decoding="async">
-                        </picture>
-                    <div class="project-card__body">
-                        <p class="project-card__meta">2023 · Backend</p>
-                        <h3 class="project-card__title">Stock Card &amp; Auto recalculate Hpp</h3>
-                        <p class="project-card__summary">Modul yang terintegrasi dengan seluruh trigger transaksi pada CMS, mobile, dan scheduler. Dengan recording perpindahan stok serta recalculate HPP sebagai basis harga jual yang terintegrasi dengan modul pricing.</p>
-                        
-                            <ul class="tag-list">
-                        
-                            <li class="tag">Golang</li>
-                            <li class="tag">Ruby on Rails</li>
-                            <li class="tag">PostgreSQL</li>
-                            <li class="tag">REST API</li>
-                        </ul>
-                        
-                        <span class="project-card__cta">Baca studi kasus <span aria-hidden="true">→</span></span>
-                    </div>
-                </a>
-                <a class="project-card project-card--link" href="#project-pricing" data-project-trigger="pricing" aria-haspopup="dialog">
-                    <picture>
-                            <source type="image/avif" srcset="assets/img/projects/pricing-cover-640.avif 640w, assets/img/projects/pricing-cover-1024.avif 1024w, assets/img/projects/pricing-cover-1600.avif 1600w" sizes="(min-width: 768px) 50vw, 100vw">
-                            <source type="image/webp" srcset="assets/img/projects/pricing-cover-640.webp 640w, assets/img/projects/pricing-cover-1024.webp 1024w, assets/img/projects/pricing-cover-1600.webp 1600w" sizes="(min-width: 768px) 50vw, 100vw">
-                            <img src="assets/img/projects/pricing-cover-640.jpg" width="1024" height="640" alt="Pricing — Tangkapan layar tabel pricing" loading="lazy" decoding="async">
-                        </picture>
-                    <div class="project-card__body">
-                        <p class="project-card__meta">2023 · Backend</p>
-                        <h3 class="project-card__title">Pricing</h3>
-                        <p class="project-card__summary">Modul pricing dengan tabel kampanye serta koneksi ke API Gateway autentikasi dan rate limiting — jadi terlihat transparan di UI dokumen.</p>
-                        
-                            <ul class="tag-list">
-                        
-                            <li class="tag">Golang</li>
-                            <li class="tag">PostgreSQL</li>
-                            <li class="tag">REST API</li>
-                        </ul>
-                        
-                        <span class="project-card__cta">Baca studi kasus <span aria-hidden="true">→</span></span>
-                    </div>
-                </a>
-                <a class="project-card project-card--link" href="#project-bpm" data-project-trigger="bpm" aria-haspopup="dialog">
-                    <picture>
-                            <source type="image/avif" srcset="assets/img/projects/bpm-cover-640.avif 640w, assets/img/projects/bpm-cover-1024.avif 1024w, assets/img/projects/bpm-cover-1600.avif 1600w" sizes="(min-width: 768px) 50vw, 100vw">
-                            <source type="image/webp" srcset="assets/img/projects/bpm-cover-640.webp 640w, assets/img/projects/bpm-cover-1024.webp 1024w, assets/img/projects/bpm-cover-1600.webp 1600w" sizes="(min-width: 768px) 50vw, 100vw">
-                            <img src="assets/img/projects/bpm-cover-640.jpg" width="1024" height="640" alt="BPM — Tangkapan layar dashboard promotor" loading="lazy" decoding="async">
-                        </picture>
-                    <div class="project-card__body">
-                        <p class="project-card__meta">2022 · Backend</p>
-                        <h3 class="project-card__title">Brand Promotor Marketing (BPM)</h3>
-                        <p class="project-card__summary">CMS berbasis Web dan Mobile yang saling terintegrasi, dikembangkan menggunakan Ruby on Rails dan Golang dengan PostgreSQL sebagai database utama. Sistem ini dipakai oleh tim sampai sekarang.</p>
-                        
-                            <ul class="tag-list">
-                        
-                            <li class="tag">Golang</li>
-                            <li class="tag">PostgreSQL</li>
-                            <li class="tag">REST API</li>
-                        </ul>
-                        
-                        <span class="project-card__cta">Baca studi kasus <span aria-hidden="true">→</span></span>
-                    </div>
-                </a>
-            </div>
+          </li>
+        </ol>
+        <div class="project-based-experience" id="project-based-experience">
+          <p class="eyebrow">Project-based experience</p>
+          <h3>Web Developer · DrevoTech</h3>
+          <p class="timeline__company">Nov 2022 — Apr 2023</p>
+          <p class="body-copy">Developed travel platform features using PHP, Laravel, and MySQL; contributed to Xendit payment integration and resolved application issues.</p>
         </div>
+      </div>
     </section>
 
-<section id="contact" class="section">
-        <div class="container">
-            <div class="contact-panel">
-                <p class="eyebrow">Kontak</p>
-                <h2 class="section__title">Ada peran yang cocok?</h2>
-                <p class="section__lead">Saya terbuka untuk posisi senior backend, terutama Golang dan Ruby on Rails.</p>
-                <div class="contact-panel__actions">
-                    <a class="btn btn--primary" href="mailto:rubbyk21@gmail.com?subject=Peran%20Senior%20Backend">Email saya</a>
-                    <button class="btn btn--ghost" id="copy-email" data-email="rubbyk21@gmail.com">Salin email</button>
-                    <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
-                </div>
-                <ul class="contact-links">
-                    <li><a href="https://www.linkedin.com/in/rubby-kurniawan-85b739155" rel="me">LinkedIn</a></li>
-                    <li><a href="https://github.com/rubbykurniawan" rel="me">GitHub</a></li>
-                    <li><a href="https://www.instagram.com/rubby_kurniawan_/" rel="me">Instagram</a></li>
-                </ul>
-            </div>
+    <section id="projects" class="section section--surface">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Selected projects</p>
+          <h2 class="section__title">Backend work across retail and logistics</h2>
+          <p class="section__lead">Selected backend contributions to inventory, route assignment, finance settings, pricing, and reporting.</p>
+        </header>
+        <div class="projects-grid">
+          <button class="project-card project-card--button" type="button" data-project-trigger="stock" aria-haspopup="dialog">
+            <span class="project-card__meta">Inventory · Data integrity</span>
+            <span class="project-card__title">Stock Card &amp; Inventory Valuation</span>
+            <span class="project-card__summary">Go-based stock processing across 15 inventory transaction types, with checks to protect data consistency.</span>
+            <span class="tag-list"><span class="tag">Go</span><span class="tag">Transactions</span><span class="tag">Inventory</span></span>
+            <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="project-card project-card--button" type="button" data-project-trigger="routes" aria-haspopup="dialog">
+            <span class="project-card__meta">Logistics · Route assignment</span>
+            <span class="project-card__title">Automated Delivery Route Assignment</span>
+            <span class="project-card__summary">Route assignment logic using delivery areas, location coordinates, product volume, and vehicle capacity.</span>
+            <span class="tag-list"><span class="tag">Geofences</span><span class="tag">Capacity rules</span><span class="tag">Logistics</span></span>
+            <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="project-card project-card--button" type="button" data-project-trigger="pricing" aria-haspopup="dialog">
+            <span class="project-card__meta">Pricing · Approval workflow</span>
+            <span class="project-card__title">Pricing &amp; Margin Approval</span>
+            <span class="project-card__summary">Pricing and margin calculations connected with submission, approval, and mobile workflow status.</span>
+            <span class="tag-list"><span class="tag">Pricing</span><span class="tag">Business rules</span><span class="tag">Mobile workflow</span></span>
+            <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="project-card project-card--button" type="button" data-project-trigger="finance" aria-haspopup="dialog">
+            <span class="project-card__meta">Payments · Finance settings</span>
+            <span class="project-card__title">Finance Settings &amp; Payment Integration</span>
+            <span class="project-card__summary">Company bank account settings aligned with account listings and bank transfer validation in the mobile workflow.</span>
+            <span class="tag-list"><span class="tag">Bank accounts</span><span class="tag">Payment validation</span><span class="tag">Mobile workflow</span></span>
+            <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="project-card project-card--button" type="button" data-project-trigger="reporting" aria-haspopup="dialog">
+            <span class="project-card__meta">Reporting · Data queries</span>
+            <span class="project-card__title">Transaction &amp; Marketing Reporting</span>
+            <span class="project-card__summary">SQL aggregation queries that apply business calculation rules to transaction and marketing reporting.</span>
+            <span class="tag-list"><span class="tag">SQL</span><span class="tag">Aggregations</span><span class="tag">Reporting rules</span></span>
+            <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
+          </button>
         </div>
+      </div>
     </section>
 
-    <!-- Image Popup Lightbox — dipindahkan ke dialog galeri proyek, dihapus sesuai rencana Task 7. -->
-    <!-- Footer -->
+    <section id="skills" class="section">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Technical skills</p>
+          <h2 class="section__title">Tools and technologies</h2>
+        </header>
+        <div class="stack-grid">
+          <div class="stack-group"><h3 class="stack-group__title">Primary stack</h3><ul class="stack-list"><li class="stack-item">Go</li><li class="stack-item">Ruby</li><li class="stack-item">Ruby on Rails</li></ul></div>
+          <div class="stack-group"><h3 class="stack-group__title">APIs &amp; services</h3><ul class="stack-list"><li class="stack-item">REST APIs</li><li class="stack-item">gRPC</li><li class="stack-item">Microservices</li></ul></div>
+          <div class="stack-group"><h3 class="stack-group__title">Data</h3><ul class="stack-list"><li class="stack-item">PostgreSQL</li><li class="stack-item">MySQL</li><li class="stack-item">Redis</li><li class="stack-item">SQL</li></ul></div>
+          <div class="stack-group"><h3 class="stack-group__title">Tools &amp; integrations</h3><ul class="stack-list"><li class="stack-item">Docker</li><li class="stack-item">Git</li><li class="stack-item">GitHub</li><li class="stack-item">Grafana</li><li class="stack-item">Midtrans</li><li class="stack-item">Xendit</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section section--surface">
+      <div class="container">
+        <header class="section__head education-card">
+          <p class="eyebrow">Education</p>
+          <h2 class="section__title">Universitas Langlangbuana</h2>
+          <p class="section__lead">Bachelor of Engineering in Informatics Engineering</p>
+          <p class="timeline__meta">2016 — 2023</p>
+        </header>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-panel">
+          <p class="eyebrow">Contact</p>
+          <h2 class="section__title">Let’s discuss backend engineering</h2>
+          <p class="section__lead">For professional opportunities and engineering conversations, reach out by email or connect on LinkedIn and GitHub.</p>
+          <div class="contact-panel__actions">
+            <a class="btn btn--primary" href="mailto:rubbyk21@gmail.com">Email me</a>
+            <button class="btn btn--ghost" id="copy-email" type="button" data-email="rubbyk21@gmail.com">Copy email</button>
+            <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
+          </div>
+          <ul class="contact-links">
+            <li><a href="https://www.linkedin.com/in/rubby-kurniawan-85b739155" rel="me">LinkedIn</a></li>
+            <li><a href="https://github.com/rubbykurniawan" rel="me">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <footer class="site-footer">
-        <div class="container site-footer__inner">
-            <a class="brand" href="#home">Rubby Kurniawan</a>
-            <p>Backend Engineer · © <span id="year"></span> Rubby Kurniawan.</p>
-            <ul class="contact-links">
-                <li><a href="https://www.linkedin.com/in/rubby-kurniawan-85b739155" rel="me">LinkedIn</a></li>
-                <li><a href="https://github.com/rubbykurniawan" rel="me">GitHub</a></li>
-                <li><a href="https://www.instagram.com/rubby_kurniawan_/" rel="me">Instagram</a></li>
-            </ul>
-        </div>
+      <div class="container site-footer__inner">
+        <a class="brand" href="#home">Rubby Kurniawan</a>
+        <p>Backend Engineer · © <span id="year"></span> Rubby Kurniawan</p>
+        <ul class="contact-links">
+          <li><a href="https://www.linkedin.com/in/rubby-kurniawan-85b739155" rel="me">LinkedIn</a></li>
+          <li><a href="https://github.com/rubbykurniawan" rel="me">GitHub</a></li>
+        </ul>
+      </div>
     </footer>
-    <template id="tpl-project-ara">
-        <h2 id="project-dialog-title" class="dialog__title">Automation Route Assignments (ARA) - (Core Module)</h2>
-        <p class="dialog__meta">2024 · Ruby on Rails, PostgreSQL, REST API</p>
-        <figure class="dialog__figure">
-            <img alt="Modul ARA — CMS" width="1024" height="640" loading="lazy" decoding="async">
-        </figure>
-        <ul class="dialog__gallery">
-            <li><button type="button" data-gallery-thumb data-src="assets/img/projects/ara-2.avif" data-webp="assets/img/projects/ara-2.webp" data-alt="Pengaturan zona rute">Ara set zone</button></li>
-            <li><button type="button" data-gallery-thumb data-src="assets/img/projects/ara-3.avif" data-webp="assets/img/projects/ara-3.webp" data-alt="Pengaturan area rute">Ara set area</button></li>
-        </ul>
-        <section class="case-study__section">
-            <h3>Konteks</h3>
-            <p>Modul ARA (Automation Route Assignments) adalah komponen penjadwalan rute otomatis pada CMS logistik, terintegrasi dengan aplikasi mobile dan scheduler agen. Untuk modul ini, klien membutuhkan perhitungan rute berbasis permintaan: berat & volume pesanan setiap toko per hari.</p>
-        </section>
-        <section class="case-study__section">
-            <h3>Masalah</h3>
-            <p>Penjadwalan dilakukan manual: timeline yang kadang salah, rute tidak dioptimalkan, dan sengketa urusan dengan aplikasi mobile karena indikator kemacetan tidak realtime.</p>
-        </section>
-        <section class="case-study__section">
-            <h3>Pendekatan &amp; hasil</h3>
-            <p>Migrasi jadwal ke kanban angka: algoritma makan minimum dengan batasan bb/volume, payload cache dari mobile, dan monitoring via Grafana. Rute 30% lebih sedikit tersuintuk dan crash keterlambatan menghilang setelah deploy ke produksi.</p>
-        </section>
-    </template>
 
-    <template id="tpl-project-stock-card">
-        <h2 id="project-dialog-title" class="dialog__title">Stock Card &amp; Auto recalculate Hpp</h2>
-        <p class="dialog__meta">2023 · Ruby on Rails, Golang, PostgreSQL, REST API</p>
-        <figure class="dialog__figure">
-            <img alt="Stock Card — tabel stok" width="1024" height="640" loading="lazy" decoding="async">
-        </figure>
-        <ul class="dialog__gallery">
-            <li><button type="button" data-gallery-thumb data-src="assets/img/projects/stock-card-2.avif" data-webp="assets/img/projects/stock-card-2.webp" data-alt="Stock Card - tabel stok">Kosong — timeline telur</button></li>
-        </ul>
-        <section class="case-study__section">
-            <h3>Konteks</h3>
-            <p>Modul stock card terintegrasi dengan seluruh trigger transaksi pada CMS, mobile, dan scheduler. Dengan recording perpindahan stok serta recalculate HPP sebagai basis harga jual yang terintegrasi dengan modul pricing.</p>
-        </section>
-        <section class="case-study__section">
-            <h3>Masalah</h3>
-            <p>HPP dari perpindahan stok tidak muat — ketika ada return atau adjustment stok di waktu terbalik, harga jual ikut meyelam (pricing discrepancies) dan aksi correction secara manual jumlahnya tinggi.</p>
-        </section>
-        <section class="case-study__section">
-            <h3>Pendekatan &amp; hasil</h3>
-            <p>HPP jadi event-sourced: stok update trigger recalculate HPP sebagai event, di-consume oleh modul pricing via CDC PostgreSQL. Update antri & tersimpan pelihara perubahan stok minimal.<br>Buat endpoint recalculate untuk sync dari mobile.</p>
-        </section>
+    <template id="tpl-project-stock">
+      <h2 id="project-dialog-title" class="dialog__title">Stock Card &amp; Inventory Valuation</h2>
+      <p class="dialog__meta">Go · Inventory processing</p>
+      <section class="case-study__section"><h3>Context</h3><p>Inventory movements are linked to source documents and cover available, reserved, on-hold, in-transit, and damaged stock.</p></section>
+      <section class="case-study__section"><h3>Challenge</h3><p>Processing 15 transaction types requires preventing duplicate records and partial updates.</p></section>
+      <section class="case-study__section"><h3>My contribution</h3><p>Designed stock card processing that tracks movements and calculates inventory balances and value.</p></section>
+      <section class="case-study__section"><h3>Approach</h3><p>Added duplicate transaction checks and database transactions with rollback.</p></section>
+      <section class="case-study__section"><h3>Outcome</h3><p>The checks and rollback mechanisms help prevent duplicate entries and partial updates.</p></section>
+      <section class="case-study__section"><h3>Technology stack</h3><p>Go. The CV does not specify the database or other project-specific technologies.</p></section>
     </template>
-
+    <template id="tpl-project-routes">
+      <h2 id="project-dialog-title" class="dialog__title">Automated Delivery Route Assignment</h2>
+      <p class="dialog__meta">Retail &amp; logistics operations</p>
+      <section class="case-study__section"><h3>Context</h3><p>Delivery schedules are organized by delivery area and planned orders for each route.</p></section>
+      <section class="case-study__section"><h3>Challenge</h3><p>Route assignments must account for delivery locations and the volume that each vehicle can carry.</p></section>
+      <section class="case-study__section"><h3>My contribution</h3><p>Developed logic to assign delivery routes based on geofences, coordinates, product volumes, and vehicle capacity.</p></section>
+      <section class="case-study__section"><h3>Approach</h3><p>Used geofence and location data together with order volume and vehicle capacity as assignment inputs.</p></section>
+      <section class="case-study__section"><h3>Outcome</h3><p>The assignment logic helps reduce the risk of vehicle overloading. The CV does not report a measured reduction.</p></section>
+      <section class="case-study__section"><h3>Technology stack</h3><p>Project-specific programming languages and frameworks are not specified in the latest CV.</p></section>
+    </template>
     <template id="tpl-project-pricing">
-        <h2 id="project-dialog-title" class="dialog__title">Pricing</h2>
-        <p class="dialog__meta">2023 · Golang, PostgreSQL, API Gateway, REST API</p>
-        <figure class="dialog__figure">
-            <img alt="Pricing — tabel pricing" width="1024" height="640" loading="lazy" decoding="async">
-        </figure>
-        <ul class="dialog__gallery">
-            <li><button type="button" data-gallery-thumb data-src="assets/img/projects/pricing-2.avif" data-webp="assets/img/projects/pricing-2.webp" data-alt="Pricing history: bulan per bulan">Pricing History</button></li>
-            <li><button type="button" data-gallery-thumb data-src="assets/img/projects/pricing-3.avif" data-webp="assets/img/projects/pricing-3.webp" data-alt="Pricing vs AI">Pricing vs AI</button></li>
-        </ul>
-        <section class="case-study__section">
-            <h3>Konteks</h3>
-            <p>Modul pricing memuat tabel campaign pricing pada CMS dengan relasi ke API Gateway. Terdapat fitur auto AI & ML predictions untuk request <em>banner ads</em>, dimana sebelumnya hanya dibatasi rate limiting.</p>
-        </section>
-        <section class="case-study__section">
-            <h3>Masalah</h3>
-            <p>Modul pricing dilindungi dengan JWT &amp; rate limiting di API Gateway, tapi ada gap pada permission level: promosor bisa lihat data pribadi penyewa, dan snapshot cuma sebatas satu bulan.</p>
-        </section>
-        <section class="case-study__section">
-            <h3>Pendekatan &amp; hasil</h3>
-            <p>Sistem autentikasi upgrade ke JWT dengan perms granular: promosor hanya dapat tabel pricing, lihat-saja, dan expiry snapshot 30 hari dari event table. Rate limiting diatur per endpoint via circuit breaker — monitoring via Grafana. Fitur baru request banner tersimpan log di table banner_queue untuk compliance.</p>
-        </section>
+      <h2 id="project-dialog-title" class="dialog__title">Pricing &amp; Margin Approval</h2>
+      <p class="dialog__meta">Pricing workflow · Mobile application</p>
+      <section class="case-study__section"><h3>Context</h3><p>Pricing workflows calculate margins and move proposed changes through submission and approval.</p></section>
+      <section class="case-study__section"><h3>Challenge</h3><p>Pricing calculations and approval status need to be reflected in the mobile workflow.</p></section>
+      <section class="case-study__section"><h3>My contribution</h3><p>Implemented pricing and margin calculations with submission and approval workflows.</p></section>
+      <section class="case-study__section"><h3>Approach</h3><p>Integrated calculation results and workflow statuses into the mobile application.</p></section>
+      <section class="case-study__section"><h3>Outcome</h3><p>The mobile application receives pricing calculation results and workflow statuses.</p></section>
+      <section class="case-study__section"><h3>Technology stack</h3><p>Project-specific programming languages, frameworks, and databases are not specified in the latest CV.</p></section>
     </template>
-
-    <template id="tpl-project-bpm">
-        <h2 id="project-dialog-title" class="dialog__title">Brand Promotor Marketing (BPM)</h2>
-        <p class="dialog__meta">2022 · Ruby on Rails, Golang, PostgreSQL</p>
-        <figure class="dialog__figure">
-            <img alt="BPM — dashboard promotor" width="1024" height="640" loading="lazy" decoding="async">
-        </figure>
-        <ul class="dialog__gallery">
-            <li><button type="button" data-gallery-thumb data-src="assets/img/projects/bpm-2.avif" data-webp="assets/img/projects/bpm-2.webp" data-alt="ARN Promotor">ARN Promotor</button></li>
-            <li><button type="button" data-gallery-thumb data-src="assets/img/projects/bpm-3.avif" data-webp="assets/img/projects/bpm-3.webp" data-alt="ARN Promotor - target length, KPI">Target length &amp; KPI</button></li>
-        </ul>
-        <section class="case-study__section">
-            <h3>Konteks</h3>
-            <p>CMS (Back-end &amp; Mobile) untuk tim promoter: pemasokan konten, ranking, dan dashboard target. Mulai di-launch ke aksi intern, masih aktif hingga saat ini.</p>
-        </section>
-        <section class="case-study__section">
-            <h3>Masalah</h3>
-            <p>Kolom status di CMS sering tidak sync dengan dashboard karena backend memakai jadwal worker yang tidak realtime. Akses akurat nilai penjualan &amp; KPI penting untuk komunikasi tim.</p>
-        </section>
-        <section class="case-study__section">
-            <h3>Pendekatan &amp; hasil</h3>
-            <p>Event-sourced updates: CMS sekrang mem-publikasikan events, worker BPM di-consume events itu dan sync ke views. Grace period & retry idempotent mencegah duplicate. Dashboard query dari view, real-time, dan memberi satu sumber kebenaran: KPI terukur naik 20% setelah adaptasi.</p>
-        </section>
+    <template id="tpl-project-finance">
+      <h2 id="project-dialog-title" class="dialog__title">Finance Settings &amp; Payment Integration</h2>
+      <p class="dialog__meta">Finance settings · Mobile application</p>
+      <section class="case-study__section"><h3>Context</h3><p>Company-level bank account settings affect account listings and bank transfer validation in the mobile application.</p></section>
+      <section class="case-study__section"><h3>Challenge</h3><p>The account list and bank transfer validation need consistent behavior, including for inactive accounts.</p></section>
+      <section class="case-study__section"><h3>My contribution</h3><p>Analyzed how company-level account settings affect mobile application behavior.</p></section>
+      <section class="case-study__section"><h3>Approach</h3><p>Contributed to aligning bank account listings with bank transfer validation, including handling inactive accounts.</p></section>
+      <section class="case-study__section"><h3>Outcome</h3><p>The CV records the account-listing and validation alignment contribution, but provides no measured outcome.</p></section>
+      <section class="case-study__section"><h3>Technology stack</h3><p>Project-specific programming languages, frameworks, and databases are not specified in the latest CV.</p></section>
     </template>
-
+    <template id="tpl-project-reporting">
+      <h2 id="project-dialog-title" class="dialog__title">Transaction &amp; Marketing Reporting</h2>
+      <p class="dialog__meta">SQL · Reporting workflows</p>
+      <section class="case-study__section"><h3>Context</h3><p>Transaction and marketing reports must reflect their business calculation rules and reporting requirements.</p></section>
+      <section class="case-study__section"><h3>Challenge</h3><p>Aggregated reporting data needs to follow domain-specific calculations.</p></section>
+      <section class="case-study__section"><h3>My contribution</h3><p>Developed aggregation queries for transaction and marketing data.</p></section>
+      <section class="case-study__section"><h3>Approach</h3><p>Used SQL aggregation queries to process data according to business calculation rules and reporting requirements.</p></section>
+      <section class="case-study__section"><h3>Outcome</h3><p>The queries apply the documented business calculations to the reporting data; the CV provides no measured performance result.</p></section>
+      <section class="case-study__section"><h3>Technology stack</h3><p>SQL. The CV does not specify the database or other project-specific technologies.</p></section>
+    </template>
     <dialog id="project-dialog" class="dialog" aria-labelledby="project-dialog-title">
-        <div class="dialog__panel">
-            <button type="button" class="dialog__close" data-dialog-close aria-label="Tutup studi kasus">&times;</button>
-            <div class="dialog__content"></div>
-        </div>
+      <div class="dialog__panel">
+        <button type="button" class="dialog__close" data-dialog-close aria-label="Close project details">&times;</button>
+        <div class="dialog__content"></div>
+      </div>
     </dialog>
-
-</main>
-
-    <!-- Scripts -->
-    <script type="module" src="assets/js/main.js"></script>
+  </main>
+  <script type="module" src="assets/js/main.js"></script>
 </body>
-
 </html>

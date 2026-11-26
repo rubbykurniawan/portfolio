@@ -21,7 +21,7 @@ export function initNav() {
   function setOpen(next, options = {}) {
     open = next;
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     sheet.classList.toggle('is-open', open);
     scrim.hidden = !open;
     header.classList.toggle('is-scrolled', document.documentElement.scrollTop > 50);

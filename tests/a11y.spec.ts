@@ -12,6 +12,12 @@ test('tidak ada pelanggaran axe serious/critical di mode terang', async ({ page 
   await expectNoSeriousA11y(page);
 });
 
+test('no serious or critical axe violations in dark mode', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('rk-theme', 'dark'));
+  await page.goto('/');
+  await expectNoSeriousA11y(page);
+});
+
 test('reduced motion mematikan transisi', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');

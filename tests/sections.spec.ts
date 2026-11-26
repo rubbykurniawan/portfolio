@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('experience memuat perusahaan, periode, dan hasil', async ({ page }) => {
   await page.goto('/');
   const first = page.locator('.timeline__item').first();
-  await expect(first.locator('.timeline__company')).toContainText(/Jakarta|NDA/i);
+  await expect(first.locator('.timeline__company')).toContainText(/aha\.id/i);
   await expect(first.locator('.timeline__meta')).toContainText(/\d{4}/);
   expect(await first.locator('.timeline__list li').count()).toBeGreaterThanOrEqual(3);
 });
@@ -20,15 +20,12 @@ test('teknologi dikelompokkan tanpa persentase', async ({ page }) => {
   await expect(page.getByText(/^\d+%$/)).toHaveCount(0);
 });
 
-test('feedback form pihak ketiga dihapus dan kontak satu tujuan', async ({ page }) => {
+test('contact has no embedded form and provides a direct email link', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#feedback')).toHaveCount(0);
   await expect(page.locator('iframe')).toHaveCount(0);
-  await expect(page.locator('#contact').getByRole('link', { name: /email saya/i })).toBeVisible();
-  await expect(page.locator('#contact').getByRole('link', { name: /^Email saya/i })).toHaveAttribute(
-    'href',
-    'mailto:rubbyk21@gmail.com?subject=Peran%20Senior%20Backend',
-  );
+  await expect(page.locator('#contact').getByRole('link', { name: /email me/i })).toBeVisible();
+  await expect(page.locator('#contact').getByRole('link', { name: /email me/i })).toHaveAttribute('href', 'mailto:rubbyk21@gmail.com');
 });
 
 test('footer memakai tahun berjalan', async ({ page }) => {
