@@ -3,14 +3,14 @@ import { test, expect } from '@playwright/test';
 test('experience memuat perusahaan, periode, dan hasil', async ({ page }) => {
   await page.goto('/');
   const first = page.locator('.timeline__item').first();
-  await expect(first.locator('.timeline__company')).toContainText(/aha\.id/i);
-  await expect(first.locator('.timeline__meta')).toContainText(/\d{4}/);
+  await expect(first.locator('.timeline__company')).toContainText(/Permodalan Nasional Madani/i);
+  await expect(first.locator('.timeline__meta')).toHaveText('Dec 2026 — Present');
   expect(await first.locator('.timeline__list li').count()).toBeGreaterThanOrEqual(3);
 });
 
-test('experience memakai timeline dua entri', async ({ page }) => {
+test('experience memakai timeline tiga entri', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#experience .timeline__item')).toHaveCount(2);
+  await expect(page.locator('#experience .timeline__item')).toHaveCount(3);
 });
 
 test('teknologi dikelompokkan tanpa persentase', async ({ page }) => {

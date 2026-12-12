@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Rubby Kurniawan — Backend Engineer</title>
-  <meta name="description" content="Backend Engineer building reliable backend systems for retail and logistics operations with Go, Ruby on Rails, and PostgreSQL.">
+  <meta name="description" content="Rubby Kurniawan is a Backend Engineer building Go services for collateral management at PNM, with prior experience in retail and logistics APIs and transaction systems.">
   <link rel="canonical" href="https://rubbykurniawan.netlify.app/">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#f8f9fa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c0f17" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rubby Kurniawan — Backend Engineer">
-  <meta property="og:description" content="Backend systems for retail and logistics operations. Go, Ruby on Rails, and PostgreSQL.">
+  <meta property="og:description" content="Backend engineering in Go and Ruby on Rails, from collateral management at PNM to inventory and logistics systems at aha.id.">
   <meta property="og:image" content="https://rubbykurniawan.netlify.app/assets/img/og-image.png">
   <meta property="og:url" content="https://rubbykurniawan.netlify.app/">
   <meta name="twitter:card" content="summary_large_image">
@@ -50,24 +50,44 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="brand" href="#home">Rubby Kurniawan</a>
+      <a class="brand" href="#home">
+        <span class="brand__mark" aria-hidden="true">RK</span>
+        Rubby Kurniawan
+      </a>
       <nav id="site-menu" class="nav-sheet" aria-label="Main navigation">
         <ul class="nav__list">
+          <li><a class="nav__link" href="#projects">Projects</a></li>
           <li><a class="nav__link" href="#about">About</a></li>
           <li><a class="nav__link" href="#experience">Experience</a></li>
-          <li><a class="nav__link" href="#projects">Projects</a></li>
-          <li><a class="nav__link" href="#contact">Contact</a></li>
+          <li><a class="nav__link nav__link--contact" href="#contact">Contact</a></li>
         </ul>
       </nav>
       <div class="header-actions">
-        <label class="sr-only" for="theme-select">Color theme</label>
-        <select class="theme-select" id="theme-select" aria-label="Color theme">
-          <option value="system">System</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
+        <div class="theme-picker" role="group" aria-label="Color theme">
+          <button class="theme-toggle" type="button" data-theme-choice="system" aria-label="System theme" aria-pressed="true" title="System theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 7V4M3 12v3m18-3v3"/>
+              <circle cx="12" cy="3" r="1" fill="currentColor" stroke="none"/>
+              <rect x="5" y="7" width="14" height="13" rx="4"/>
+              <path d="M10 16h4"/>
+              <circle cx="9" cy="12" r="1.15" fill="currentColor" stroke="none"/>
+              <circle cx="15" cy="12" r="1.15" fill="currentColor" stroke="none"/>
+            </svg>
+          </button>
+          <button class="theme-toggle" type="button" data-theme-choice="light" aria-label="Light theme" aria-pressed="false" title="Light theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+            </svg>
+          </button>
+          <button class="theme-toggle" type="button" data-theme-choice="dark" aria-label="Dark theme" aria-pressed="false" title="Dark theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 15.2A8.8 8.8 0 0 1 8.8 3.5 8.8 8.8 0 1 0 20.5 15.2Z"/>
+            </svg>
+          </button>
+        </div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
-          <span></span><span></span><span></span>
+          <span aria-hidden="true"></span><span aria-hidden="true"></span>
         </button>
       </div>
     </div>
@@ -78,11 +98,11 @@
     <section id="home" class="hero">
       <div class="container hero__inner">
         <div class="hero__copy">
-          <p class="hero__eyebrow"><span class="eyebrow">Backend Engineer · Indonesia</span></p>
-          <h1 class="hero__title">Rubby Kurniawan</h1>
           <p class="hero__role">Backend Engineer</p>
+          <h1 class="hero__title">Rubby Kurniawan</h1>
+          <p class="hero__lead">APIs and transaction systems for complex business workflows.</p>
+          <p class="hero__description">I build Go services for collateral management at PNM. My background spans retail and logistics APIs, inventory transactions, and PostgreSQL troubleshooting.</p>
           <p class="hero__stack">Go · Ruby on Rails · PostgreSQL</p>
-          <p class="hero__lead">I build reliable backend systems for retail and logistics operations, with a focus on APIs, data integrity, and maintainable business workflows.</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#projects">Explore projects</a>
             <a class="btn btn--ghost" href="#contact">Get in touch</a>
@@ -90,16 +110,56 @@
         </div>
         <figure class="hero__media">
           <picture>
-            <source type="image/avif" srcset="assets/img/profile-480.avif 480w, assets/img/profile-720.avif 720w, assets/img/profile-960.avif 960w" sizes="(min-width: 1024px) 380px, 60vw">
-            <source type="image/webp" srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w" sizes="(min-width: 1024px) 380px, 60vw">
+            <source type="image/avif" srcset="assets/img/profile-480.avif 480w, assets/img/profile-720.avif 720w, assets/img/profile-960.avif 960w" sizes="(min-width: 1024px) 360px, (min-width: 768px) 224px, 148px">
+            <source type="image/webp" srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w" sizes="(min-width: 1024px) 360px, (min-width: 768px) 224px, 148px">
             <img class="hero__portrait" src="assets/img/profile-720.jpg" srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w" width="960" height="1200" alt="Rubby Kurniawan" loading="eager" fetchpriority="high" decoding="async">
           </picture>
         </figure>
         <dl class="hero__stats" aria-label="Professional scope">
           <div class="stat"><dt class="stat__label">Professional experience</dt><dd class="stat__value">6+ years</dd></div>
           <div class="stat"><dt class="stat__label">REST API endpoints</dt><dd class="stat__value">50+</dd></div>
-          <div class="stat"><dt class="stat__label">Inventory transaction types</dt><dd class="stat__value">15</dd></div>
         </dl>
+      </div>
+    </section>
+
+    <section id="projects" class="section section--surface">
+      <div class="container">
+        <header class="section__head">
+          <h2 class="section__title">Selected backend projects</h2>
+        </header>
+        <div class="projects-grid projects-grid--featured">
+          <button class="project-card project-card--button" type="button" data-project-trigger="stock" aria-haspopup="dialog">
+            <span class="project-card__meta">Inventory · Data integrity</span>
+            <span class="project-card__title">Inventory Transaction Engine</span>
+            <span class="project-card__summary">I designed and maintained an engine covering 15 transaction types, from stock movements and balances to cost of goods sold and pricing calculations.</span>
+            <span class="tag-list"><span class="tag">Transaction consistency</span><span class="tag">Inventory costing</span></span>
+            <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="project-card project-card--button" type="button" data-project-trigger="routes" aria-haspopup="dialog">
+            <span class="project-card__meta">Logistics · Route assignment</span>
+            <span class="project-card__title">Automatic Route Assignment (ARA)</span>
+            <span class="project-card__summary">I built a scheduling module that uses geofences and coordinates to assign routes, then checks product volume against vehicle capacity.</span>
+            <span class="tag-list"><span class="tag">Geofences</span><span class="tag">Capacity rules</span><span class="tag">Logistics</span></span>
+            <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
+          </button>
+        </div>
+        <h3 class="projects__subheading">More projects</h3>
+        <div class="projects-grid projects-grid--more">
+          <button class="project-card project-card--button" type="button" data-project-trigger="pricing" aria-haspopup="dialog">
+            <span class="project-card__meta">Pricing · Approval workflow</span>
+            <span class="project-card__title">Pricing &amp; Margin Management</span>
+            <span class="project-card__summary">I connected pricing and margin calculations to the approval workflow so mobile users can see the results and track submitted changes.</span>
+            <span class="tag-list"><span class="tag">Pricing</span><span class="tag">Business rules</span><span class="tag">Mobile workflow</span></span>
+            <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="project-card project-card--button" type="button" data-project-trigger="reporting" aria-haspopup="dialog">
+            <span class="project-card__meta">Reporting · Data queries</span>
+            <span class="project-card__title">Transaction Analytics</span>
+            <span class="project-card__summary">I used SQL and business calculations to turn customer transactions into aggregated insights for marketing operations.</span>
+            <span class="tag-list"><span class="tag">SQL</span><span class="tag">Aggregations</span><span class="tag">Reporting rules</span></span>
+            <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -107,10 +167,10 @@
       <div class="container">
         <header class="section__head">
           <p class="eyebrow">About</p>
-          <h2 class="section__title">Engineering with business context</h2>
-          <p class="section__lead">I develop backend services for retail and logistics applications, translating operational requirements into dependable APIs and data workflows.</p>
+          <h2 class="section__title">Turning business rules into dependable software</h2>
+          <p class="section__lead">I work with product, business, frontend, and mobile teams to turn operational requirements into maintainable backend services.</p>
         </header>
-        <p class="body-copy">My work includes inventory, order fulfillment, pricing, and payment workflows. I collaborate with product, business, frontend, and mobile teams to align API contracts and validation rules, then define regression scenarios around the changes.</p>
+        <p class="body-copy">I also troubleshoot production issues across application and database layers, from slow queries and locking to inconsistent transaction data.</p>
       </div>
     </section>
 
@@ -118,13 +178,13 @@
       <div class="container">
         <header class="section__head">
           <p class="eyebrow">Expertise</p>
-          <h2 class="section__title">Reliable systems for operational workflows</h2>
+          <h2 class="section__title">Where I contribute</h2>
         </header>
         <div class="expertise-grid">
-          <article class="expertise-card"><h3>Backend &amp; APIs</h3><p>REST API development, service integration, and backend workflow maintenance.</p></article>
-          <article class="expertise-card"><h3>Data integrity</h3><p>Database transactions, duplicate checks, stock processing, and query optimization.</p></article>
-          <article class="expertise-card"><h3>Business rules</h3><p>Validation across orders, promotions, credit limits, and payments.</p></article>
-          <article class="expertise-card"><h3>Modernization &amp; quality</h3><p>Contributing to Rails-to-Go migration and planning regression scenarios before release.</p></article>
+          <article class="expertise-card"><h3>Backend &amp; APIs</h3><p>Build Go and Rails services, design REST APIs, and integrate services using gRPC and Protocol Buffers.</p></article>
+          <article class="expertise-card"><h3>Transaction consistency</h3><p>Design inventory workflows that track stock movements, balances, and costing across transaction types.</p></article>
+          <article class="expertise-card"><h3>Business rules</h3><p>Translate collateral verification, inventory, delivery, and pricing requirements into backend workflows.</p></article>
+          <article class="expertise-card"><h3>Production troubleshooting</h3><p>Diagnose slow queries, database locking, and data consistency issues in production.</p></article>
         </div>
       </div>
     </section>
@@ -137,15 +197,28 @@
         </header>
         <ol class="timeline">
           <li class="timeline__item">
-            <p class="timeline__meta">Aug 2020 — Present</p>
+            <p class="timeline__meta">Dec 2026 — Present</p>
+            <div class="timeline__body">
+              <h3 class="timeline__role">Backend Developer (Golang)</h3>
+              <p class="timeline__company">PT Permodalan Nasional Madani (PNM) · PCS / Collateral Management</p>
+              <ul class="timeline__list">
+                <li>Develop Go and Gin features for PCS to track collateral, verify physical inventory, and monitor progress through dashboards and reports.</li>
+                <li>Use gRPC and Protocol Buffers to connect PCS to authentication and master data services for branch and unit mapping while preserving compatibility with existing clients.</li>
+                <li>Write unit tests, address code review feedback, and submit changes for QA through GitLab merge requests.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__meta">Aug 2020 — Nov 2026</p>
             <div class="timeline__body">
               <h3 class="timeline__role">Backend Developer</h3>
-              <p class="timeline__company">PT Asia Hakarya Abadi Indonesia (aha.id)</p>
+              <p class="timeline__company">PT Asia Hakarya Abadi Indonesia (aha.id) · Retail &amp; Logistics SaaS</p>
               <ul class="timeline__list">
-                <li>Develop and maintain 50+ REST API endpoints in Go and Ruby on Rails for retail and logistics web and mobile applications.</li>
-                <li>Designed Go-based stock card processing for 15 inventory transaction types, using duplicate checks and database transactions with rollback.</li>
-                <li>Develop delivery route assignment logic using geofences, location coordinates, product volumes, and vehicle capacity.</li>
-                <li>Contribute to pricing workflows, Midtrans payment integration, and regression test planning.</li>
+                <li>Designed and optimized 50+ REST API endpoints in Go and Ruby on Rails. Migrated Rails functionality to Go and verified business rules with automated tests.</li>
+                <li>Built an inventory engine covering 15 transaction types for stock movements, cost of goods sold, and automated pricing calculations.</li>
+                <li>Automated delivery assignment using geofences, delivery coordinates, shipment volume, and vehicle capacity.</li>
+                <li>Built pricing and margin approval workflows, integrated them with the mobile app, and implemented Midtrans payments.</li>
+                <li>Resolved PostgreSQL locking and query performance issues and built SQL reports that aggregated customer transactions for marketing teams.</li>
               </ul>
             </div>
           </li>
@@ -165,54 +238,7 @@
           <p class="eyebrow">Project-based experience</p>
           <h3>Web Developer · DrevoTech</h3>
           <p class="timeline__company">Nov 2022 — Apr 2023</p>
-          <p class="body-copy">Developed travel platform features using PHP, Laravel, and MySQL; contributed to Xendit payment integration and resolved application issues.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section section--surface">
-      <div class="container">
-        <header class="section__head">
-          <p class="eyebrow">Selected projects</p>
-          <h2 class="section__title">Backend work across retail and logistics</h2>
-          <p class="section__lead">Selected backend contributions to inventory, route assignment, finance settings, pricing, and reporting.</p>
-        </header>
-        <div class="projects-grid">
-          <button class="project-card project-card--button" type="button" data-project-trigger="stock" aria-haspopup="dialog">
-            <span class="project-card__meta">Inventory · Data integrity</span>
-            <span class="project-card__title">Stock Card &amp; Inventory Valuation</span>
-            <span class="project-card__summary">Go-based stock processing across 15 inventory transaction types, with checks to protect data consistency.</span>
-            <span class="tag-list"><span class="tag">Go</span><span class="tag">Transactions</span><span class="tag">Inventory</span></span>
-            <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
-          </button>
-          <button class="project-card project-card--button" type="button" data-project-trigger="routes" aria-haspopup="dialog">
-            <span class="project-card__meta">Logistics · Route assignment</span>
-            <span class="project-card__title">Automated Delivery Route Assignment</span>
-            <span class="project-card__summary">Route assignment logic using delivery areas, location coordinates, product volume, and vehicle capacity.</span>
-            <span class="tag-list"><span class="tag">Geofences</span><span class="tag">Capacity rules</span><span class="tag">Logistics</span></span>
-            <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
-          </button>
-          <button class="project-card project-card--button" type="button" data-project-trigger="pricing" aria-haspopup="dialog">
-            <span class="project-card__meta">Pricing · Approval workflow</span>
-            <span class="project-card__title">Pricing &amp; Margin Approval</span>
-            <span class="project-card__summary">Pricing and margin calculations connected with submission, approval, and mobile workflow status.</span>
-            <span class="tag-list"><span class="tag">Pricing</span><span class="tag">Business rules</span><span class="tag">Mobile workflow</span></span>
-            <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
-          </button>
-          <button class="project-card project-card--button" type="button" data-project-trigger="finance" aria-haspopup="dialog">
-            <span class="project-card__meta">Payments · Finance settings</span>
-            <span class="project-card__title">Finance Settings &amp; Payment Integration</span>
-            <span class="project-card__summary">Company bank account settings aligned with account listings and bank transfer validation in the mobile workflow.</span>
-            <span class="tag-list"><span class="tag">Bank accounts</span><span class="tag">Payment validation</span><span class="tag">Mobile workflow</span></span>
-            <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
-          </button>
-          <button class="project-card project-card--button" type="button" data-project-trigger="reporting" aria-haspopup="dialog">
-            <span class="project-card__meta">Reporting · Data queries</span>
-            <span class="project-card__title">Transaction &amp; Marketing Reporting</span>
-            <span class="project-card__summary">SQL aggregation queries that apply business calculation rules to transaction and marketing reporting.</span>
-            <span class="tag-list"><span class="tag">SQL</span><span class="tag">Aggregations</span><span class="tag">Reporting rules</span></span>
-            <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
-          </button>
+          <p class="body-copy">Integrated Xendit payments into a travel platform and optimized data access for existing web features.</p>
         </div>
       </div>
     </section>
@@ -224,10 +250,10 @@
           <h2 class="section__title">Tools and technologies</h2>
         </header>
         <div class="stack-grid">
-          <div class="stack-group"><h3 class="stack-group__title">Primary stack</h3><ul class="stack-list"><li class="stack-item">Go</li><li class="stack-item">Ruby</li><li class="stack-item">Ruby on Rails</li></ul></div>
-          <div class="stack-group"><h3 class="stack-group__title">APIs &amp; services</h3><ul class="stack-list"><li class="stack-item">REST APIs</li><li class="stack-item">gRPC</li><li class="stack-item">Microservices</li></ul></div>
-          <div class="stack-group"><h3 class="stack-group__title">Data</h3><ul class="stack-list"><li class="stack-item">PostgreSQL</li><li class="stack-item">MySQL</li><li class="stack-item">Redis</li><li class="stack-item">SQL</li></ul></div>
-          <div class="stack-group"><h3 class="stack-group__title">Tools &amp; integrations</h3><ul class="stack-list"><li class="stack-item">Docker</li><li class="stack-item">Git</li><li class="stack-item">GitHub</li><li class="stack-item">Grafana</li><li class="stack-item">Midtrans</li><li class="stack-item">Xendit</li></ul></div>
+          <div class="stack-group"><h3 class="stack-group__title">Backend</h3><ul class="stack-list"><li class="stack-item">Go</li><li class="stack-item">Gin</li><li class="stack-item">Ruby on Rails</li><li class="stack-item">Asynchronous processing</li></ul></div>
+          <div class="stack-group"><h3 class="stack-group__title">APIs &amp; integrations</h3><ul class="stack-list"><li class="stack-item">REST APIs</li><li class="stack-item">gRPC</li><li class="stack-item">Protocol Buffers</li></ul></div>
+          <div class="stack-group"><h3 class="stack-group__title">Data &amp; performance</h3><ul class="stack-list"><li class="stack-item">PostgreSQL</li><li class="stack-item">MySQL</li><li class="stack-item">Redis</li><li class="stack-item">SQL</li><li class="stack-item">Indexing</li><li class="stack-item">Query optimization</li><li class="stack-item">Transaction management</li></ul></div>
+          <div class="stack-group"><h3 class="stack-group__title">Engineering</h3><ul class="stack-list"><li class="stack-item">Docker</li><li class="stack-item">Linux</li><li class="stack-item">Git</li><li class="stack-item">GitLab</li><li class="stack-item">Unit testing</li><li class="stack-item">Integration testing</li><li class="stack-item">Code review</li></ul></div>
         </div>
       </div>
     </section>
@@ -238,7 +264,6 @@
           <p class="eyebrow">Education</p>
           <h2 class="section__title">Universitas Langlangbuana</h2>
           <p class="section__lead">Bachelor of Engineering in Informatics Engineering</p>
-          <p class="timeline__meta">2016 — 2023</p>
         </header>
       </div>
     </section>
@@ -247,17 +272,18 @@
       <div class="container">
         <div class="contact-panel">
           <p class="eyebrow">Contact</p>
-          <h2 class="section__title">Let’s discuss backend engineering</h2>
-          <p class="section__lead">For professional opportunities and engineering conversations, reach out by email or connect on LinkedIn and GitHub.</p>
+          <h2 class="section__title">Let’s talk about what your team is building</h2>
+          <p class="section__lead">Based in Indonesia. Open to remote work and relocation to Europe.</p>
+          <p class="contact-panel__languages">Indonesian (native) · English (professional working proficiency) · German (A1)</p>
           <div class="contact-panel__actions">
             <a class="btn btn--primary" href="mailto:rubbyk21@gmail.com">Email me</a>
-            <button class="btn btn--ghost" id="copy-email" type="button" data-email="rubbyk21@gmail.com">Copy email</button>
-            <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/rubby-kurniawan-85b739155" rel="me">LinkedIn</a>
           </div>
           <ul class="contact-links">
-            <li><a href="https://www.linkedin.com/in/rubby-kurniawan-85b739155" rel="me">LinkedIn</a></li>
+            <li><button id="copy-email" type="button" data-email="rubbyk21@gmail.com">Copy email</button></li>
             <li><a href="https://github.com/rubbykurniawan" rel="me">GitHub</a></li>
           </ul>
+          <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
         </div>
       </div>
     </section>
@@ -274,54 +300,36 @@
     </footer>
 
     <template id="tpl-project-stock">
-      <h2 id="project-dialog-title" class="dialog__title">Stock Card &amp; Inventory Valuation</h2>
-      <p class="dialog__meta">Go · Inventory processing</p>
-      <section class="case-study__section"><h3>Context</h3><p>Inventory movements are linked to source documents and cover available, reserved, on-hold, in-transit, and damaged stock.</p></section>
-      <section class="case-study__section"><h3>Challenge</h3><p>Processing 15 transaction types requires preventing duplicate records and partial updates.</p></section>
-      <section class="case-study__section"><h3>My contribution</h3><p>Designed stock card processing that tracks movements and calculates inventory balances and value.</p></section>
-      <section class="case-study__section"><h3>Approach</h3><p>Added duplicate transaction checks and database transactions with rollback.</p></section>
-      <section class="case-study__section"><h3>Outcome</h3><p>The checks and rollback mechanisms help prevent duplicate entries and partial updates.</p></section>
-      <section class="case-study__section"><h3>Technology stack</h3><p>Go. The CV does not specify the database or other project-specific technologies.</p></section>
+      <h2 id="project-dialog-title" class="dialog__title">Inventory Transaction Engine</h2>
+      <p class="dialog__meta">Stock movements · Cost of goods sold</p>
+      <section class="case-study__section"><h3>Problem</h3><p>Inventory operations need to keep stock movements, balances, and costing consistent across 15 transaction types.</p></section>
+      <section class="case-study__section"><h3>My contribution</h3><p>I designed and maintained the inventory transaction engine.</p></section>
+      <section class="case-study__section"><h3>Approach</h3><p>The engine applies the rules for each transaction type to stock tracking, cost of goods sold (COGS), and pricing-related processing.</p></section>
+      <section class="case-study__section"><h3>Outcome</h3><p>The engine supports automated pricing-related calculations alongside inventory tracking while maintaining transaction consistency.</p></section>
     </template>
     <template id="tpl-project-routes">
-      <h2 id="project-dialog-title" class="dialog__title">Automated Delivery Route Assignment</h2>
+      <h2 id="project-dialog-title" class="dialog__title">Automatic Route Assignment (ARA)</h2>
       <p class="dialog__meta">Retail &amp; logistics operations</p>
-      <section class="case-study__section"><h3>Context</h3><p>Delivery schedules are organized by delivery area and planned orders for each route.</p></section>
-      <section class="case-study__section"><h3>Challenge</h3><p>Route assignments must account for delivery locations and the volume that each vehicle can carry.</p></section>
-      <section class="case-study__section"><h3>My contribution</h3><p>Developed logic to assign delivery routes based on geofences, coordinates, product volumes, and vehicle capacity.</p></section>
-      <section class="case-study__section"><h3>Approach</h3><p>Used geofence and location data together with order volume and vehicle capacity as assignment inputs.</p></section>
-      <section class="case-study__section"><h3>Outcome</h3><p>The assignment logic helps reduce the risk of vehicle overloading. The CV does not report a measured reduction.</p></section>
-      <section class="case-study__section"><h3>Technology stack</h3><p>Project-specific programming languages and frameworks are not specified in the latest CV.</p></section>
+      <section class="case-study__section"><h3>Problem</h3><p>Orders for the same delivery area still need to fit within the volume a vehicle can carry.</p></section>
+      <section class="case-study__section"><h3>My contribution</h3><p>I developed the logic that assigns orders to delivery routes.</p></section>
+      <section class="case-study__section"><h3>Approach</h3><p>The logic matches coordinates against geofences and checks product volumes against vehicle capacity.</p></section>
+      <section class="case-study__section"><h3>Outcome</h3><p>The module automates delivery scheduling and helps reduce overload risk by accounting for vehicle capacity before assigning orders.</p></section>
     </template>
     <template id="tpl-project-pricing">
-      <h2 id="project-dialog-title" class="dialog__title">Pricing &amp; Margin Approval</h2>
+      <h2 id="project-dialog-title" class="dialog__title">Pricing &amp; Margin Management</h2>
       <p class="dialog__meta">Pricing workflow · Mobile application</p>
-      <section class="case-study__section"><h3>Context</h3><p>Pricing workflows calculate margins and move proposed changes through submission and approval.</p></section>
-      <section class="case-study__section"><h3>Challenge</h3><p>Pricing calculations and approval status need to be reflected in the mobile workflow.</p></section>
-      <section class="case-study__section"><h3>My contribution</h3><p>Implemented pricing and margin calculations with submission and approval workflows.</p></section>
-      <section class="case-study__section"><h3>Approach</h3><p>Integrated calculation results and workflow statuses into the mobile application.</p></section>
-      <section class="case-study__section"><h3>Outcome</h3><p>The mobile application receives pricing calculation results and workflow statuses.</p></section>
-      <section class="case-study__section"><h3>Technology stack</h3><p>Project-specific programming languages, frameworks, and databases are not specified in the latest CV.</p></section>
-    </template>
-    <template id="tpl-project-finance">
-      <h2 id="project-dialog-title" class="dialog__title">Finance Settings &amp; Payment Integration</h2>
-      <p class="dialog__meta">Finance settings · Mobile application</p>
-      <section class="case-study__section"><h3>Context</h3><p>Company-level bank account settings affect account listings and bank transfer validation in the mobile application.</p></section>
-      <section class="case-study__section"><h3>Challenge</h3><p>The account list and bank transfer validation need consistent behavior, including for inactive accounts.</p></section>
-      <section class="case-study__section"><h3>My contribution</h3><p>Analyzed how company-level account settings affect mobile application behavior.</p></section>
-      <section class="case-study__section"><h3>Approach</h3><p>Contributed to aligning bank account listings with bank transfer validation, including handling inactive accounts.</p></section>
-      <section class="case-study__section"><h3>Outcome</h3><p>The CV records the account-listing and validation alignment contribution, but provides no measured outcome.</p></section>
-      <section class="case-study__section"><h3>Technology stack</h3><p>Project-specific programming languages, frameworks, and databases are not specified in the latest CV.</p></section>
+      <section class="case-study__section"><h3>Problem</h3><p>Mobile users need to see calculated prices and margins alongside the status of submitted changes.</p></section>
+      <section class="case-study__section"><h3>My contribution</h3><p>I implemented pricing and margin calculations and the submission and approval workflows.</p></section>
+      <section class="case-study__section"><h3>Approach</h3><p>I connected calculation results and workflow statuses to the mobile application.</p></section>
+      <section class="case-study__section"><h3>Outcome</h3><p>The mobile workflow shows the calculated results alongside submission and approval status.</p></section>
     </template>
     <template id="tpl-project-reporting">
-      <h2 id="project-dialog-title" class="dialog__title">Transaction &amp; Marketing Reporting</h2>
+      <h2 id="project-dialog-title" class="dialog__title">Transaction Analytics</h2>
       <p class="dialog__meta">SQL · Reporting workflows</p>
-      <section class="case-study__section"><h3>Context</h3><p>Transaction and marketing reports must reflect their business calculation rules and reporting requirements.</p></section>
-      <section class="case-study__section"><h3>Challenge</h3><p>Aggregated reporting data needs to follow domain-specific calculations.</p></section>
-      <section class="case-study__section"><h3>My contribution</h3><p>Developed aggregation queries for transaction and marketing data.</p></section>
-      <section class="case-study__section"><h3>Approach</h3><p>Used SQL aggregation queries to process data according to business calculation rules and reporting requirements.</p></section>
-      <section class="case-study__section"><h3>Outcome</h3><p>The queries apply the documented business calculations to the reporting data; the CV provides no measured performance result.</p></section>
-      <section class="case-study__section"><h3>Technology stack</h3><p>SQL. The CV does not specify the database or other project-specific technologies.</p></section>
+      <section class="case-study__section"><h3>Problem</h3><p>Transaction and marketing reports need to reflect the business calculation rules for each report.</p></section>
+      <section class="case-study__section"><h3>My contribution</h3><p>I developed SQL aggregation queries for transaction and marketing data.</p></section>
+      <section class="case-study__section"><h3>Approach</h3><p>I expressed domain-specific calculations as query logic based on the reporting requirements.</p></section>
+      <section class="case-study__section"><h3>Outcome</h3><p>The queries produce aggregates that follow the documented calculation rules.</p></section>
     </template>
     <dialog id="project-dialog" class="dialog" aria-labelledby="project-dialog-title">
       <div class="dialog__panel">

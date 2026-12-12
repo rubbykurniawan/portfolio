@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { expectNoSeriousA11y } from './helpers';
 
-const expectedCount = 5;
+const expectedCount = 4;
 
 test('setiap kartu proyek membuka dialog studi kasus', async ({ page }) => {
   await page.goto('/');
@@ -40,9 +40,9 @@ test('project details contain readable text and no unapproved media', async ({ p
   await page.goto('/');
   await page.locator('[data-project-trigger]').first().click();
   const dialog = page.locator('#project-dialog');
-  await expect(dialog).toContainText('Stock Card & Inventory Valuation');
+  await expect(dialog).toContainText('Inventory Transaction Engine');
   await expect(dialog.locator('img')).toHaveCount(0);
-  await expect(dialog.locator('h3')).toHaveCount(6);
+  await expect(dialog.locator('h3')).toHaveCount(4);
 });
 
 test('kartu proyek bebas pelanggaran aksesibilitas', async ({ page }) => {

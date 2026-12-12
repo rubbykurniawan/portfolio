@@ -37,6 +37,18 @@ test('identitas terlihat di layar pertama mobile', async ({ page }) => {
   await expect(page.getByRole('link', { name: /get in touch/i })).toBeInViewport();
 });
 
+test('CTA proyek terlihat di mobile dan dua studi kasus unggulan mengikuti hero', async ({ page }) => {
+  for (const viewport of [{ width: 320, height: 700 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    await expect(page.getByRole('link', { name: 'Explore projects' })).toBeInViewport({ ratio: 1 });
+    const featured = page.locator('#home + #projects .projects-grid--featured');
+    await expect(featured.getByRole('button')).toHaveCount(2);
+    await expect(featured).toContainText('15 transaction types');
+    await expect(featured).toContainText('vehicle capacity');
+  }
+});
+
 test('section pendukung memakai panel visual yang konsisten', async ({ page }) => {
   await page.goto('/');
   const visualStyles = await page.evaluate(() => {
@@ -56,4 +68,25 @@ test('section pendukung memakai panel visual yang konsisten', async ({ page }) =
   expect(visualStyles.education.radius).not.toBe('0px');
   expect(visualStyles.contact.radius).not.toBe('0px');
   expect(visualStyles.timeline.border).not.toBe('0px');
+});
+
+test('kartu technical skills sejajar di desktop dan tersusun di mobile', async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/#skills');
+    const cards = await page.locator('.stack-group').evaluateAll((elements) =>
+      elements.map((element) => {
+        const { x, y, bottom } = element.getBoundingClientRect();
+        return { x, y, bottom };
+      }),
+    );
+    if (width === 390) {
+      expect(cards[1].x).toBe(cards[0].x);
+      expect(cards[1].y).toBeGreaterThan(cards[0].bottom);
+    } else {
+      expect(cards[1].y).toBe(cards[0].y);
+      expect(cards[1].bottom).toBe(cards[0].bottom);
+      expect(cards[3].y).toBe(cards[2].y);
+    }
+  }
 });

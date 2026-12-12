@@ -76,13 +76,13 @@ export function initCopyEmail() {
 
     try {
       await navigator.clipboard.writeText(email);
-      announce('Tersalin');
+      announce('Email copied');
     } catch {
-      announce('Gagal menyalin');
+      announce('Could not copy email');
     }
 
     window.clearTimeout(timer);
-    timer = window.setTimeout(() => announce('Salin email'), 2000);
+    timer = window.setTimeout(() => announce('Copy email'), 2000);
   });
 }
 

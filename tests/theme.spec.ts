@@ -42,10 +42,18 @@ test('theme mengikuti sistem dan tersimpan setelah reload', async ({ page }) => 
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe(lightBg);
 
-  await page.locator('#theme-select').selectOption('light');
+  const light = page.getByRole('button', { name: 'Light theme' });
+  const system = page.getByRole('button', { name: 'System theme' });
+  await light.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(light).toHaveAttribute('aria-pressed', 'true');
+
+  await system.click();
+  await expect(system).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'system');
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('rk-theme'))).toBeNull();
 });
 
 test('tipografi memakai Plus Jakarta Sans', async ({ page }) => {

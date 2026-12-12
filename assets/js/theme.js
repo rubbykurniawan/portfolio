@@ -18,21 +18,30 @@ function apply(preference) {
 }
 
 export function initTheme() {
-  const select = document.querySelector('#theme-select');
-  let preference = storedPreference();
-  if (select) select.value = preference;
-  apply(preference);
+  const buttons = document.querySelectorAll('[data-theme-choice]');
+  let preference;
 
-  select?.addEventListener('change', () => {
-    preference = choices.has(select.value) ? select.value : 'system';
-    try {
-      if (preference === 'system') localStorage.removeItem(KEY);
-      else localStorage.setItem(KEY, preference);
-    } catch {
-      // Theme selection still applies when browser storage is unavailable.
-    }
+  function selectTheme(next) {
+    preference = next;
     apply(preference);
-  });
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.themeChoice === preference));
+    }
+  }
+
+  selectTheme(storedPreference());
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      selectTheme(button.dataset.themeChoice);
+      try {
+        if (preference === 'system') localStorage.removeItem(KEY);
+        else localStorage.setItem(KEY, preference);
+      } catch {
+        // Theme selection still applies when browser storage is unavailable.
+      }
+    });
+  }
 
   media.addEventListener('change', () => {
     if (preference === 'system') apply('system');

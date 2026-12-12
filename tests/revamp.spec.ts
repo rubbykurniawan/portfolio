@@ -23,10 +23,15 @@ test('published copy removes claims absent from the latest CV', async ({ page })
 
 test('experience uses latest CV titles, employer, and dates', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#experience .timeline__item')).toHaveCount(2);
-  await expect(page.locator('#experience')).toContainText('Backend Developer');
-  await expect(page.locator('#experience')).toContainText('PT Asia Hakarya Abadi Indonesia');
-  await expect(page.locator('#experience')).toContainText(/Aug 2020/);
+  const experience = page.locator('#experience');
+  const current = experience.locator('.timeline__item').first();
+  const former = experience.locator('.timeline__item').filter({ hasText: 'PT Asia Hakarya Abadi Indonesia' });
+  await expect(current).toContainText('Backend Developer (Golang)');
+  await expect(current).toContainText('PT Permodalan Nasional Madani (PNM)');
+  await expect(current).toContainText('Dec 2026 — Present');
+  await expect(current).toContainText('gRPC and Protocol Buffers');
+  await expect(former).toContainText('Aug 2020 — Nov 2026');
+  await expect(former).toContainText('Midtrans');
   await expect(page.locator('#experience')).toContainText('PT Kode Karya Abadi');
   await expect(page.locator('#experience')).not.toContainText('Senior Backend Engineer');
 });
@@ -37,24 +42,22 @@ test('project-based experience is clearly separated from employment', async ({ p
   await expect(projectWork).toContainText('DrevoTech');
   await expect(projectWork).toContainText('Web Developer');
   await expect(projectWork).toContainText(/Nov 2022 — Apr 2023/);
-  await expect(projectWork).toContainText('Laravel');
+  await expect(projectWork).toContainText('travel platform');
   await expect(projectWork).toContainText('Xendit');
 });
 
-test('education shows the verified degree and publicly listed attendance dates', async ({ page }) => {
+test('education shows the degree and university listed in the CV', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#education')).toContainText('Bachelor of Engineering in Informatics Engineering');
   await expect(page.locator('#education')).toContainText('Universitas Langlangbuana');
-  await expect(page.locator('#education')).toContainText('2016 — 2023');
 });
 
 test('project details use CV-backed cases and omit unapproved screenshots', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('[data-project-trigger]')).toHaveCount(5);
-  await expect(page.locator('#projects')).toContainText('Automated Delivery Route Assignment');
-  await expect(page.locator('#projects')).toContainText('Pricing & Margin Approval');
-  await expect(page.locator('#projects')).toContainText('Finance Settings & Payment Integration');
-  await expect(page.locator('#projects')).toContainText('Transaction & Marketing Reporting');
+  await expect(page.locator('[data-project-trigger]')).toHaveCount(4);
+  await expect(page.locator('#projects')).toContainText('Automatic Route Assignment (ARA)');
+  await expect(page.locator('#projects')).toContainText('Pricing & Margin Management');
+  await expect(page.locator('#projects')).toContainText('Transaction Analytics');
   await expect(page.locator('#projects img')).toHaveCount(0);
   await page.locator('[data-project-trigger]').first().click();
   await expect(page.locator('#project-dialog')).toBeVisible();
@@ -66,13 +69,13 @@ test('purchase invoice details stay unpublished until explicit release permissio
   await expect(page.locator('#projects')).not.toContainText(/Purchase Invoice|Voucher Management/i);
 });
 
-test('finance settings detail covers account listing and inactive-account validation', async ({ page }) => {
+test('route assignment detail explains geofencing and capacity constraints', async ({ page }) => {
   await page.goto('/');
-  await page.locator('[data-project-trigger="finance"]').click();
+  await page.locator('[data-project-trigger="routes"]').click();
   const dialog = page.locator('#project-dialog');
-  await expect(dialog).toContainText('bank account settings');
-  await expect(dialog).toContainText('bank transfer validation');
-  await expect(dialog).toContainText('inactive accounts');
+  await expect(dialog).toContainText('geofences');
+  await expect(dialog).toContainText('vehicle capacity');
+  await expect(dialog).toContainText('automates delivery scheduling');
 });
 
 test('reporting detail describes SQL aggregation and business calculation rules', async ({ page }) => {
@@ -84,16 +87,16 @@ test('reporting detail describes SQL aggregation and business calculation rules'
   await expect(dialog).toContainText('reporting requirements');
 });
 
-test('every project detail follows the case-study structure and discloses unlisted stack', async ({ page }) => {
+test('every project detail presents the problem, contribution, approach, and outcome', async ({ page }) => {
   await page.goto('/');
   const triggers = page.locator('[data-project-trigger]');
   for (let index = 0; index < await triggers.count(); index += 1) {
     await triggers.nth(index).click();
     const dialog = page.locator('#project-dialog');
-    for (const heading of ['Context', 'Challenge', 'My contribution', 'Approach', 'Outcome', 'Technology stack']) {
+    for (const heading of ['Problem', 'My contribution', 'Approach', 'Outcome']) {
       await expect(dialog.getByRole('heading', { name: heading, exact: true })).toBeVisible();
     }
-    await expect(dialog).toContainText(/not specified in the latest CV|Go|SQL/);
+    await expect(dialog).not.toContainText(/the (latest )?CV|not specified/i);
     await page.keyboard.press('Escape');
   }
 });
@@ -101,18 +104,20 @@ test('every project detail follows the case-study structure and discloses unlist
 test('theme selector provides System, Light, and Dark and persists an explicit choice', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
-  const theme = page.getByRole('combobox', { name: /color theme/i });
-  await expect(theme).toHaveValue('system');
+  const theme = page.getByRole('group', { name: 'Color theme' });
+  const system = theme.getByRole('button', { name: 'System theme' });
+  const light = theme.getByRole('button', { name: 'Light theme' });
+  await expect(system).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'system');
   const darkSystemBg = await page.locator('body').evaluate((el) => getComputedStyle(el).backgroundColor);
   await page.emulateMedia({ colorScheme: 'light' });
   await expect.poll(() => page.locator('body').evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(darkSystemBg);
-  await theme.selectOption('light');
+  await light.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.reload();
-  await expect(theme).toHaveValue('light');
+  await expect(light).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await theme.selectOption('system');
+  await system.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'system');
 });
 
@@ -178,15 +183,14 @@ test('page and project dialog produce no browser errors', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('an odd project-card row is centered on desktop', async ({ page }) => {
+test('the additional case studies share a row on desktop', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const geometry = await page.evaluate(() => {
-    const grid = document.querySelector('.projects-grid')!.getBoundingClientRect();
-    const card = document.querySelector('.project-card:last-child')!.getBoundingClientRect();
-    return { gridCenter: grid.left + grid.width / 2, cardCenter: card.left + card.width / 2 };
-  });
-  expect(Math.abs(geometry.gridCenter - geometry.cardCenter)).toBeLessThanOrEqual(1);
+  const cards = page.locator('.projects-grid--more .project-card');
+  await expect(cards).toHaveCount(2);
+  const [first, second] = await Promise.all([cards.first().boundingBox(), cards.last().boundingBox()]);
+  expect(first!.y).toBe(second!.y);
+  expect(first!.x).toBeLessThan(second!.x);
 });
 
 for (const width of [320, 375, 768, 1024, 1440]) {

@@ -8,14 +8,15 @@ export function initNav() {
   const sheet = document.querySelector('.nav-sheet');
   const scrim = document.querySelector('.nav-scrim');
   const header = document.querySelector('.site-header');
+  const actions = document.querySelector('.header-actions');
   const links = [...document.querySelectorAll('.nav__link')];
-  if (!toggle || !sheet || !header) return;
+  if (!toggle || !sheet || !scrim || !header || !actions) return;
 
+  const mobile = window.matchMedia('(max-width: 767px)');
   let open = false;
-  let lastTrigger = null;
 
   function focusables() {
-    return [...sheet.querySelectorAll('a, button')].filter((el) => el.tabIndex >= 0);
+    return [...links, ...actions.querySelectorAll('button')];
   }
 
   function setOpen(next, options = {}) {
@@ -24,20 +25,18 @@ export function initNav() {
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     sheet.classList.toggle('is-open', open);
     scrim.hidden = !open;
-    header.classList.toggle('is-scrolled', document.documentElement.scrollTop > 50);
-    if (options.focus === 'toggle' && lastTrigger) {
-      lastTrigger.focus();
-    }
     if (open) {
       document.body.style.overflow = 'hidden';
       document.documentElement.style.overflow = 'hidden';
       document.body.setAttribute('data-no-scroll', '');
       window.addEventListener('keydown', trapTab);
+      links[0]?.focus();
     } else {
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';
       document.body.removeAttribute('data-no-scroll');
       window.removeEventListener('keydown', trapTab);
+      if (options.focus === 'toggle') toggle.focus();
     }
   }
 
@@ -57,7 +56,6 @@ export function initNav() {
   }
 
   toggle.addEventListener('click', () => {
-    lastTrigger = toggle;
     setOpen(!open, { focus: 'toggle' });
   });
 
@@ -68,45 +66,46 @@ export function initNav() {
   });
 
   document.addEventListener('click', (event) => {
-    if (open && !sheet.contains(event.target) && !toggle.contains(event.target)) {
+    if (open && !sheet.contains(event.target) && !actions.contains(event.target)) {
       setOpen(false);
     }
   });
 
   links.forEach((link) => {
     link.addEventListener('click', () => {
-      if (window.innerWidth < 768) setOpen(false);
+      if (open) setOpen(false);
     });
   });
 
+  mobile.addEventListener('change', () => {
+    if (open && !mobile.matches) setOpen(false);
+  });
+
   /* Scroll spy: satu IntersectionObserver. */
-  const sections = links
-    .map((link) => document.getElementById(link.getAttribute('href').slice(1)))
-    .filter(Boolean);
+  const sections = document.querySelectorAll('main > section[id]');
+  const visibleSections = new Set();
 
   const spy = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          const match = linkFor(entry.target.id);
-          links.forEach((link) => {
-            const isActive = link === match;
-            if (isActive) {
-              link.setAttribute('aria-current', 'location');
-            } else {
-              link.removeAttribute('aria-current');
-            }
-          });
+          visibleSections.add(entry.target);
+        } else {
+          visibleSections.delete(entry.target);
         }
       }
+      const current = Array.from(sections).findLast((section) => visibleSections.has(section));
+      links.forEach((link) => {
+        if (current && link.hash === `#${current.id}`) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
     },
     { rootMargin: '-45% 0px -50% 0px' },
   );
   sections.forEach((s) => spy.observe(s));
-
-  function linkFor(id) {
-    return links.find((link) => link.getAttribute('href') === `#${id}`);
-  }
 
   /* Header scrolled styling. */
   window.addEventListener(

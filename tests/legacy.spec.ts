@@ -19,15 +19,14 @@ test('file legacy sudah dihapus dari repo', () => {
 
 test('hero memakai layout grid baru, bukan aturan legacy #home', async ({ page }) => {
   await page.goto('/');
+  await expect(page.locator('.hero__inner')).toHaveCSS('display', 'grid');
   const hero = await page.locator('.hero').evaluate((el) => {
     const s = getComputedStyle(el);
     return {
-      display: s.display,
       minHeightPx: parseFloat(s.minHeight) || 0,
       viewport: window.innerHeight,
     };
   });
-  expect(hero.display).toBe('grid');
   expect(hero.minHeightPx).toBeLessThan(hero.viewport);
 });
 
@@ -58,11 +57,12 @@ test('kartu proyek memakai gaya token baru', async ({ page }) => {
 
 test('theme selector persists an explicit mode', async ({ page }) => {
   await page.goto('/');
-  const theme = page.locator('#theme-select');
-  await expect(theme).toHaveValue('system');
-  await theme.selectOption('dark');
+  const system = page.getByRole('button', { name: 'System theme' });
+  const dark = page.getByRole('button', { name: 'Dark theme' });
+  await expect(system).toHaveAttribute('aria-pressed', 'true');
+  await dark.click();
   await page.reload();
-  await expect(theme).toHaveValue('dark');
+  await expect(dark).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
@@ -70,6 +70,6 @@ test('dark theme changes the page background', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
   const lightBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  await page.locator('#theme-select').selectOption('dark');
+  await page.getByRole('button', { name: 'Dark theme' }).click();
   await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe(lightBg);
 });
