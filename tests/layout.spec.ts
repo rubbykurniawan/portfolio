@@ -49,6 +49,17 @@ test('CTA proyek terlihat di mobile dan dua studi kasus unggulan mengikuti hero'
   }
 });
 
+test('proyek unggulan mulai terlihat di layar laptop dan memakai panel lebih lebar', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.getByRole('heading', { name: 'Selected backend projects' })).toBeInViewport({ ratio: 1 });
+  const inventory = page.getByRole('button', { name: /Inventory Transaction Engine/ });
+  const route = page.locator('[data-project-trigger="routes"]');
+  await expect(inventory).toHaveAccessibleName(/15 transaction types/);
+  expect((await inventory.boundingBox())!.width).toBeGreaterThan((await route.boundingBox())!.width);
+});
+
 test('section pendukung memakai panel visual yang konsisten', async ({ page }) => {
   await page.goto('/');
   const visualStyles = await page.evaluate(() => {
@@ -70,14 +81,14 @@ test('section pendukung memakai panel visual yang konsisten', async ({ page }) =
   expect(visualStyles.timeline.border).not.toBe('0px');
 });
 
-test('kartu technical skills sejajar di desktop dan tersusun di mobile', async ({ page }) => {
+test('stack utama disorot di desktop dan setiap grup tersusun di mobile', async ({ page }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/#skills');
     const cards = await page.locator('.stack-group').evaluateAll((elements) =>
       elements.map((element) => {
-        const { x, y, bottom } = element.getBoundingClientRect();
-        return { x, y, bottom };
+        const { x, y, right, bottom } = element.getBoundingClientRect();
+        return { x, y, right, bottom };
       }),
     );
     if (width === 390) {
@@ -85,8 +96,10 @@ test('kartu technical skills sejajar di desktop dan tersusun di mobile', async (
       expect(cards[1].y).toBeGreaterThan(cards[0].bottom);
     } else {
       expect(cards[1].y).toBe(cards[0].y);
-      expect(cards[1].bottom).toBe(cards[0].bottom);
-      expect(cards[3].y).toBe(cards[2].y);
+      expect(cards[1].x).toBeGreaterThan(cards[0].right);
+      expect(cards[2].x).toBe(cards[1].x);
+      expect(cards[3].x).toBe(cards[1].x);
+      expect(cards[3].bottom).toBe(cards[0].bottom);
     }
   }
 });

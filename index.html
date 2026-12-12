@@ -100,8 +100,8 @@
         <div class="hero__copy">
           <p class="hero__role">Backend Engineer</p>
           <h1 class="hero__title">Rubby Kurniawan</h1>
-          <p class="hero__lead">APIs and transaction systems for complex business workflows.</p>
-          <p class="hero__description">I build Go services for collateral management at PNM. My background spans retail and logistics APIs, inventory transactions, and PostgreSQL troubleshooting.</p>
+          <p class="hero__lead">Building Go services for collateral management at PNM.</p>
+          <p class="hero__description">Experienced in retail and logistics APIs, inventory transactions, and PostgreSQL troubleshooting.</p>
           <p class="hero__stack">Go · Ruby on Rails · PostgreSQL</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#projects">Explore projects</a>
@@ -128,11 +128,18 @@
           <h2 class="section__title">Selected backend projects</h2>
         </header>
         <div class="projects-grid projects-grid--featured">
-          <button class="project-card project-card--button" type="button" data-project-trigger="stock" aria-haspopup="dialog">
-            <span class="project-card__meta">Inventory · Data integrity</span>
+          <button class="project-card project-card--button project-card--lead" type="button" data-project-trigger="stock" aria-haspopup="dialog">
+            <span class="project-card__meta">Featured case study · aha.id</span>
             <span class="project-card__title">Inventory Transaction Engine</span>
-            <span class="project-card__summary">I designed and maintained an engine covering 15 transaction types, from stock movements and balances to cost of goods sold and pricing calculations.</span>
-            <span class="tag-list"><span class="tag">Transaction consistency</span><span class="tag">Inventory costing</span></span>
+            <span class="project-card__summary">I designed and maintained the engine that keeps stock, costing, and automated pricing calculations consistent across inventory transactions.</span>
+            <span class="inventory-flow">
+              <span class="inventory-flow__metric"><strong>15</strong> transaction types</span>
+              <span class="inventory-flow__steps">
+                <span>Stock movements</span><span aria-hidden="true">→</span>
+                <span>Stock balances</span><span aria-hidden="true">→</span>
+                <span>COGS</span>
+              </span>
+            </span>
             <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
           </button>
           <button class="project-card project-card--button" type="button" data-project-trigger="routes" aria-haspopup="dialog">
@@ -192,52 +199,53 @@
     <section id="experience" class="section">
       <div class="container">
         <header class="section__head">
-          <p class="eyebrow">Experience</p>
           <h2 class="section__title">Professional experience</h2>
         </header>
         <ol class="timeline">
-          <li class="timeline__item">
-            <p class="timeline__meta">Dec 2026 — Present</p>
-            <div class="timeline__body">
+          <li class="timeline__item timeline__item--current">
+            <div class="timeline__identity">
+              <span class="timeline__status">Current role</span>
               <h3 class="timeline__role">Backend Developer (Golang)</h3>
-              <p class="timeline__company">PT Permodalan Nasional Madani (PNM) · PCS / Collateral Management</p>
-              <ul class="timeline__list">
-                <li>Develop Go and Gin features for PCS to track collateral, verify physical inventory, and monitor progress through dashboards and reports.</li>
-                <li>Use gRPC and Protocol Buffers to connect PCS to authentication and master data services for branch and unit mapping while preserving compatibility with existing clients.</li>
-                <li>Write unit tests, address code review feedback, and submit changes for QA through GitLab merge requests.</li>
-              </ul>
+              <p class="timeline__company">PT Permodalan Nasional Madani (PNM)</p>
+              <p class="timeline__domain">PCS · Collateral Management</p>
+              <p class="timeline__meta"><time datetime="2026-12">Dec 2026</time> — Present</p>
             </div>
+            <ul class="timeline__list" role="list">
+              <li><strong>Collateral tracking</strong> Develop Go and Gin features for tracking collateral, verifying physical inventory, and monitoring progress through dashboards and reports.</li>
+              <li><strong>Service integration</strong> Use gRPC and Protocol Buffers to connect PCS to authentication and master data services for branch and unit mapping while preserving compatibility with existing clients.</li>
+              <li><strong>Testing and delivery</strong> Write unit tests, address code review feedback, and submit changes for QA through GitLab merge requests.</li>
+            </ul>
           </li>
           <li class="timeline__item">
-            <p class="timeline__meta">Aug 2020 — Nov 2026</p>
-            <div class="timeline__body">
+            <div class="timeline__identity">
               <h3 class="timeline__role">Backend Developer</h3>
-              <p class="timeline__company">PT Asia Hakarya Abadi Indonesia (aha.id) · Retail &amp; Logistics SaaS</p>
-              <ul class="timeline__list">
-                <li>Designed and optimized 50+ REST API endpoints in Go and Ruby on Rails. Migrated Rails functionality to Go and verified business rules with automated tests.</li>
-                <li>Built an inventory engine covering 15 transaction types for stock movements, cost of goods sold, and automated pricing calculations.</li>
-                <li>Automated delivery assignment using geofences, delivery coordinates, shipment volume, and vehicle capacity.</li>
-                <li>Built pricing and margin approval workflows, integrated them with the mobile app, and implemented Midtrans payments.</li>
-                <li>Resolved PostgreSQL locking and query performance issues and built SQL reports that aggregated customer transactions for marketing teams.</li>
-              </ul>
+              <p class="timeline__company">PT Asia Hakarya Abadi Indonesia (aha.id)</p>
+              <p class="timeline__domain">Retail &amp; Logistics SaaS</p>
+              <p class="timeline__meta"><time datetime="2020-08">Aug 2020</time> — <time datetime="2026-11">Nov 2026</time></p>
             </div>
+            <ul class="timeline__list" role="list">
+              <li><strong>50+ REST API endpoints</strong> Designed and optimized APIs in Go and Ruby on Rails. Migrated Rails functionality to Go and verified business rules with automated tests.</li>
+              <li><strong>15 inventory transaction types</strong> Built an engine to handle stock movements, cost of goods sold, and automated pricing calculations.</li>
+              <li><strong>Delivery automation</strong> Assigned deliveries using geofences, coordinates, shipment volume, and vehicle capacity.</li>
+              <li><strong>Pricing and payments</strong> Built pricing and margin approvals, integrated them with the mobile app, and implemented Midtrans payments.</li>
+              <li><strong>PostgreSQL and analytics</strong> Resolved locking and query performance issues and built SQL reports that aggregated customer transactions for marketing teams.</li>
+            </ul>
           </li>
           <li class="timeline__item">
-            <p class="timeline__meta">Mar 2020 — Jul 2020</p>
-            <div class="timeline__body">
+            <div class="timeline__identity">
               <h3 class="timeline__role">Backend Developer</h3>
               <p class="timeline__company">PT Kode Karya Abadi (iteacode)</p>
-              <ul class="timeline__list">
-                <li>Developed backend features for retail applications and investigated issues in existing workflows.</li>
-                <li>Optimized database queries and supported application improvements.</li>
-              </ul>
+              <p class="timeline__meta"><time datetime="2020-03">Mar 2020</time> — <time datetime="2020-07">Jul 2020</time></p>
             </div>
+            <ul class="timeline__list" role="list">
+              <li><strong>Retail application development</strong> Built backend features, optimized database queries, and fixed defects in existing workflows.</li>
+            </ul>
           </li>
         </ol>
         <div class="project-based-experience" id="project-based-experience">
           <p class="eyebrow">Project-based experience</p>
           <h3>Web Developer · DrevoTech</h3>
-          <p class="timeline__company">Nov 2022 — Apr 2023</p>
+          <p class="timeline__meta"><time datetime="2022-11">Nov 2022</time> — <time datetime="2023-04">Apr 2023</time></p>
           <p class="body-copy">Integrated Xendit payments into a travel platform and optimized data access for existing web features.</p>
         </div>
       </div>
@@ -246,14 +254,61 @@
     <section id="skills" class="section">
       <div class="container">
         <header class="section__head">
-          <p class="eyebrow">Technical skills</p>
           <h2 class="section__title">Tools and technologies</h2>
         </header>
         <div class="stack-grid">
-          <div class="stack-group"><h3 class="stack-group__title">Backend</h3><ul class="stack-list"><li class="stack-item">Go</li><li class="stack-item">Gin</li><li class="stack-item">Ruby on Rails</li><li class="stack-item">Asynchronous processing</li></ul></div>
-          <div class="stack-group"><h3 class="stack-group__title">APIs &amp; integrations</h3><ul class="stack-list"><li class="stack-item">REST APIs</li><li class="stack-item">gRPC</li><li class="stack-item">Protocol Buffers</li></ul></div>
-          <div class="stack-group"><h3 class="stack-group__title">Data &amp; performance</h3><ul class="stack-list"><li class="stack-item">PostgreSQL</li><li class="stack-item">MySQL</li><li class="stack-item">Redis</li><li class="stack-item">SQL</li><li class="stack-item">Indexing</li><li class="stack-item">Query optimization</li><li class="stack-item">Transaction management</li></ul></div>
-          <div class="stack-group"><h3 class="stack-group__title">Engineering</h3><ul class="stack-list"><li class="stack-item">Docker</li><li class="stack-item">Linux</li><li class="stack-item">Git</li><li class="stack-item">GitLab</li><li class="stack-item">Unit testing</li><li class="stack-item">Integration testing</li><li class="stack-item">Code review</li></ul></div>
+          <article class="stack-group stack-group--primary">
+            <h3 class="stack-group__title">Core backend stack</h3>
+            <ul class="stack-list stack-list--core" role="list">
+              <li class="stack-item">
+                <strong>Go &amp; Gin</strong>
+                <span>Collateral management services at PNM.</span>
+              </li>
+              <li class="stack-item">
+                <strong>Ruby on Rails</strong>
+                <span>Retail and logistics APIs at aha.id, with selected functionality migrated to Go.</span>
+              </li>
+            </ul>
+            <ul class="stack-list" role="list">
+              <li class="stack-item">Asynchronous processing</li>
+            </ul>
+            <a class="stack-group__link" href="#experience">See backend experience <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="stack-group">
+            <h3 class="stack-group__title">APIs &amp; integrations</h3>
+            <p class="stack-group__context">REST endpoints for web and mobile, plus service integrations for authentication and branch data.</p>
+            <ul class="stack-list" role="list">
+              <li class="stack-item">REST APIs</li>
+              <li class="stack-item">gRPC</li>
+              <li class="stack-item">Protocol Buffers</li>
+            </ul>
+          </article>
+          <article class="stack-group">
+            <h3 class="stack-group__title">Data &amp; performance</h3>
+            <p class="stack-group__context">Production query tuning, database locking, and transaction consistency.</p>
+            <ul class="stack-list" role="list">
+              <li class="stack-item">PostgreSQL</li>
+              <li class="stack-item">MySQL</li>
+              <li class="stack-item">Redis</li>
+              <li class="stack-item">SQL</li>
+              <li class="stack-item">Indexing</li>
+              <li class="stack-item">Query optimization</li>
+              <li class="stack-item">Transaction management</li>
+            </ul>
+          </article>
+          <article class="stack-group">
+            <h3 class="stack-group__title">Engineering</h3>
+            <p class="stack-group__context">Automated tests, code review, and GitLab merge requests for QA.</p>
+            <ul class="stack-list" role="list">
+              <li class="stack-item">Docker</li>
+              <li class="stack-item">Linux</li>
+              <li class="stack-item">Git</li>
+              <li class="stack-item">GitLab</li>
+              <li class="stack-item">Unit testing</li>
+              <li class="stack-item">Integration testing</li>
+              <li class="stack-item">Code review</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
