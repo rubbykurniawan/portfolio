@@ -8,8 +8,8 @@
   <meta name="description" content="Rubby Kurniawan is a Backend Engineer building Go services for collateral management at PNM, with prior experience in retail and logistics APIs and transaction systems.">
   <link rel="canonical" href="https://rubbykurniawan.netlify.app/">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#f8f9fa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0c0f17" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f4ee" data-theme-color="light" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1424" data-theme-color="dark" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rubby Kurniawan — Backend Engineer">
   <meta property="og:description" content="Backend engineering in Go and Ruby on Rails, from collateral management at PNM to inventory and logistics systems at aha.id.">
@@ -37,7 +37,6 @@
         if (['system', 'light', 'dark'].includes(stored)) preference = stored;
       } catch {}
       document.documentElement.dataset.theme = preference;
-      document.documentElement.style.colorScheme = preference === 'system' ? 'light dark' : preference;
       document.documentElement.classList.add('js');
     })();
   </script>
@@ -101,7 +100,6 @@
           <p class="hero__role">Backend Engineer</p>
           <h1 class="hero__title">Rubby Kurniawan</h1>
           <p class="hero__lead">Building Go services for collateral management at PNM.</p>
-          <p class="hero__description">Experienced in retail and logistics APIs, inventory transactions, and PostgreSQL troubleshooting.</p>
           <p class="hero__stack">Go · Ruby on Rails · PostgreSQL</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#projects">Explore projects</a>
@@ -110,14 +108,13 @@
         </div>
         <figure class="hero__media">
           <picture>
-            <source type="image/avif" srcset="assets/img/profile-480.avif 480w, assets/img/profile-720.avif 720w, assets/img/profile-960.avif 960w" sizes="(min-width: 1024px) 360px, (min-width: 768px) 224px, 148px">
-            <source type="image/webp" srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w" sizes="(min-width: 1024px) 360px, (min-width: 768px) 224px, 148px">
+            <source type="image/avif" srcset="assets/img/profile-480.avif 480w, assets/img/profile-720.avif 720w, assets/img/profile-960.avif 960w" sizes="(min-width: 900px) 254px, (min-width: 768px) 26vw, 102px">
+            <source type="image/webp" srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w" sizes="(min-width: 900px) 254px, (min-width: 768px) 26vw, 102px">
             <img class="hero__portrait" src="assets/img/profile-720.jpg" srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w" width="960" height="1200" alt="Rubby Kurniawan" loading="eager" fetchpriority="high" decoding="async">
           </picture>
         </figure>
         <dl class="hero__stats" aria-label="Professional scope">
           <div class="stat"><dt class="stat__label">Professional experience</dt><dd class="stat__value">6+ years</dd></div>
-          <div class="stat"><dt class="stat__label">REST API endpoints</dt><dd class="stat__value">50+</dd></div>
         </dl>
       </div>
     </section>
@@ -127,21 +124,24 @@
         <header class="section__head">
           <h2 class="section__title">Selected backend projects</h2>
         </header>
-        <div class="projects-grid projects-grid--featured">
-          <button class="project-card project-card--button project-card--lead" type="button" data-project-trigger="stock" aria-haspopup="dialog">
-            <span class="project-card__meta">Featured case study · aha.id</span>
+        <button class="project-card project-card--button project-card--lead" type="button" data-project-trigger="stock" aria-haspopup="dialog">
+          <span class="project-card__intro">
+            <span class="project-card__meta">Featured case study at aha.id</span>
             <span class="project-card__title">Inventory Transaction Engine</span>
-            <span class="project-card__summary">I designed and maintained the engine that keeps stock, costing, and automated pricing calculations consistent across inventory transactions.</span>
-            <span class="inventory-flow">
-              <span class="inventory-flow__metric"><strong>15</strong> transaction types</span>
-              <span class="inventory-flow__steps">
-                <span>Stock movements</span><span aria-hidden="true">→</span>
-                <span>Stock balances</span><span aria-hidden="true">→</span>
-                <span>COGS</span>
-              </span>
+            <span class="project-card__summary">I designed and maintained the engine that keeps stock balances, cost of goods sold, and automated pricing calculations in sync.</span>
+          </span>
+          <span class="inventory-flow">
+            <span class="inventory-flow__metric"><strong>15</strong> transaction types</span>
+            <span class="inventory-flow__steps">
+              <span>Stock movements</span><span aria-hidden="true">→</span>
+              <span>Stock balances</span><span aria-hidden="true">→</span>
+              <span>COGS</span>
             </span>
-            <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
-          </button>
+          </span>
+          <span class="project-card__cta">Read case study <span aria-hidden="true">→</span></span>
+        </button>
+        <h3 class="projects__subheading">More projects</h3>
+        <div class="projects-grid projects-grid--more">
           <button class="project-card project-card--button" type="button" data-project-trigger="routes" aria-haspopup="dialog">
             <span class="project-card__meta">Logistics · Route assignment</span>
             <span class="project-card__title">Automatic Route Assignment (ARA)</span>
@@ -149,9 +149,6 @@
             <span class="tag-list"><span class="tag">Geofences</span><span class="tag">Capacity rules</span><span class="tag">Logistics</span></span>
             <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
           </button>
-        </div>
-        <h3 class="projects__subheading">More projects</h3>
-        <div class="projects-grid projects-grid--more">
           <button class="project-card project-card--button" type="button" data-project-trigger="pricing" aria-haspopup="dialog">
             <span class="project-card__meta">Pricing · Approval workflow</span>
             <span class="project-card__title">Pricing &amp; Margin Management</span>
@@ -173,26 +170,9 @@
     <section id="about" class="section">
       <div class="container">
         <header class="section__head">
-          <p class="eyebrow">About</p>
-          <h2 class="section__title">Turning business rules into dependable software</h2>
-          <p class="section__lead">I work with product, business, frontend, and mobile teams to turn operational requirements into maintainable backend services.</p>
+          <h2 class="section__title">How I work</h2>
         </header>
-        <p class="body-copy">I also troubleshoot production issues across application and database layers, from slow queries and locking to inconsistent transaction data.</p>
-      </div>
-    </section>
-
-    <section id="expertise" class="section section--surface">
-      <div class="container">
-        <header class="section__head">
-          <p class="eyebrow">Expertise</p>
-          <h2 class="section__title">Where I contribute</h2>
-        </header>
-        <div class="expertise-grid">
-          <article class="expertise-card"><h3>Backend &amp; APIs</h3><p>Build Go and Rails services, design REST APIs, and integrate services using gRPC and Protocol Buffers.</p></article>
-          <article class="expertise-card"><h3>Transaction consistency</h3><p>Design inventory workflows that track stock movements, balances, and costing across transaction types.</p></article>
-          <article class="expertise-card"><h3>Business rules</h3><p>Translate collateral verification, inventory, delivery, and pricing requirements into backend workflows.</p></article>
-          <article class="expertise-card"><h3>Production troubleshooting</h3><p>Diagnose slow queries, database locking, and data consistency issues in production.</p></article>
-        </div>
+        <p class="body-copy" id="expertise">I work with product, business, frontend, and mobile teams to translate operational rules into backend services. In production, I trace slow queries, database locking, and inconsistent transaction data across application and database layers.</p>
       </div>
     </section>
 
@@ -326,19 +306,22 @@
     <section id="contact" class="section">
       <div class="container">
         <div class="contact-panel">
-          <p class="eyebrow">Contact</p>
-          <h2 class="section__title">Let’s talk about what your team is building</h2>
-          <p class="section__lead">Based in Indonesia. Open to remote work and relocation to Europe.</p>
-          <p class="contact-panel__languages">Indonesian (native) · English (professional working proficiency) · German (A1)</p>
-          <div class="contact-panel__actions">
-            <a class="btn btn--primary" href="mailto:rubbyk21@gmail.com">Email me</a>
-            <a class="btn btn--ghost" href="https://www.linkedin.com/in/rubby-kurniawan-85b739155" rel="me">LinkedIn</a>
+          <div>
+            <h2 class="section__title">Let’s talk about what your team is building</h2>
+            <p class="section__lead">Based in Indonesia. Open to remote work and relocation to Europe.</p>
+            <p class="contact-panel__languages">Indonesian (native) · English (professional working proficiency) · German (A1)</p>
           </div>
-          <ul class="contact-links">
-            <li><button id="copy-email" type="button" data-email="rubbyk21@gmail.com">Copy email</button></li>
-            <li><a href="https://github.com/rubbykurniawan" rel="me">GitHub</a></li>
-          </ul>
-          <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
+          <div>
+            <div class="contact-panel__actions">
+              <a class="btn btn--primary" href="mailto:rubbyk21@gmail.com">Email me</a>
+              <a class="btn btn--ghost" href="https://www.linkedin.com/in/rubby-kurniawan-85b739155" rel="me">LinkedIn</a>
+            </div>
+            <ul class="contact-links">
+              <li><button id="copy-email" type="button" data-email="rubbyk21@gmail.com">Copy email</button></li>
+              <li><a href="https://github.com/rubbykurniawan" rel="me">GitHub</a></li>
+            </ul>
+            <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
+          </div>
         </div>
       </div>
     </section>

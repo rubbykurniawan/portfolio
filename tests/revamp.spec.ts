@@ -187,7 +187,7 @@ test('the additional case studies share a row on desktop', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const cards = page.locator('.projects-grid--more .project-card');
-  await expect(cards).toHaveCount(2);
+  await expect(cards).toHaveCount(3);
   const [first, second] = await Promise.all([cards.first().boundingBox(), cards.last().boundingBox()]);
   expect(first!.y).toBe(second!.y);
   expect(first!.x).toBeLessThan(second!.x);

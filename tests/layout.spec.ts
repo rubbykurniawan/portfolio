@@ -37,15 +37,20 @@ test('identitas terlihat di layar pertama mobile', async ({ page }) => {
   await expect(page.getByRole('link', { name: /get in touch/i })).toBeInViewport();
 });
 
-test('CTA proyek terlihat di mobile dan dua studi kasus unggulan mengikuti hero', async ({ page }) => {
+test('CTA proyek terlihat di mobile dan studi kasus Inventory mengikuti hero', async ({ page }) => {
   for (const viewport of [{ width: 320, height: 700 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
     await page.goto('/');
     await expect(page.getByRole('link', { name: 'Explore projects' })).toBeInViewport({ ratio: 1 });
-    const featured = page.locator('#home + #projects .projects-grid--featured');
-    await expect(featured.getByRole('button')).toHaveCount(2);
+    const featured = page.locator('#home + #projects .project-card--lead');
     await expect(featured).toContainText('15 transaction types');
-    await expect(featured).toContainText('vehicle capacity');
+    await expect(featured.locator('.inventory-flow__steps')).toContainText('Stock balances');
+    await expect(featured.locator('.inventory-flow__steps')).toContainText('COGS');
+    if (viewport.width === 320) {
+      const steps = featured.locator('.inventory-flow__steps > span:not([aria-hidden])');
+      const [first, last] = await Promise.all([steps.first().boundingBox(), steps.last().boundingBox()]);
+      expect(last!.y).toBeGreaterThan(first!.y);
+    }
   }
 });
 
@@ -58,6 +63,9 @@ test('proyek unggulan mulai terlihat di layar laptop dan memakai panel lebih leb
   const route = page.locator('[data-project-trigger="routes"]');
   await expect(inventory).toHaveAccessibleName(/15 transaction types/);
   expect((await inventory.boundingBox())!.width).toBeGreaterThan((await route.boundingBox())!.width);
+  const intro = await inventory.locator('.project-card__intro').boundingBox();
+  const flow = await inventory.locator('.inventory-flow').boundingBox();
+  expect(flow!.x).toBeGreaterThanOrEqual(intro!.x + intro!.width);
 });
 
 test('section pendukung memakai panel visual yang konsisten', async ({ page }) => {

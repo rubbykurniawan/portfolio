@@ -3,35 +3,72 @@ import { contrastRatio } from './helpers';
 
 async function readTokens(page) {
   return page.evaluate(() => {
-    const s = getComputedStyle(document.documentElement);
-    const get = (n: string) => s.getPropertyValue(n).trim();
-    return {
+    const probe = document.createElement('span');
+    probe.hidden = true;
+    document.body.append(probe);
+    const get = (n: string) => {
+      probe.style.color = `var(${n})`;
+      const rgb = getComputedStyle(probe).color.match(/\d+/g)!;
+      return '#' + rgb.map((value) => Number(value).toString(16).padStart(2, '0')).join('');
+    };
+    const tokens = {
       bg: get('--color-bg'),
+      surface: get('--color-surface'),
       text: get('--color-text'),
       accent: get('--color-accent'),
       onAccent: get('--color-on-accent'),
       muted: get('--color-muted'),
+      focus: get('--color-focus'),
+      controlBorder: get('--color-border-control'),
+      accentHover: get('--color-accent-strong'),
+      feature: get('--color-feature-end'),
+      featureText: get('--color-feature-muted'),
     };
+    probe.remove();
+    return tokens;
   });
 }
 
-test('token kontras memenuhi AA di dark', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('rk-theme', 'dark'));
-  await page.goto('/');
-  const t = await readTokens(page);
-  expect(contrastRatio(t.accent, t.bg)).toBeGreaterThanOrEqual(4.5);
-  expect(contrastRatio(t.text, t.bg)).toBeGreaterThanOrEqual(4.5);
-  expect(contrastRatio(t.muted, t.bg)).toBeGreaterThanOrEqual(4.5);
-  expect(contrastRatio(t.onAccent, t.accent)).toBeGreaterThanOrEqual(4.5);
-});
+for (const mode of ['light', 'dark'] as const) {
+  test(`token kontras memenuhi AA di ${mode}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: mode === 'light' ? 'dark' : 'light' });
+    await page.goto('/');
+    await page.locator(`[data-theme-choice="${mode}"]`).click();
+    const t = await readTokens(page);
+    for (const surface of [t.bg, t.surface]) {
+      expect(contrastRatio(t.accent, surface)).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(t.text, surface)).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(t.muted, surface)).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(t.focus, surface)).toBeGreaterThanOrEqual(3);
+      expect(contrastRatio(t.controlBorder, surface)).toBeGreaterThanOrEqual(3);
+    }
+    expect(contrastRatio(t.onAccent, t.accent)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(t.onAccent, t.accentHover)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(t.featureText, t.feature)).toBeGreaterThanOrEqual(4.5);
+  });
+}
 
-test('token kontras memenuhi AA di light', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('rk-theme', 'light'));
+test('System dan pilihan manual menghasilkan palet yang sama untuk mode yang sama', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
   await page.goto('/');
-  const t = await readTokens(page);
-  expect(contrastRatio(t.accent, t.bg)).toBeGreaterThanOrEqual(4.5);
-  expect(contrastRatio(t.text, t.bg)).toBeGreaterThanOrEqual(4.5);
-  expect(contrastRatio(t.onAccent, t.accent)).toBeGreaterThanOrEqual(4.5);
+  const themeSnapshot = () => page.evaluate(() => ({
+    background: getComputedStyle(document.body).backgroundColor,
+    tag: getComputedStyle(document.querySelector('.tag')!).backgroundColor,
+    accent: getComputedStyle(document.querySelector('.btn--primary')!).backgroundColor,
+    chrome: [...document.querySelectorAll<HTMLMetaElement>('[data-theme-color]')]
+      .find((meta) => matchMedia(meta.media).matches)?.content,
+  }));
+  const systemDark = await themeSnapshot();
+  await page.locator('[data-theme-choice="dark"]').click();
+  await expect.poll(themeSnapshot).toEqual(systemDark);
+
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect.poll(themeSnapshot).toEqual(systemDark);
+  await page.locator('[data-theme-choice="system"]').click();
+  await expect.poll(themeSnapshot).not.toEqual(systemDark);
+  const systemLight = await themeSnapshot();
+  await page.locator('[data-theme-choice="light"]').click();
+  await expect.poll(themeSnapshot).toEqual(systemLight);
 });
 
 test('theme mengikuti sistem dan tersimpan setelah reload', async ({ page }) => {

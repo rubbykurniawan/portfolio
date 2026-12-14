@@ -16,44 +16,6 @@
   color: var(--color-muted);
 }
 
-.expertise-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
-}
-
-.expertise-card {
-  min-width: 0;
-  padding: var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-bg);
-  box-shadow: var(--shadow-card);
-  transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
-}
-
-.expertise-card:hover {
-  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
-  transform: translateY(-2px);
-}
-
-.expertise-card h3 {
-  margin: 0 0 var(--space-2);
-  font-size: 1rem;
-}
-
-.expertise-card p {
-  color: var(--color-muted);
-  font-size: 0.9rem;
-}
-
-@media (min-width: 768px) {
-  .expertise-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
-}
-
 .eyebrow {
   margin: 0 0 var(--space-2);
   font-size: 0.75rem;
@@ -116,8 +78,7 @@
   flex-direction: column;
   padding: clamp(20px, 3vw, 36px);
   border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
-  background: linear-gradient(145deg,
-    color-mix(in srgb, var(--color-accent) 12%, var(--color-surface)), var(--color-surface) 80%);
+  background: color-mix(in srgb, var(--color-accent) 5%, var(--color-surface));
 }
 
 .stack-group__link {
@@ -219,8 +180,7 @@
 
 .timeline__item--current {
   border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-border));
-  background: linear-gradient(130deg,
-    color-mix(in srgb, var(--color-accent) 10%, var(--color-surface)), var(--color-surface) 65%);
+  background: color-mix(in srgb, var(--color-accent) 5%, var(--color-surface));
   box-shadow: var(--shadow-card);
 }
 
@@ -267,7 +227,8 @@
   }
 
   .timeline__item--current::before {
-    background: var(--color-accent);
+    background: var(--color-brand-detail);
+    border-color: var(--color-brand-detail);
   }
 
   .project-based-experience {
@@ -336,7 +297,10 @@
    ------------------------------------------------------------------ */
 
 .contact-panel {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 9%, var(--color-surface)), var(--color-surface) 72%);
+  display: grid;
+  align-items: center;
+  gap: var(--space-5);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
@@ -358,6 +322,8 @@
 
 @media (min-width: 768px) {
   .contact-panel {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-6);
     padding: var(--space-7);
   }
 }
@@ -369,7 +335,7 @@
 }
 
 .contact-panel__languages {
-  margin: var(--space-2) 0 var(--space-4);
+  margin-top: var(--space-2);
   color: var(--color-muted);
   font-size: 0.875rem;
 }
@@ -405,17 +371,20 @@
 
 .hero {
   padding-block: clamp(28px, 3.5vw, 56px) clamp(28px, 3vw, 48px);
-  background: radial-gradient(ellipse at 85% 22%,
-    color-mix(in srgb, var(--color-accent) 9%, var(--color-bg)),
-    var(--color-bg) 68%);
 }
 
 .hero__inner {
   display: grid;
-  gap: var(--space-6);
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'copy copy'
+    'media stats';
+  align-items: center;
+  gap: var(--space-4);
 }
 
 .hero__copy {
+  grid-area: copy;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -429,17 +398,14 @@
 
 .hero__role {
   margin-bottom: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  font-weight: 750;
   color: var(--color-accent);
 }
 
 .hero__stack {
   margin-top: var(--space-3);
   color: var(--color-muted);
-  font-family: var(--font-mono);
   font-size: 0.9rem;
   overflow-wrap: anywhere;
 }
@@ -452,12 +418,6 @@
   line-height: 1.35;
 }
 
-.hero__description {
-  margin-top: var(--space-2);
-  color: var(--color-muted);
-  max-width: 48ch;
-}
-
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -466,12 +426,14 @@
 }
 
 .hero__media {
+  grid-area: media;
+  position: relative;
   margin: 0;
   justify-self: center;
-  width: min(100%, 132px);
+  width: 116px;
   padding: 6px;
   border: 1px solid color-mix(in srgb, var(--color-accent) 32%, var(--color-border));
-  border-radius: 50%;
+  border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
 }
@@ -485,32 +447,24 @@
 }
 
 .hero__stats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: var(--space-5) var(--space-7);
-  margin: 0;
-  border-top: 1px solid var(--color-border);
-  padding-top: var(--space-3);
+  grid-area: stats;
 }
 
 #projects {
   padding-top: clamp(36px, 4vw, 56px);
 }
 
-@media (max-width: 479px) {
-  .hero__inner {
-    gap: var(--space-4);
-  }
+#about {
+  padding-bottom: 0;
+}
 
+#about .section__head {
+  margin-bottom: var(--space-3);
+}
+
+@media (max-width: 479px) {
   .hero__actions .btn {
     padding-inline: var(--space-3);
-  }
-
-  .hero__stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3);
   }
 }
 
@@ -536,29 +490,16 @@
 }
 
 @media (min-width: 768px) {
-  .hero__media {
-    width: min(100%, 224px);
-  }
-}
-
-@media (min-width: 1024px) {
   .hero__inner {
-    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(224px, 0.75fr);
     grid-template-areas:
       'copy media'
       'stats media';
-    gap: var(--space-5) var(--space-8);
-    align-items: start;
-  }
-
-  .hero__copy {
-    grid-area: copy;
+    gap: var(--space-4) clamp(24px, 5vw, 64px);
   }
 
   .hero__media {
-    grid-area: media;
-    align-self: center;
-    width: min(100%, 340px);
+    width: min(100%, 296px);
     padding: var(--space-5);
     border-radius: var(--radius-lg);
     background-color: var(--color-surface-2);
@@ -567,9 +508,5 @@
       linear-gradient(to right, var(--color-border) 1px, transparent 1px),
       linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
     background-size: auto, 24px 24px, 24px 24px;
-  }
-
-  .hero__stats {
-    grid-area: stats;
   }
 }

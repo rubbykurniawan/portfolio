@@ -1,5 +1,4 @@
 const KEY = 'rk-theme';
-const media = window.matchMedia('(prefers-color-scheme: dark)');
 const choices = new Set(['system', 'light', 'dark']);
 
 function storedPreference() {
@@ -11,19 +10,20 @@ function storedPreference() {
   }
 }
 
-function apply(preference) {
-  const root = document.documentElement;
-  root.dataset.theme = preference;
-  root.style.colorScheme = preference === 'system' ? 'light dark' : preference;
-}
-
 export function initTheme() {
   const buttons = document.querySelectorAll('[data-theme-choice]');
+  const themeColors = document.querySelectorAll('[data-theme-color]');
   let preference;
 
   function selectTheme(next) {
     preference = next;
-    apply(preference);
+    document.documentElement.dataset.theme = preference;
+    for (const meta of themeColors) {
+      const mode = meta.dataset.themeColor;
+      meta.media = preference === 'system'
+        ? `(prefers-color-scheme: ${mode})`
+        : preference === mode ? 'all' : 'not all';
+    }
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(button.dataset.themeChoice === preference));
     }
@@ -42,8 +42,4 @@ export function initTheme() {
       }
     });
   }
-
-  media.addEventListener('change', () => {
-    if (preference === 'system') apply('system');
-  });
 }
