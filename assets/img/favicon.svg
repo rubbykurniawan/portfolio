@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <rect width="64" height="64" rx="14" fill="#142448"/>
   <text x="32" y="42" font-family="Plus Jakarta Sans, sans-serif" font-size="30" font-weight="700" fill="#edf2ff" text-anchor="middle">RK</text>
-  <path d="M19 51h20" stroke="#e5a778" stroke-width="2" />
-  <circle cx="44" cy="51" r="2.5" fill="#e5a778" />
+  <path d="M19 51h20" stroke="#a3b8ff" stroke-width="2" />
+  <circle cx="44" cy="51" r="2.5" fill="#a3b8ff" />
 </svg>

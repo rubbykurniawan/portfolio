@@ -66,3 +66,18 @@ test('Contact tidak tetap aktif setelah kembali ke Technical Skills', async ({ p
   await page.locator('#skills').scrollIntoViewIfNeeded();
   await expect(page.locator('.nav__link[aria-current="location"]')).toHaveCount(0);
 });
+
+test('Experience anchor clears the sticky header at each navigation breakpoint', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [360, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/#experience');
+    const heading = page.getByRole('heading', { name: 'Professional experience' });
+    const header = page.locator('.site-header');
+    await expect.poll(async () => {
+      const [target, bar] = await Promise.all([heading.boundingBox(), header.boundingBox()]);
+      return target!.y - (bar!.y + bar!.height);
+    }).toBeGreaterThanOrEqual(0);
+    await expect(page.locator('.nav__link[href="#experience"]')).toHaveAttribute('aria-current', 'location');
+  }
+});

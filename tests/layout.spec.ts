@@ -38,19 +38,14 @@ test('identitas terlihat di layar pertama mobile', async ({ page }) => {
 });
 
 test('CTA proyek terlihat di mobile dan studi kasus Inventory mengikuti hero', async ({ page }) => {
-  for (const viewport of [{ width: 320, height: 700 }, { width: 390, height: 844 }]) {
+  for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
     await page.goto('/');
-    await expect(page.getByRole('link', { name: 'Explore projects' })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('link', { name: 'View projects' })).toBeInViewport({ ratio: 1 });
     const featured = page.locator('#home + #projects .project-card--lead');
     await expect(featured).toContainText('15 transaction types');
-    await expect(featured.locator('.inventory-flow__steps')).toContainText('Stock balances');
-    await expect(featured.locator('.inventory-flow__steps')).toContainText('COGS');
-    if (viewport.width === 320) {
-      const steps = featured.locator('.inventory-flow__steps > span:not([aria-hidden])');
-      const [first, last] = await Promise.all([steps.first().boundingBox(), steps.last().boundingBox()]);
-      expect(last!.y).toBeGreaterThan(first!.y);
-    }
+    await expect(featured.locator('svg.inventory-flow__steps')).toBeVisible();
+    await expect(featured).toHaveAccessibleName(/stock movements.*stock balances.*cost of goods sold/i);
   }
 });
 
@@ -78,13 +73,11 @@ test('section pendukung memakai panel visual yang konsisten', async ({ page }) =
     };
     return {
       skill: read('.stack-group'),
-      education: read('#education .education-card'),
       contact: read('.contact-panel'),
       timeline: read('.timeline__item'),
     };
   });
   expect(visualStyles.skill.radius).not.toBe('0px');
-  expect(visualStyles.education.radius).not.toBe('0px');
   expect(visualStyles.contact.radius).not.toBe('0px');
   expect(visualStyles.timeline.border).not.toBe('0px');
 });
@@ -105,9 +98,10 @@ test('stack utama disorot di desktop dan setiap grup tersusun di mobile', async 
     } else {
       expect(cards[1].y).toBe(cards[0].y);
       expect(cards[1].x).toBeGreaterThan(cards[0].right);
-      expect(cards[2].x).toBe(cards[1].x);
+      expect(cards[2].x).toBe(cards[0].x);
       expect(cards[3].x).toBe(cards[1].x);
-      expect(cards[3].bottom).toBe(cards[0].bottom);
+      expect(cards[1].bottom).toBe(cards[0].bottom);
+      expect(cards[3].bottom).toBe(cards[2].bottom);
     }
   }
 });

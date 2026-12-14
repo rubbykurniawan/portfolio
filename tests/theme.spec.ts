@@ -14,15 +14,19 @@ async function readTokens(page) {
     const tokens = {
       bg: get('--color-bg'),
       surface: get('--color-surface'),
+      raised: get('--color-surface-raised'),
       text: get('--color-text'),
       accent: get('--color-accent'),
       onAccent: get('--color-on-accent'),
-      muted: get('--color-muted'),
+      secondary: get('--color-text-secondary'),
+      muted: get('--color-text-muted'),
       focus: get('--color-focus'),
       controlBorder: get('--color-border-control'),
       accentHover: get('--color-accent-strong'),
       feature: get('--color-feature-end'),
       featureText: get('--color-feature-muted'),
+      diagramSurface: get('--color-feature-surface'),
+      diagramBorder: get('--color-feature-border'),
     };
     probe.remove();
     return tokens;
@@ -33,18 +37,22 @@ for (const mode of ['light', 'dark'] as const) {
   test(`token kontras memenuhi AA di ${mode}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: mode === 'light' ? 'dark' : 'light' });
     await page.goto('/');
-    await page.locator(`[data-theme-choice="${mode}"]`).click();
+    const cycle = page.locator('[data-theme-cycle]');
+    await cycle.click();
+    if (mode === 'dark') await cycle.click();
     const t = await readTokens(page);
-    for (const surface of [t.bg, t.surface]) {
+    for (const surface of [t.bg, t.surface, t.raised]) {
       expect(contrastRatio(t.accent, surface)).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(t.text, surface)).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(t.muted, surface)).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(t.secondary, surface)).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(t.focus, surface)).toBeGreaterThanOrEqual(3);
-      expect(contrastRatio(t.controlBorder, surface)).toBeGreaterThanOrEqual(3);
     }
+    expect(contrastRatio(t.controlBorder, t.surface)).toBeGreaterThanOrEqual(3);
     expect(contrastRatio(t.onAccent, t.accent)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(t.onAccent, t.accentHover)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(t.featureText, t.feature)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(t.diagramBorder, t.diagramSurface)).toBeGreaterThanOrEqual(3);
   });
 }
 
@@ -59,15 +67,17 @@ test('System dan pilihan manual menghasilkan palet yang sama untuk mode yang sam
       .find((meta) => matchMedia(meta.media).matches)?.content,
   }));
   const systemDark = await themeSnapshot();
-  await page.locator('[data-theme-choice="dark"]').click();
+  const cycle = page.locator('[data-theme-cycle]');
+  await cycle.click();
+  await cycle.click();
   await expect.poll(themeSnapshot).toEqual(systemDark);
 
   await page.emulateMedia({ colorScheme: 'light' });
   await expect.poll(themeSnapshot).toEqual(systemDark);
-  await page.locator('[data-theme-choice="system"]').click();
+  await cycle.click();
   await expect.poll(themeSnapshot).not.toEqual(systemDark);
   const systemLight = await themeSnapshot();
-  await page.locator('[data-theme-choice="light"]').click();
+  await cycle.click();
   await expect.poll(themeSnapshot).toEqual(systemLight);
 });
 
@@ -79,22 +89,22 @@ test('theme mengikuti sistem dan tersimpan setelah reload', async ({ page }) => 
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe(lightBg);
 
-  const light = page.getByRole('button', { name: 'Light theme' });
-  const system = page.getByRole('button', { name: 'System theme' });
-  await light.click();
+  const cycle = page.locator('[data-theme-cycle]');
+  await cycle.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(light).toHaveAttribute('aria-pressed', 'true');
+  await expect(cycle).toHaveAccessibleName('Theme: Light. Switch to Dark.');
 
-  await system.click();
-  await expect(system).toHaveAttribute('aria-pressed', 'true');
+  await cycle.click();
+  await cycle.click();
+  await expect(cycle).toHaveAccessibleName('Theme: System. Switch to Light.');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'system');
   await expect.poll(() => page.evaluate(() => localStorage.getItem('rk-theme'))).toBeNull();
 });
 
-test('tipografi memakai Plus Jakarta Sans', async ({ page }) => {
+test('tipografi memakai Inter', async ({ page }) => {
   await page.goto('/');
   const family = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
-  expect(family).toContain('Plus Jakarta Sans');
+  expect(family).toContain('Inter');
 });

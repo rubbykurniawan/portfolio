@@ -8,14 +8,17 @@
   <meta name="description" content="Rubby Kurniawan is a Backend Engineer building Go services for collateral management at PNM, with prior experience in retail and logistics APIs and transaction systems.">
   <link rel="canonical" href="https://rubbykurniawan.netlify.app/">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#f6f4ee" data-theme-color="light" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e1424" data-theme-color="dark" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f8fa" data-theme-color="light" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101522" data-theme-color="dark" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rubby Kurniawan — Backend Engineer">
   <meta property="og:description" content="Backend engineering in Go and Ruby on Rails, from collateral management at PNM to inventory and logistics systems at aha.id.">
   <meta property="og:image" content="https://rubbykurniawan.netlify.app/assets/img/og-image.png">
   <meta property="og:url" content="https://rubbykurniawan.netlify.app/">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rubby Kurniawan ? Backend Engineer">
+  <meta name="twitter:description" content="Go, Ruby on Rails, and PostgreSQL. Backend engineering for reliable transaction systems.">
+  <meta name="twitter:image" content="https://rubbykurniawan.netlify.app/assets/img/og-image.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,6 +43,7 @@
       document.documentElement.classList.add('js');
     })();
   </script>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
@@ -56,15 +60,15 @@
       <nav id="site-menu" class="nav-sheet" aria-label="Main navigation">
         <ul class="nav__list">
           <li><a class="nav__link" href="#projects">Projects</a></li>
-          <li><a class="nav__link" href="#about">About</a></li>
           <li><a class="nav__link" href="#experience">Experience</a></li>
+          <li><a class="nav__link" href="#about">About</a></li>
           <li><a class="nav__link nav__link--contact" href="#contact">Contact</a></li>
+          <li class="nav__mobile-cv"><a class="btn btn--primary" href="/cv.pdf" download data-cv-placeholder>Download CV</a></li>
         </ul>
       </nav>
       <div class="header-actions">
-        <div class="theme-picker" role="group" aria-label="Color theme">
-          <button class="theme-toggle" type="button" data-theme-choice="system" aria-label="System theme" aria-pressed="true" title="System theme">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
+        <button class="theme-toggle" type="button" data-theme-cycle aria-label="Theme: System. Switch to Light." title="Theme: System. Switch to Light.">
+          <svg data-theme-icon="system" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 7V4M3 12v3m18-3v3"/>
               <circle cx="12" cy="3" r="1" fill="currentColor" stroke="none"/>
               <rect x="5" y="7" width="14" height="13" rx="4"/>
@@ -72,19 +76,15 @@
               <circle cx="9" cy="12" r="1.15" fill="currentColor" stroke="none"/>
               <circle cx="15" cy="12" r="1.15" fill="currentColor" stroke="none"/>
             </svg>
-          </button>
-          <button class="theme-toggle" type="button" data-theme-choice="light" aria-label="Light theme" aria-pressed="false" title="Light theme">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
+          <svg data-theme-icon="light" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="4"/>
               <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
             </svg>
-          </button>
-          <button class="theme-toggle" type="button" data-theme-choice="dark" aria-label="Dark theme" aria-pressed="false" title="Dark theme">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
+          <svg data-theme-icon="dark" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20.5 15.2A8.8 8.8 0 0 1 8.8 3.5 8.8 8.8 0 1 0 20.5 15.2Z"/>
             </svg>
-          </button>
-        </div>
+        </button>
+        <a class="btn btn--primary header-cv" href="/cv.pdf" download data-cv-placeholder>Download CV</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
           <span aria-hidden="true"></span><span aria-hidden="true"></span>
         </button>
@@ -93,28 +93,33 @@
   </header>
   <div class="nav-scrim" hidden></div>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section id="home" class="hero">
       <div class="container hero__inner">
         <div class="hero__copy">
-          <p class="hero__role">Backend Engineer</p>
-          <h1 class="hero__title">Rubby Kurniawan</h1>
-          <p class="hero__lead">Building Go services for collateral management at PNM.</p>
-          <p class="hero__stack">Go · Ruby on Rails · PostgreSQL</p>
+          <p class="hero__availability">Open to remote work and relocation in Europe</p>
+          <h1 class="hero__title">Backend engineer for reliable transactions.</h1>
+          <p class="hero__lead">I build collateral management services at PNM. Previously, I built production APIs for retail and logistics.</p>
+          <ul class="tech-line" aria-label="Core technologies">
+            <li>Go</li><li>Ruby on Rails</li><li>PostgreSQL</li><li>gRPC</li><li>Redis</li>
+          </ul>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#projects">Explore projects</a>
+            <a class="btn btn--primary" href="#projects">View projects</a>
             <a class="btn btn--ghost" href="#contact">Get in touch</a>
+            <a class="btn btn--text" href="/cv.pdf" download data-cv-placeholder>Download CV</a>
           </div>
         </div>
         <figure class="hero__media">
           <picture>
-            <source type="image/avif" srcset="assets/img/profile-480.avif 480w, assets/img/profile-720.avif 720w, assets/img/profile-960.avif 960w" sizes="(min-width: 900px) 254px, (min-width: 768px) 26vw, 102px">
-            <source type="image/webp" srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w" sizes="(min-width: 900px) 254px, (min-width: 768px) 26vw, 102px">
-            <img class="hero__portrait" src="assets/img/profile-720.jpg" srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w" width="960" height="1200" alt="Rubby Kurniawan" loading="eager" fetchpriority="high" decoding="async">
+            <source type="image/avif" srcset="assets/img/profile-480.avif 480w, assets/img/profile-720.avif 720w, assets/img/profile-960.avif 960w" sizes="(min-width: 768px) 300px, 80px">
+            <source type="image/webp" srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w" sizes="(min-width: 768px) 300px, 80px">
+            <img class="hero__portrait" src="assets/img/profile-720.jpg" srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w" width="960" height="1200" alt="Portrait of Rubby Kurniawan" loading="eager" fetchpriority="high" decoding="async">
           </picture>
         </figure>
         <dl class="hero__stats" aria-label="Professional scope">
           <div class="stat"><dt class="stat__label">Professional experience</dt><dd class="stat__value">6+ years</dd></div>
+          <div class="stat"><dt class="stat__label">REST endpoints</dt><dd class="stat__value">50+</dd></div>
+          <div class="stat"><dt class="stat__label">Transaction types</dt><dd class="stat__value">15</dd></div>
         </dl>
       </div>
     </section>
@@ -128,15 +133,29 @@
           <span class="project-card__intro">
             <span class="project-card__meta">Featured case study at aha.id</span>
             <span class="project-card__title">Inventory Transaction Engine</span>
-            <span class="project-card__summary">I designed and maintained the engine that keeps stock balances, cost of goods sold, and automated pricing calculations in sync.</span>
+            <span class="project-card__summary">Kept stock movements, balances, and cost of goods sold consistent across inventory transactions.</span>
+            <span class="project-card__outcomes">
+              <span>Tracked stock movements and balances.</span>
+              <span>Calculated cost of goods sold (COGS).</span>
+              <span>Supported automated pricing calculations.</span>
+            </span>
           </span>
           <span class="inventory-flow">
             <span class="inventory-flow__metric"><strong>15</strong> transaction types</span>
-            <span class="inventory-flow__steps">
-              <span>Stock movements</span><span aria-hidden="true">→</span>
-              <span>Stock balances</span><span aria-hidden="true">→</span>
-              <span>COGS</span>
-            </span>
+            <span class="sr-only">Flow: stock movements, stock balances, then cost of goods sold.</span>
+            <svg class="inventory-flow__steps" viewBox="0 0 360 78" aria-hidden="true">
+              <g class="inventory-flow__nodes">
+                <rect x="1" y="10" width="104" height="58" rx="8"/>
+                <rect x="128" y="10" width="104" height="58" rx="8"/>
+                <rect x="255" y="10" width="104" height="58" rx="8"/>
+              </g>
+              <path class="inventory-flow__edges" d="M107 39h17m-5-5 5 5-5 5m115-5h17m-5-5 5 5-5 5"/>
+              <g class="inventory-flow__labels" text-anchor="middle">
+                <text x="53" y="35">Stock</text><text x="53" y="54">movements</text>
+                <text x="180" y="35">Stock</text><text x="180" y="54">balances</text>
+                <text x="307" y="44">COGS</text>
+              </g>
+            </svg>
           </span>
           <span class="project-card__cta">Read case study <span aria-hidden="true">→</span></span>
         </button>
@@ -145,22 +164,31 @@
           <button class="project-card project-card--button" type="button" data-project-trigger="routes" aria-haspopup="dialog">
             <span class="project-card__meta">Logistics · Route assignment</span>
             <span class="project-card__title">Automatic Route Assignment (ARA)</span>
-            <span class="project-card__summary">I built a scheduling module that uses geofences and coordinates to assign routes, then checks product volume against vehicle capacity.</span>
-            <span class="tag-list"><span class="tag">Geofences</span><span class="tag">Capacity rules</span><span class="tag">Logistics</span></span>
+            <span class="project-card__summary">Automated delivery assignment by matching orders to delivery areas and checking load volume against vehicle capacity.</span>
+            <span class="project-tags">
+              <span class="project-tags__row"><span class="project-tags__label">Domain</span><span class="tag">Logistics</span></span>
+              <span class="project-tags__row"><span class="project-tags__label">Tech</span><span class="tag tag--outlined">Geofencing</span><span class="tag tag--outlined">Capacity rules</span></span>
+            </span>
             <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
           </button>
           <button class="project-card project-card--button" type="button" data-project-trigger="pricing" aria-haspopup="dialog">
             <span class="project-card__meta">Pricing · Approval workflow</span>
             <span class="project-card__title">Pricing &amp; Margin Management</span>
-            <span class="project-card__summary">I connected pricing and margin calculations to the approval workflow so mobile users can see the results and track submitted changes.</span>
-            <span class="tag-list"><span class="tag">Pricing</span><span class="tag">Business rules</span><span class="tag">Mobile workflow</span></span>
+            <span class="project-card__summary">Connected rule-based margin calculations and price approvals to the mobile app.</span>
+            <span class="project-tags">
+              <span class="project-tags__row"><span class="project-tags__label">Domain</span><span class="tag">Pricing</span></span>
+              <span class="project-tags__row"><span class="project-tags__label">Tech</span><span class="tag tag--outlined">Rule-based calculations</span><span class="tag tag--outlined">Mobile integration</span></span>
+            </span>
             <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
           </button>
           <button class="project-card project-card--button" type="button" data-project-trigger="reporting" aria-haspopup="dialog">
             <span class="project-card__meta">Reporting · Data queries</span>
             <span class="project-card__title">Transaction Analytics</span>
-            <span class="project-card__summary">I used SQL and business calculations to turn customer transactions into aggregated insights for marketing operations.</span>
-            <span class="tag-list"><span class="tag">SQL</span><span class="tag">Aggregations</span><span class="tag">Reporting rules</span></span>
+            <span class="project-card__summary">Turned customer transactions into aggregated insights for marketing teams.</span>
+            <span class="project-tags">
+              <span class="project-tags__row"><span class="project-tags__label">Domain</span><span class="tag">Reporting</span></span>
+              <span class="project-tags__row"><span class="project-tags__label">Tech</span><span class="tag tag--outlined">SQL</span><span class="tag tag--outlined">Aggregations</span></span>
+            </span>
             <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
           </button>
         </div>
@@ -172,11 +200,48 @@
         <header class="section__head">
           <h2 class="section__title">How I work</h2>
         </header>
-        <p class="body-copy" id="expertise">I work with product, business, frontend, and mobile teams to translate operational rules into backend services. In production, I trace slow queries, database locking, and inconsistent transaction data across application and database layers.</p>
+        <div class="principles" id="expertise">
+          <article class="principle">
+            <svg class="principle__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 21a8 8 0 0 0-16 0"/>
+              <circle cx="10" cy="8" r="5"/>
+              <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>
+            </svg>
+            <h3>Cross-team collaboration</h3>
+            <p>Translate operational requirements with product, business, frontend, and mobile teams.</p>
+          </article>
+          <article class="principle">
+            <svg class="principle__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20v-9"/>
+              <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"/>
+              <path d="M14.12 3.88 16 2"/>
+              <path d="M21 21a4 4 0 0 0-3.81-4"/>
+              <path d="M21 5a4 4 0 0 1-3.55 3.97"/>
+              <path d="M22 13h-4"/>
+              <path d="M3 21a4 4 0 0 1 3.81-4"/>
+              <path d="M3 5a4 4 0 0 0 3.55 3.97"/>
+              <path d="M6 13H2"/>
+              <path d="m8 2 1.88 1.88"/>
+              <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"/>
+            </svg>
+            <h3>Production debugging</h3>
+            <p>Trace slow queries and locking across application and database layers.</p>
+          </article>
+          <article class="principle">
+            <svg class="principle__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/>
+              <path d="M3 5v14a9 3 0 0 0 18 0V5"/>
+              <path d="M3 12a9 3 0 0 0 18 0"/>
+            </svg>
+            <h3>Data consistency</h3>
+            <p>Design transaction workflows that keep stock and costing aligned.</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <section id="experience" class="section">
+      <!-- TODO(Rubby): Verify the exact start and end dates for the roles below. -->
       <div class="container">
         <header class="section__head">
           <h2 class="section__title">Professional experience</h2>
@@ -184,7 +249,7 @@
         <ol class="timeline">
           <li class="timeline__item timeline__item--current">
             <div class="timeline__identity">
-              <span class="timeline__status">Current role</span>
+              <span class="timeline__status">Current</span>
               <h3 class="timeline__role">Backend Developer (Golang)</h3>
               <p class="timeline__company">PT Permodalan Nasional Madani (PNM)</p>
               <p class="timeline__domain">PCS · Collateral Management</p>
@@ -211,23 +276,31 @@
               <li><strong>PostgreSQL and analytics</strong> Resolved locking and query performance issues and built SQL reports that aggregated customer transactions for marketing teams.</li>
             </ul>
           </li>
-          <li class="timeline__item">
+          <li class="timeline__item timeline__item--older" id="project-based-experience">
+            <div class="timeline__identity">
+              <h3 class="timeline__role">Web Developer</h3>
+              <p class="timeline__company">DrevoTech</p>
+              <p class="timeline__domain">Project-based</p>
+              <p class="timeline__meta"><time datetime="2022-11">Nov 2022</time> &mdash; <time datetime="2023-04">Apr 2023</time></p>
+              <button class="timeline__expand" type="button" aria-expanded="false" aria-controls="older-role-0" hidden>Show role details</button>
+            </div>
+            <ul class="timeline__list" id="older-role-0" role="list">
+              <li><strong>Payments and data access</strong> Integrated Xendit payments into a travel platform and optimized data access for existing web features.</li>
+            </ul>
+          </li>
+          <li class="timeline__item timeline__item--older">
             <div class="timeline__identity">
               <h3 class="timeline__role">Backend Developer</h3>
               <p class="timeline__company">PT Kode Karya Abadi (iteacode)</p>
-              <p class="timeline__meta"><time datetime="2020-03">Mar 2020</time> — <time datetime="2020-07">Jul 2020</time></p>
+              <p class="timeline__domain">Retail applications</p>
+              <p class="timeline__meta"><time datetime="2020-03">Mar 2020</time> &mdash; <time datetime="2020-07">Jul 2020</time></p>
+              <button class="timeline__expand" type="button" aria-expanded="false" aria-controls="older-role-1" hidden>Show role details</button>
             </div>
-            <ul class="timeline__list" role="list">
+            <ul class="timeline__list" id="older-role-1" role="list">
               <li><strong>Retail application development</strong> Built backend features, optimized database queries, and fixed defects in existing workflows.</li>
             </ul>
           </li>
         </ol>
-        <div class="project-based-experience" id="project-based-experience">
-          <p class="eyebrow">Project-based experience</p>
-          <h3>Web Developer · DrevoTech</h3>
-          <p class="timeline__meta"><time datetime="2022-11">Nov 2022</time> — <time datetime="2023-04">Apr 2023</time></p>
-          <p class="body-copy">Integrated Xendit payments into a travel platform and optimized data access for existing web features.</p>
-        </div>
       </div>
     </section>
 
@@ -237,37 +310,19 @@
           <h2 class="section__title">Tools and technologies</h2>
         </header>
         <div class="stack-grid">
-          <article class="stack-group stack-group--primary">
-            <h3 class="stack-group__title">Core backend stack</h3>
-            <ul class="stack-list stack-list--core" role="list">
-              <li class="stack-item">
-                <strong>Go &amp; Gin</strong>
-                <span>Collateral management services at PNM.</span>
-              </li>
-              <li class="stack-item">
-                <strong>Ruby on Rails</strong>
-                <span>Retail and logistics APIs at aha.id, with selected functionality migrated to Go.</span>
-              </li>
-            </ul>
-            <ul class="stack-list" role="list">
-              <li class="stack-item">Asynchronous processing</li>
-            </ul>
-            <a class="stack-group__link" href="#experience">See backend experience <span aria-hidden="true">→</span></a>
-          </article>
           <article class="stack-group">
-            <h3 class="stack-group__title">APIs &amp; integrations</h3>
-            <p class="stack-group__context">REST endpoints for web and mobile, plus service integrations for authentication and branch data.</p>
+            <h3 class="stack-group__title">Languages &amp; frameworks</h3>
             <ul class="stack-list" role="list">
-              <li class="stack-item">REST APIs</li>
-              <li class="stack-item">gRPC</li>
-              <li class="stack-item">Protocol Buffers</li>
+              <li class="stack-item stack-item--core">Go</li>
+              <li class="stack-item stack-item--core">Ruby on Rails</li>
+              <li class="stack-item">Gin</li>
+              <li class="stack-item">Asynchronous processing</li>
             </ul>
           </article>
           <article class="stack-group">
             <h3 class="stack-group__title">Data &amp; performance</h3>
-            <p class="stack-group__context">Production query tuning, database locking, and transaction consistency.</p>
             <ul class="stack-list" role="list">
-              <li class="stack-item">PostgreSQL</li>
+              <li class="stack-item stack-item--core">PostgreSQL</li>
               <li class="stack-item">MySQL</li>
               <li class="stack-item">Redis</li>
               <li class="stack-item">SQL</li>
@@ -277,8 +332,15 @@
             </ul>
           </article>
           <article class="stack-group">
-            <h3 class="stack-group__title">Engineering</h3>
-            <p class="stack-group__context">Automated tests, code review, and GitLab merge requests for QA.</p>
+            <h3 class="stack-group__title">APIs &amp; integrations</h3>
+            <ul class="stack-list" role="list">
+              <li class="stack-item">REST APIs</li>
+              <li class="stack-item">gRPC</li>
+              <li class="stack-item">Protocol Buffers</li>
+            </ul>
+          </article>
+          <article class="stack-group">
+            <h3 class="stack-group__title">Engineering &amp; tooling</h3>
             <ul class="stack-list" role="list">
               <li class="stack-item">Docker</li>
               <li class="stack-item">Linux</li>
@@ -295,11 +357,20 @@
 
     <section id="education" class="section section--surface">
       <div class="container">
-        <header class="section__head education-card">
-          <p class="eyebrow">Education</p>
-          <h2 class="section__title">Universitas Langlangbuana</h2>
-          <p class="section__lead">Bachelor of Engineering in Informatics Engineering</p>
+        <header class="section__head">
+          <h2 class="section__title">Background</h2>
         </header>
+        <div class="background-grid">
+          <div>
+            <h3>Education</h3>
+            <p>Universitas Langlangbuana</p>
+            <p class="body-copy">B.Eng. in Informatics Engineering</p>
+          </div>
+          <div>
+            <h3>Languages</h3>
+            <p class="body-copy">Indonesian (native), English (professional working proficiency), German (A1)</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -307,35 +378,21 @@
       <div class="container">
         <div class="contact-panel">
           <div>
-            <h2 class="section__title">Let’s talk about what your team is building</h2>
-            <p class="section__lead">Based in Indonesia. Open to remote work and relocation to Europe.</p>
-            <p class="contact-panel__languages">Indonesian (native) · English (professional working proficiency) · German (A1)</p>
+            <h2 class="section__title">Open to remote roles and relocation to Europe.</h2>
+            <p class="section__lead">Let's talk about what your team is building.</p>
+            <p class="contact-panel__meta">Indonesia (UTC+7)</p>
+            <p class="contact-panel__meta">[PLACEHOLDER: work authorization / visa status]</p>
           </div>
-          <div>
-            <div class="contact-panel__actions">
-              <a class="btn btn--primary" href="mailto:rubbyk21@gmail.com">Email me</a>
-              <a class="btn btn--ghost" href="https://www.linkedin.com/in/rubby-kurniawan-85b739155" rel="me">LinkedIn</a>
-            </div>
-            <ul class="contact-links">
-              <li><button id="copy-email" type="button" data-email="rubbyk21@gmail.com">Copy email</button></li>
-              <li><a href="https://github.com/rubbykurniawan" rel="me">GitHub</a></li>
-            </ul>
-            <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
+          <div class="contact-panel__actions">
+            <a class="btn btn--primary" href="mailto:rubbyk21@gmail.com"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/rubby-kurniawan-85b739155" rel="me"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v11m0-16v1m5 4v11m0-6a4 4 0 0 1 8 0v6"/></svg>LinkedIn</a>
+            <a class="btn btn--ghost" href="https://github.com/rubbykurniawan" rel="me"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 4v-3a3 3 0 0 0-1-2c3-.3 6-1.4 6-6a4.5 4.5 0 0 0-1-3 4 4 0 0 0 0-3s-1-.3-3 1a11 11 0 0 0-6 0C8 4 7 4 7 4a4 4 0 0 0 0 3 4.5 4.5 0 0 0-1 3c0 4.6 3 5.7 6 6a3 3 0 0 0-1 2v3"/></svg>GitHub</a>
+            <button class="btn btn--ghost" id="copy-email" type="button" data-email="rubbyk21@gmail.com"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy email</span></button>
+            <a class="btn btn--ghost" href="/cv.pdf" download data-cv-placeholder><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Download CV</a>
           </div>
         </div>
       </div>
     </section>
-
-    <footer class="site-footer">
-      <div class="container site-footer__inner">
-        <a class="brand" href="#home">Rubby Kurniawan</a>
-        <p>Backend Engineer · © <span id="year"></span> Rubby Kurniawan</p>
-        <ul class="contact-links">
-          <li><a href="https://www.linkedin.com/in/rubby-kurniawan-85b739155" rel="me">LinkedIn</a></li>
-          <li><a href="https://github.com/rubbykurniawan" rel="me">GitHub</a></li>
-        </ul>
-      </div>
-    </footer>
 
     <template id="tpl-project-stock">
       <h2 id="project-dialog-title" class="dialog__title">Inventory Transaction Engine</h2>
@@ -344,6 +401,7 @@
       <section class="case-study__section"><h3>My contribution</h3><p>I designed and maintained the inventory transaction engine.</p></section>
       <section class="case-study__section"><h3>Approach</h3><p>The engine applies the rules for each transaction type to stock tracking, cost of goods sold (COGS), and pricing-related processing.</p></section>
       <section class="case-study__section"><h3>Outcome</h3><p>The engine supports automated pricing-related calculations alongside inventory tracking while maintaining transaction consistency.</p></section>
+      <p class="case-study__metric">[PLACEHOLDER: metric for inventory query time before and after optimization]</p>
     </template>
     <template id="tpl-project-routes">
       <h2 id="project-dialog-title" class="dialog__title">Automatic Route Assignment (ARA)</h2>
@@ -352,6 +410,7 @@
       <section class="case-study__section"><h3>My contribution</h3><p>I developed the logic that assigns orders to delivery routes.</p></section>
       <section class="case-study__section"><h3>Approach</h3><p>The logic matches coordinates against geofences and checks product volumes against vehicle capacity.</p></section>
       <section class="case-study__section"><h3>Outcome</h3><p>The module automates delivery scheduling and helps reduce overload risk by accounting for vehicle capacity before assigning orders.</p></section>
+      <p class="case-study__metric">[PLACEHOLDER: metric for deliveries assigned automatically per day]</p>
     </template>
     <template id="tpl-project-pricing">
       <h2 id="project-dialog-title" class="dialog__title">Pricing &amp; Margin Management</h2>
@@ -360,6 +419,7 @@
       <section class="case-study__section"><h3>My contribution</h3><p>I implemented pricing and margin calculations and the submission and approval workflows.</p></section>
       <section class="case-study__section"><h3>Approach</h3><p>I connected calculation results and workflow statuses to the mobile application.</p></section>
       <section class="case-study__section"><h3>Outcome</h3><p>The mobile workflow shows the calculated results alongside submission and approval status.</p></section>
+      <p class="case-study__metric">[PLACEHOLDER: metric for pricing approval turnaround before and after rollout]</p>
     </template>
     <template id="tpl-project-reporting">
       <h2 id="project-dialog-title" class="dialog__title">Transaction Analytics</h2>
@@ -368,6 +428,7 @@
       <section class="case-study__section"><h3>My contribution</h3><p>I developed SQL aggregation queries for transaction and marketing data.</p></section>
       <section class="case-study__section"><h3>Approach</h3><p>I expressed domain-specific calculations as query logic based on the reporting requirements.</p></section>
       <section class="case-study__section"><h3>Outcome</h3><p>The queries produce aggregates that follow the documented calculation rules.</p></section>
+      <p class="case-study__metric">[PLACEHOLDER: metric for report query time before and after optimization]</p>
     </template>
     <dialog id="project-dialog" class="dialog" aria-labelledby="project-dialog-title">
       <div class="dialog__panel">
@@ -376,6 +437,17 @@
       </div>
     </dialog>
   </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <a class="brand" href="#home">Rubby Kurniawan</a>
+      <p>Backend Engineer · © <span id="year"></span> Rubby Kurniawan</p>
+      <ul class="contact-links">
+        <li><a href="https://www.linkedin.com/in/rubby-kurniawan-85b739155" rel="me">LinkedIn</a></li>
+        <li><a href="https://github.com/rubbykurniawan" rel="me">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <p class="feedback-toast" id="copy-status" role="status" aria-live="polite"></p>
   <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

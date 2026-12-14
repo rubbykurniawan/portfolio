@@ -16,7 +16,8 @@ export function initNav() {
   let open = false;
 
   function focusables() {
-    return [...links, ...actions.querySelectorAll('button')];
+    return [...sheet.querySelectorAll('a'), ...actions.querySelectorAll('a, button')]
+      .filter((element) => element.getClientRects().length > 0);
   }
 
   function setOpen(next, options = {}) {
@@ -73,7 +74,13 @@ export function initNav() {
 
   links.forEach((link) => {
     link.addEventListener('click', () => {
-      if (open) setOpen(false);
+      if (!open) return;
+      setOpen(false);
+      const section = document.getElementById(link.hash.slice(1));
+      if (section) {
+        section.tabIndex = -1;
+        section.focus({ preventScroll: true });
+      }
     });
   });
 
@@ -81,40 +88,38 @@ export function initNav() {
     if (open && !mobile.matches) setOpen(false);
   });
 
-  /* Scroll spy: satu IntersectionObserver. */
-  const sections = document.querySelectorAll('main > section[id]');
-  const visibleSections = new Set();
+  const sections = [...document.querySelectorAll('main > section[id]')];
+  const contact = document.getElementById('contact');
+  let spy;
 
-  const spy = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          visibleSections.add(entry.target);
-        } else {
-          visibleSections.delete(entry.target);
-        }
-      }
-      const current = Array.from(sections).findLast((section) => visibleSections.has(section));
-      links.forEach((link) => {
-        if (current && link.hash === `#${current.id}`) {
-          link.setAttribute('aria-current', 'location');
-        } else {
-          link.removeAttribute('aria-current');
-        }
-      });
-    },
-    { rootMargin: '-45% 0px -50% 0px' },
-  );
-  sections.forEach((s) => spy.observe(s));
+  function updateLocation() {
+    const viewport = document.documentElement;
+    const readingLine = Math.max(header.offsetHeight + 24, window.innerHeight * 0.23);
+    const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= viewport.scrollHeight - 2;
+    const section = atEnd && contact ? contact : sections.find((element) => {
+      const { top, bottom } = element.getBoundingClientRect();
+      return top <= readingLine && bottom > readingLine;
+    });
+    for (const link of links) {
+      if (section && link.hash === `#${section.id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    header.classList.toggle('is-scrolled', window.scrollY > 4);
+  }
 
-  /* Header scrolled styling. */
-  window.addEventListener(
-    'scroll',
-    () => {
-      header.classList.toggle('is-scrolled', document.documentElement.scrollTop > 50);
-    },
-    { passive: true },
-  );
+  function observeSections() {
+    spy?.disconnect();
+    const line = Math.min(window.innerHeight - 1, Math.round(Math.max(header.offsetHeight + 24, window.innerHeight * 0.23)));
+    spy = new IntersectionObserver(updateLocation, {
+      rootMargin: `-${line}px 0px -${window.innerHeight - line - 1}px 0px`,
+    });
+    sections.forEach((section) => spy.observe(section));
+    updateLocation();
+  }
+
+  window.addEventListener('scroll', updateLocation, { passive: true });
+  window.addEventListener('resize', observeSections);
+  observeSections();
 
   setOpen(false);
 }

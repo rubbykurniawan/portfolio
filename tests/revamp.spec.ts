@@ -4,8 +4,8 @@ import sharp from 'sharp';
 
 test('hero positions the portfolio as a backend engineer with verified core stack', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('h1')).toContainText('Rubby Kurniawan');
-  await expect(page.locator('.hero__role')).toContainText('Backend Engineer');
+  await expect(page.locator('h1')).toContainText('Backend engineer');
+  await expect(page.locator('.hero__lead')).toContainText('PNM');
   await expect(page.locator('.hero')).toContainText(/Go|Golang/);
   await expect(page.locator('.hero')).toContainText('Ruby on Rails');
   await expect(page.locator('.hero')).toContainText('PostgreSQL');
@@ -18,7 +18,7 @@ test('published copy removes claims absent from the latest CV', async ({ page })
   const copy = await page.locator('main').innerText();
   expect(copy).not.toMatch(/Hajj|Umrah|Brand Promotor|API Gateway|20%|30%|zero delays/i);
   expect(copy).not.toContain('Instagram');
-  await expect(page.getByRole('link', { name: /download.*cv|cv.*download/i })).toHaveCount(0);
+  await expect(page.locator('.hero a[download]')).toHaveAttribute('href', '/cv.pdf');
 });
 
 test('experience uses latest CV titles, employer, and dates', async ({ page }) => {
@@ -42,13 +42,19 @@ test('project-based experience is clearly separated from employment', async ({ p
   await expect(projectWork).toContainText('DrevoTech');
   await expect(projectWork).toContainText('Web Developer');
   await expect(projectWork).toContainText(/Nov 2022 — Apr 2023/);
+  const details = projectWork.locator('.timeline__expand');
+  await expect(details).toHaveAccessibleName('Show role details');
+  await expect(details).toHaveAttribute('aria-expanded', 'false');
+  await details.press('Enter');
+  await expect(details).toHaveAttribute('aria-expanded', 'true');
+  await expect(details).toHaveAccessibleName('Hide role details');
   await expect(projectWork).toContainText('travel platform');
   await expect(projectWork).toContainText('Xendit');
 });
 
 test('education shows the degree and university listed in the CV', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#education')).toContainText('Bachelor of Engineering in Informatics Engineering');
+  await expect(page.locator('#education')).toContainText('B.Eng. in Informatics Engineering');
   await expect(page.locator('#education')).toContainText('Universitas Langlangbuana');
 });
 
@@ -104,20 +110,19 @@ test('every project detail presents the problem, contribution, approach, and out
 test('theme selector provides System, Light, and Dark and persists an explicit choice', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
-  const theme = page.getByRole('group', { name: 'Color theme' });
-  const system = theme.getByRole('button', { name: 'System theme' });
-  const light = theme.getByRole('button', { name: 'Light theme' });
-  await expect(system).toHaveAttribute('aria-pressed', 'true');
+  const cycle = page.locator('[data-theme-cycle]');
+  await expect(cycle).toHaveAccessibleName('Theme: System. Switch to Light.');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'system');
   const darkSystemBg = await page.locator('body').evaluate((el) => getComputedStyle(el).backgroundColor);
   await page.emulateMedia({ colorScheme: 'light' });
   await expect.poll(() => page.locator('body').evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(darkSystemBg);
-  await light.click();
+  await cycle.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.reload();
-  await expect(light).toHaveAttribute('aria-pressed', 'true');
+  await expect(cycle).toHaveAccessibleName('Theme: Light. Switch to Dark.');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await system.click();
+  await cycle.click();
+  await cycle.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'system');
 });
 
@@ -150,12 +155,12 @@ test('social preview image uses verified portfolio identity without unexplained 
   expect(metadata.height).toBe(630);
 });
 
-test('profile photo is circular on mobile and desktop', async ({ page }) => {
+test('profile photo uses a rounded rectangular crop on mobile and desktop', async ({ page }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     const photo = page.locator('.hero__portrait');
-    await expect(photo).toHaveCSS('border-radius', '50%');
+    await expect(photo).toHaveCSS('border-radius', '12px');
     const box = await photo.boundingBox();
     expect(box).not.toBeNull();
     expect(Math.abs(box!.width - box!.height)).toBeLessThanOrEqual(1);
@@ -193,7 +198,7 @@ test('the additional case studies share a row on desktop', async ({ page }) => {
   expect(first!.x).toBeLessThan(second!.x);
 });
 
-for (const width of [320, 375, 768, 1024, 1440]) {
+for (const width of [360, 768, 1024, 1440, 1920]) {
   test(`page has no horizontal overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');

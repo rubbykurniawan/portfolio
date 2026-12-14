@@ -57,12 +57,12 @@ test('kartu proyek memakai gaya token baru', async ({ page }) => {
 
 test('theme selector persists an explicit mode', async ({ page }) => {
   await page.goto('/');
-  const system = page.getByRole('button', { name: 'System theme' });
-  const dark = page.getByRole('button', { name: 'Dark theme' });
-  await expect(system).toHaveAttribute('aria-pressed', 'true');
-  await dark.click();
+  const cycle = page.locator('[data-theme-cycle]');
+  await expect(cycle).toHaveAccessibleName('Theme: System. Switch to Light.');
+  await cycle.click();
+  await cycle.click();
   await page.reload();
-  await expect(dark).toHaveAttribute('aria-pressed', 'true');
+  await expect(cycle).toHaveAccessibleName('Theme: Dark. Switch to System.');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
@@ -70,6 +70,8 @@ test('dark theme changes the page background', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
   const lightBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  await page.getByRole('button', { name: 'Dark theme' }).click();
+  const cycle = page.locator('[data-theme-cycle]');
+  await cycle.click();
+  await cycle.click();
   await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe(lightBg);
 });

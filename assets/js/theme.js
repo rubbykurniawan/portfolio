@@ -1,17 +1,18 @@
 const KEY = 'rk-theme';
-const choices = new Set(['system', 'light', 'dark']);
+const choices = ['light', 'dark', 'system'];
+const names = { light: 'Light', dark: 'Dark', system: 'System' };
 
 function storedPreference() {
   try {
     const stored = localStorage.getItem(KEY);
-    return choices.has(stored) ? stored : 'system';
+    return choices.includes(stored) ? stored : 'system';
   } catch {
     return 'system';
   }
 }
 
 export function initTheme() {
-  const buttons = document.querySelectorAll('[data-theme-choice]');
+  const button = document.querySelector('[data-theme-cycle]');
   const themeColors = document.querySelectorAll('[data-theme-color]');
   let preference;
 
@@ -24,22 +25,23 @@ export function initTheme() {
         ? `(prefers-color-scheme: ${mode})`
         : preference === mode ? 'all' : 'not all';
     }
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.dataset.themeChoice === preference));
+    if (button) {
+      const nextMode = choices[(choices.indexOf(preference) + 1) % choices.length];
+      const label = `Theme: ${names[preference]}. Switch to ${names[nextMode]}.`;
+      button.setAttribute('aria-label', label);
+      button.title = label;
     }
   }
 
   selectTheme(storedPreference());
 
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      selectTheme(button.dataset.themeChoice);
-      try {
-        if (preference === 'system') localStorage.removeItem(KEY);
-        else localStorage.setItem(KEY, preference);
-      } catch {
-        // Theme selection still applies when browser storage is unavailable.
-      }
-    });
-  }
+  button?.addEventListener('click', () => {
+    selectTheme(choices[(choices.indexOf(preference) + 1) % choices.length]);
+    try {
+      if (preference === 'system') localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, preference);
+    } catch {
+      // Theme selection still applies when browser storage is unavailable.
+    }
+  });
 }

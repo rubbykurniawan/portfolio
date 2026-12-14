@@ -1,89 +1,54 @@
-/**
- * motion.js — gerak ringan yang tetap aman untuk aksesibilitas.
- * initReveal   : fade-in saat elemen masuk viewport (IntersectionObserver).
- * initCounters : menghitung statistik hero.
- * initCopyEmail: menyalin alamat email ke clipboard.
- * initYear     : mengisi tahun berjalan di footer.
- */
-
-const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-export function initCounters() {
-  const counters = [...document.querySelectorAll('[data-count-to]')];
-  if (!counters.length) return;
-
-  const render = (el, value) => {
-    const suffix = el.dataset.suffix ?? '';
-    el.textContent = `${value}${suffix}`;
-  };
-
-  if (REDUCED.matches) {
-    counters.forEach((el) => render(el, Number(el.dataset.countTo)));
-    return;
-  }
-
-  const animate = (el) => {
-    const target = Number(el.dataset.countTo);
-    if (!Number.isFinite(target)) return;
-    const duration = 900;
-    const start = performance.now();
-
-    const tick = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      render(el, Math.round(target * eased));
-      if (progress < 1) requestAnimationFrame(tick);
-      else render(el, target);
-    };
-
-    requestAnimationFrame(tick);
-  };
-
-  if (!('IntersectionObserver' in window)) {
-    counters.forEach((el) => render(el, Number(el.dataset.countTo)));
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        animate(entry.target);
-        observer.unobserve(entry.target);
-      }
-    },
-    { threshold: 0.5 },
-  );
-
-  counters.forEach((el) => observer.observe(el));
+export function initReveal() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-entering');
+      observer.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('main > .section').forEach((section) => observer.observe(section));
 }
 
-export function initCopyEmail() {
-  const button = document.querySelector('#copy-email');
-  const status = document.querySelector('#copy-status');
-  if (!button) return;
+export function initContactActions() {
+  const status = document.getElementById('copy-status');
+  const copy = document.getElementById('copy-email');
+  let timer;
 
-  let timer = 0;
+  function announce(message) {
+    if (!status) return;
+    status.textContent = message;
+    clearTimeout(timer);
+    timer = setTimeout(() => { status.textContent = ''; }, 3200);
+  }
 
-  const announce = (message) => {
-    button.textContent = message;
-    if (status) status.textContent = message;
-  };
-
-  button.addEventListener('click', async () => {
-    const email = button.dataset.email;
-    if (!email) return;
-
+  copy?.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(email);
-      announce('Email copied');
+      await navigator.clipboard.writeText(copy.dataset.email);
+      announce('Email address copied.');
     } catch {
-      announce('Could not copy email');
+      announce('Could not copy the address. Use Email me to contact Rubby.');
     }
-
-    window.clearTimeout(timer);
-    timer = window.setTimeout(() => announce('Copy email'), 2000);
   });
+
+  for (const link of document.querySelectorAll('[data-cv-placeholder]')) {
+    link.addEventListener('click', async (event) => {
+      event.preventDefault();
+      try {
+        const response = await fetch(link.href, { method: 'HEAD' });
+        if (response.ok && response.headers.get('content-type')?.includes('application/pdf')) {
+          const download = document.createElement('a');
+          download.href = link.href;
+          download.download = 'Rubby-Kurniawan-CV.pdf';
+          download.click();
+          return;
+        }
+      } catch {
+        // The portfolio still offers a direct contact path when the PDF is unavailable.
+      }
+      announce('CV download is not available yet. Email Rubby to request a copy.');
+    });
+  }
 }
 
 export function initYear() {

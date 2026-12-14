@@ -1,11 +1,14 @@
 import { initTheme } from './theme.js';
 import { initNav } from './nav.js';
 import { initGallery } from './gallery.js';
-import { initCounters, initCopyEmail, initYear } from './motion.js';
+import { initExperienceDisclosures, initExperienceDurations } from './experience.js';
+import { initContactActions, initReveal, initYear } from './motion.js';
 
 initTheme();
 initNav();
 initGallery();
-initCounters();
-initCopyEmail();
+initExperienceDurations();
+initExperienceDisclosures();
+initReveal();
+initContactActions();
 initYear();

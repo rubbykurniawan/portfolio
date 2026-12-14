@@ -8,9 +8,9 @@ test('experience memuat perusahaan, periode, dan hasil', async ({ page }) => {
   expect(await first.locator('.timeline__list li').count()).toBeGreaterThanOrEqual(3);
 });
 
-test('experience memakai timeline tiga entri', async ({ page }) => {
+test('experience memakai timeline empat entri', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#experience .timeline__item')).toHaveCount(3);
+  await expect(page.locator('#experience .timeline__item')).toHaveCount(4);
 });
 
 test('teknologi dikelompokkan tanpa persentase', async ({ page }) => {
