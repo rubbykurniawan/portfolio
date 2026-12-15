@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 
 test('experience memuat perusahaan, periode, dan hasil', async ({ page }) => {
   await page.goto('/');
@@ -26,6 +27,29 @@ test('contact has no embedded form and provides a direct email link', async ({ p
   await expect(page.locator('iframe')).toHaveCount(0);
   await expect(page.locator('#contact').getByRole('link', { name: /email me/i })).toBeVisible();
   await expect(page.locator('#contact').getByRole('link', { name: /email me/i })).toHaveAttribute('href', 'mailto:rubbyk21@gmail.com');
+});
+
+test('CV links download the supplied PDF on desktop and mobile', async ({ page, request }) => {
+  const response = await request.get('/cv.pdf');
+  expect(response.ok()).toBe(true);
+  const pdf = await response.body();
+  expect(pdf.subarray(0, 5).toString('ascii')).toBe('%PDF-');
+
+  await page.goto('/');
+  for (const section of ['.site-header', '#home', '#contact']) {
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator(section).getByRole('link', { name: 'Download CV' }).click(),
+    ]);
+    expect((await readFile(await download.path())).equals(pdf)).toBe(true);
+  }
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Download CV' }).click(),
+  ]);
+  expect((await readFile(await download.path())).equals(pdf)).toBe(true);
 });
 
 test('footer memakai tahun berjalan', async ({ page }) => {

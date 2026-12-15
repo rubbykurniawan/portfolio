@@ -30,7 +30,8 @@ test('experience uses latest CV titles, employer, and dates', async ({ page }) =
   await expect(current).toContainText('PT Permodalan Nasional Madani (PNM)');
   await expect(current).toContainText('Dec 2026 — Present');
   await expect(current).toContainText('gRPC and Protocol Buffers');
-  await expect(former).toContainText('Aug 2020 — Nov 2026');
+  await expect(former.locator('time').last()).toHaveAttribute('datetime', '2026-11-30');
+  await expect(former).toContainText('Aug 2020 — 30 Nov 2026');
   await expect(former).toContainText('Midtrans');
   await expect(page.locator('#experience')).toContainText('PT Kode Karya Abadi');
   await expect(page.locator('#experience')).not.toContainText('Senior Backend Engineer');

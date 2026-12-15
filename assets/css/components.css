@@ -865,13 +865,18 @@
   pointer-events: none;
 }
 
-.case-study__metric {
+.case-study__share {
   grid-column: 1 / -1;
-  padding: var(--space-3);
-  border-inline-start: 2px solid var(--color-accent);
-  background: var(--color-surface-raised);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
   color: var(--color-text-secondary);
   font-size: 0.9375rem;
+}
+
+#inventory-transaction-engine {
+  scroll-margin-block-start: var(--space-4);
 }
 
 .project-card__cta:hover,

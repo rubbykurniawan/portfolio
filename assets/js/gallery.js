@@ -8,14 +8,17 @@ export function initGallery() {
   if (!dialog) return;
 
   const content = dialog.querySelector('.dialog__content');
-  const closeBtn = dialog.querySelector('[data-dialog-close]');
+  const inventory = document.getElementById('inventory-transaction-engine');
+  const inventoryHash = inventory ? `#${inventory.id}` : null;
   const mainImg = () => dialog.querySelector('.dialog__figure img');
   let lastTrigger = null;
+  let returnHash = null;
 
-  const openProject = (slug) => {
+  const openProject = (trigger) => {
+    const slug = trigger.dataset.projectTrigger;
     const tpl = document.querySelector(`#tpl-project-${slug}`);
     if (!tpl || !content) return;
-    lastTrigger = document.querySelector(`[data-project-trigger="${slug}"]`);
+    lastTrigger = trigger;
     content.replaceChildren(tpl.content.cloneNode(true));
     const img = mainImg();
     const firstThumb = content.querySelector('[data-gallery-thumb]');
@@ -23,16 +26,51 @@ export function initGallery() {
       img.src = firstThumb.getAttribute('data-src') ?? '';
       img.alt = firstThumb.getAttribute('data-alt') ?? '';
     }
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
   };
 
-  dialog.addEventListener('close', () => lastTrigger?.focus());
+  function syncInventoryLink() {
+    if (inventory && location.hash === inventoryHash && !dialog.open) {
+      returnHash = '#projects';
+      inventory.scrollIntoView({ block: 'start', behavior: 'instant' });
+      openProject(inventory);
+    } else if (dialog.open && returnHash !== null && location.hash !== inventoryHash) {
+      returnHash = null;
+      lastTrigger = null;
+      dialog.close();
+    }
+  }
+
+  dialog.addEventListener('close', () => {
+    if (returnHash !== null && location.hash === inventoryHash) {
+      history.replaceState(history.state, '', location.pathname + location.search + returnHash);
+    }
+    returnHash = null;
+    lastTrigger?.focus({ preventScroll: true });
+  });
+
+  dialog.addEventListener('click', async (event) => {
+    if (!event.target.closest('[data-copy-case-study]')) return;
+    const status = content.querySelector('[data-share-status]');
+    try {
+      await navigator.clipboard.writeText(location.href);
+      status.textContent = 'Case study link copied.';
+    } catch {
+      status.textContent = 'Copy the link from your browser’s address bar.';
+    }
+  });
+
+  window.addEventListener('hashchange', syncInventoryLink);
 
   document.addEventListener('click', (event) => {
     const trigger = event.target.closest('[data-project-trigger]');
     if (trigger) {
       event.preventDefault();
-      openProject(trigger.getAttribute('data-project-trigger'));
+      if (trigger === inventory && location.hash !== inventoryHash) {
+        returnHash = location.hash;
+        history.replaceState(history.state, '', inventoryHash);
+      }
+      openProject(trigger);
       return;
     }
     if (dialog.open && event.target === dialog) {
@@ -57,5 +95,5 @@ export function initGallery() {
     });
   });
 
-  void closeBtn;
+  syncInventoryLink();
 }

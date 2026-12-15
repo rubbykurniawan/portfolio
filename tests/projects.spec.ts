@@ -19,9 +19,23 @@ test('dialog bisa ditutup dengan Esc dan mengembalikan fokus', async ({ page }) 
   await page.goto('/');
   const trigger = page.locator('[data-project-trigger]').first();
   await trigger.click();
+  await expect(page).toHaveURL(/#inventory-transaction-engine$/);
   await page.keyboard.press('Escape');
   await expect(page.locator('#project-dialog')).not.toBeVisible();
   await expect(trigger).toBeFocused();
+  await expect(page).not.toHaveURL(/#inventory-transaction-engine$/);
+});
+
+test('a shared Inventory URL opens the case study and closes back to Projects', async ({ page }) => {
+  await page.goto('/#inventory-transaction-engine');
+  const dialog = page.getByRole('dialog', { name: 'Inventory Transaction Engine' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText(/\[PLACEHOLDER/i)).toHaveCount(0);
+  await expect(dialog.getByRole('button', { name: 'Copy case study link' })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Close project details' }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(page).toHaveURL(/#projects$/);
+  await expect(page.locator('#inventory-transaction-engine')).toBeFocused();
 });
 
 test('dialog detail memakai layout ringkas dua kolom pada layar lebar', async ({ page }) => {

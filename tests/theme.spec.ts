@@ -75,7 +75,7 @@ test('System dan pilihan manual menghasilkan palet yang sama untuk mode yang sam
   await page.emulateMedia({ colorScheme: 'light' });
   await expect.poll(themeSnapshot).toEqual(systemDark);
   await cycle.click();
-  await expect.poll(themeSnapshot).not.toEqual(systemDark);
+  await expect.poll(async () => (await themeSnapshot()).background).not.toBe(systemDark.background);
   const systemLight = await themeSnapshot();
   await cycle.click();
   await expect.poll(themeSnapshot).toEqual(systemLight);

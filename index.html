@@ -63,7 +63,7 @@
           <li><a class="nav__link" href="#experience">Experience</a></li>
           <li><a class="nav__link" href="#about">About</a></li>
           <li><a class="nav__link nav__link--contact" href="#contact">Contact</a></li>
-          <li class="nav__mobile-cv"><a class="btn btn--primary" href="/cv.pdf" download data-cv-placeholder>Download CV</a></li>
+          <li class="nav__mobile-cv"><a class="btn btn--primary" href="/cv.pdf" download="Rubby-Kurniawan-CV.pdf">Download CV</a></li>
         </ul>
       </nav>
       <div class="header-actions">
@@ -84,7 +84,7 @@
               <path d="M20.5 15.2A8.8 8.8 0 0 1 8.8 3.5 8.8 8.8 0 1 0 20.5 15.2Z"/>
             </svg>
         </button>
-        <a class="btn btn--primary header-cv" href="/cv.pdf" download data-cv-placeholder>Download CV</a>
+        <a class="btn btn--primary header-cv" href="/cv.pdf" download="Rubby-Kurniawan-CV.pdf">Download CV</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
           <span aria-hidden="true"></span><span aria-hidden="true"></span>
         </button>
@@ -106,7 +106,7 @@
           <div class="hero__actions">
             <a class="btn btn--primary" href="#projects">View projects</a>
             <a class="btn btn--ghost" href="#contact">Get in touch</a>
-            <a class="btn btn--text" href="/cv.pdf" download data-cv-placeholder>Download CV</a>
+            <a class="btn btn--text" href="/cv.pdf" download="Rubby-Kurniawan-CV.pdf">Download CV</a>
           </div>
         </div>
         <figure class="hero__media">
@@ -129,7 +129,7 @@
         <header class="section__head">
           <h2 class="section__title">Selected backend projects</h2>
         </header>
-        <button class="project-card project-card--button project-card--lead" type="button" data-project-trigger="stock" aria-haspopup="dialog">
+        <button class="project-card project-card--button project-card--lead" id="inventory-transaction-engine" type="button" data-project-trigger="stock" aria-haspopup="dialog">
           <span class="project-card__intro">
             <span class="project-card__meta">Featured case study at aha.id</span>
             <span class="project-card__title">Inventory Transaction Engine</span>
@@ -241,7 +241,7 @@
     </section>
 
     <section id="experience" class="section">
-      <!-- TODO(Rubby): Verify the exact start and end dates for the roles below. -->
+      <!-- TODO(Rubby): Verify the exact dates for roles that still use month-only dates. -->
       <div class="container">
         <header class="section__head">
           <h2 class="section__title">Professional experience</h2>
@@ -266,7 +266,7 @@
               <h3 class="timeline__role">Backend Developer</h3>
               <p class="timeline__company">PT Asia Hakarya Abadi Indonesia (aha.id)</p>
               <p class="timeline__domain">Retail &amp; Logistics SaaS</p>
-              <p class="timeline__meta"><time datetime="2020-08">Aug 2020</time> — <time datetime="2026-11">Nov 2026</time></p>
+              <p class="timeline__meta"><time datetime="2020-08">Aug 2020</time> — <time datetime="2026-11-30">30 Nov 2026</time></p>
             </div>
             <ul class="timeline__list" role="list">
               <li><strong>50+ REST API endpoints</strong> Designed and optimized APIs in Go and Ruby on Rails. Migrated Rails functionality to Go and verified business rules with automated tests.</li>
@@ -381,14 +381,13 @@
             <h2 class="section__title">Open to remote roles and relocation to Europe.</h2>
             <p class="section__lead">Let's talk about what your team is building.</p>
             <p class="contact-panel__meta">Indonesia (UTC+7)</p>
-            <p class="contact-panel__meta">[PLACEHOLDER: work authorization / visa status]</p>
           </div>
           <div class="contact-panel__actions">
             <a class="btn btn--primary" href="mailto:rubbyk21@gmail.com"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
             <a class="btn btn--ghost" href="https://www.linkedin.com/in/rubby-kurniawan-85b739155" rel="me"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v11m0-16v1m5 4v11m0-6a4 4 0 0 1 8 0v6"/></svg>LinkedIn</a>
             <a class="btn btn--ghost" href="https://github.com/rubbykurniawan" rel="me"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 4v-3a3 3 0 0 0-1-2c3-.3 6-1.4 6-6a4.5 4.5 0 0 0-1-3 4 4 0 0 0 0-3s-1-.3-3 1a11 11 0 0 0-6 0C8 4 7 4 7 4a4 4 0 0 0 0 3 4.5 4.5 0 0 0-1 3c0 4.6 3 5.7 6 6a3 3 0 0 0-1 2v3"/></svg>GitHub</a>
             <button class="btn btn--ghost" id="copy-email" type="button" data-email="rubbyk21@gmail.com"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy email</span></button>
-            <a class="btn btn--ghost" href="/cv.pdf" download data-cv-placeholder><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Download CV</a>
+            <a class="btn btn--ghost" href="/cv.pdf" download="Rubby-Kurniawan-CV.pdf"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Download CV</a>
           </div>
         </div>
       </div>
@@ -399,9 +398,12 @@
       <p class="dialog__meta">Stock movements · Cost of goods sold</p>
       <section class="case-study__section"><h3>Problem</h3><p>Inventory operations need to keep stock movements, balances, and costing consistent across 15 transaction types.</p></section>
       <section class="case-study__section"><h3>My contribution</h3><p>I designed and maintained the inventory transaction engine.</p></section>
-      <section class="case-study__section"><h3>Approach</h3><p>The engine applies the rules for each transaction type to stock tracking, cost of goods sold (COGS), and pricing-related processing.</p></section>
+      <section class="case-study__section"><h3>Approach</h3><p>I used the transaction type to determine which calculations run. That lets each operation apply its own rules while keeping stock movements, balances, and cost of goods sold (COGS) aligned. Where an operation also affects pricing, the engine applies the relevant pricing rules as part of the same workflow.</p></section>
       <section class="case-study__section"><h3>Outcome</h3><p>The engine supports automated pricing-related calculations alongside inventory tracking while maintaining transaction consistency.</p></section>
-      <p class="case-study__metric">[PLACEHOLDER: metric for inventory query time before and after optimization]</p>
+      <div class="case-study__share">
+        <button class="btn btn--ghost" type="button" data-copy-case-study>Copy case study link</button>
+        <span role="status" aria-live="polite" data-share-status></span>
+      </div>
     </template>
     <template id="tpl-project-routes">
       <h2 id="project-dialog-title" class="dialog__title">Automatic Route Assignment (ARA)</h2>
@@ -410,7 +412,6 @@
       <section class="case-study__section"><h3>My contribution</h3><p>I developed the logic that assigns orders to delivery routes.</p></section>
       <section class="case-study__section"><h3>Approach</h3><p>The logic matches coordinates against geofences and checks product volumes against vehicle capacity.</p></section>
       <section class="case-study__section"><h3>Outcome</h3><p>The module automates delivery scheduling and helps reduce overload risk by accounting for vehicle capacity before assigning orders.</p></section>
-      <p class="case-study__metric">[PLACEHOLDER: metric for deliveries assigned automatically per day]</p>
     </template>
     <template id="tpl-project-pricing">
       <h2 id="project-dialog-title" class="dialog__title">Pricing &amp; Margin Management</h2>
@@ -419,7 +420,6 @@
       <section class="case-study__section"><h3>My contribution</h3><p>I implemented pricing and margin calculations and the submission and approval workflows.</p></section>
       <section class="case-study__section"><h3>Approach</h3><p>I connected calculation results and workflow statuses to the mobile application.</p></section>
       <section class="case-study__section"><h3>Outcome</h3><p>The mobile workflow shows the calculated results alongside submission and approval status.</p></section>
-      <p class="case-study__metric">[PLACEHOLDER: metric for pricing approval turnaround before and after rollout]</p>
     </template>
     <template id="tpl-project-reporting">
       <h2 id="project-dialog-title" class="dialog__title">Transaction Analytics</h2>
@@ -428,7 +428,6 @@
       <section class="case-study__section"><h3>My contribution</h3><p>I developed SQL aggregation queries for transaction and marketing data.</p></section>
       <section class="case-study__section"><h3>Approach</h3><p>I expressed domain-specific calculations as query logic based on the reporting requirements.</p></section>
       <section class="case-study__section"><h3>Outcome</h3><p>The queries produce aggregates that follow the documented calculation rules.</p></section>
-      <p class="case-study__metric">[PLACEHOLDER: metric for report query time before and after optimization]</p>
     </template>
     <dialog id="project-dialog" class="dialog" aria-labelledby="project-dialog-title">
       <div class="dialog__panel">

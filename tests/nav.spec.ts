@@ -71,6 +71,8 @@ test('Experience anchor clears the sticky header at each navigation breakpoint',
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const width of [360, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
     await page.goto('/#experience');
     const heading = page.getByRole('heading', { name: 'Professional experience' });
     const header = page.locator('.site-header');
