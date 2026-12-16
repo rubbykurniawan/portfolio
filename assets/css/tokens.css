@@ -36,11 +36,11 @@
 :root {
   color-scheme: light dark;
 
-  --color-bg: light-dark(#f7f8fa, #101522);
-  --color-surface: light-dark(#ffffff, #182237);
-  --color-surface-2: light-dark(#edf0f5, #222e45);
+  --color-bg: light-dark(#f7f8fa, #11131b);
+  --color-surface: light-dark(#ffffff, #191b23);
+  --color-surface-2: light-dark(#edf0f5, #282a32);
   --color-surface-hover: light-dark(#e2e7f0, #2e3e59);
-  --color-border: light-dark(#dce2ea, #33415a);
+  --color-border: light-dark(#dce2ea, #3d4251);
   --color-border-control: light-dark(#6c788c, #8292ad);
   --color-text: light-dark(#161f30, #eff3fb);
   --color-muted: light-dark(#48556a, #b1bdd1);
@@ -58,12 +58,12 @@
   --color-availability: light-dark(#176343, #81d5a8);
   --color-availability-bg: light-dark(#e8f5ed, #19352d);
 
-  --color-feature-bg: #142448;
-  --color-feature-end: #233b79;
-  --color-feature-text: #f4f7ff;
-  --color-feature-muted: #d3def6;
-  --color-feature-border: #8499c7;
-  --color-feature-surface: #2a417a;
+  --color-feature-bg: light-dark(#ffffff, #191b23);
+  --color-feature-end: var(--color-feature-bg);
+  --color-feature-text: var(--color-text-primary);
+  --color-feature-muted: var(--color-text-secondary);
+  --color-feature-border: light-dark(#6e7990, #828da3);
+  --color-feature-surface: light-dark(#edf0f7, #282a32);
 
   --shadow-card: 0 1px 3px light-dark(rgb(23 29 46 / 0.06), rgb(0 0 0 / 0.35)),
     0 6px 18px light-dark(rgb(23 29 46 / 0.06), rgb(0 0 0 / 0.24));

@@ -61,6 +61,7 @@
         <ul class="nav__list">
           <li><a class="nav__link" href="#projects">Projects</a></li>
           <li><a class="nav__link" href="#experience">Experience</a></li>
+          <li><a class="nav__link" href="#skills">Skills</a></li>
           <li><a class="nav__link" href="#about">About</a></li>
           <li><a class="nav__link nav__link--contact" href="#contact">Contact</a></li>
           <li class="nav__mobile-cv"><a class="btn btn--primary" href="/cv.pdf" download="Rubby-Kurniawan-CV.pdf">Download CV</a></li>
@@ -84,7 +85,7 @@
               <path d="M20.5 15.2A8.8 8.8 0 0 1 8.8 3.5 8.8 8.8 0 1 0 20.5 15.2Z"/>
             </svg>
         </button>
-        <a class="btn btn--primary header-cv" href="/cv.pdf" download="Rubby-Kurniawan-CV.pdf">Download CV</a>
+        <button class="btn btn--ghost header-cv" type="button" data-open-cv aria-haspopup="dialog">CV summary</button>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
           <span aria-hidden="true"></span><span aria-hidden="true"></span>
         </button>
@@ -101,12 +102,13 @@
           <h1 class="hero__title">Backend engineer for reliable transactions.</h1>
           <p class="hero__lead">I build collateral management services at PNM. Previously, I built production APIs for retail and logistics.</p>
           <ul class="tech-line" aria-label="Core technologies">
-            <li>Go</li><li>Ruby on Rails</li><li>PostgreSQL</li><li>gRPC</li><li>Redis</li>
+            <li>Go</li><li>Ruby on Rails</li><li>PostgreSQL</li><li>gRPC &amp; Protobuf</li><li>Redis</li>
           </ul>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#projects">View projects</a>
             <a class="btn btn--ghost" href="#contact">Get in touch</a>
             <a class="btn btn--text" href="/cv.pdf" download="Rubby-Kurniawan-CV.pdf">Download CV</a>
+            <button class="btn btn--text hero__cv-summary" type="button" data-open-cv aria-haspopup="dialog">CV summary</button>
           </div>
         </div>
         <figure class="hero__media">
@@ -115,6 +117,7 @@
             <source type="image/webp" srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w" sizes="(min-width: 768px) 300px, 80px">
             <img class="hero__portrait" src="assets/img/profile-720.jpg" srcset="assets/img/profile-480.webp 480w, assets/img/profile-720.webp 720w, assets/img/profile-960.webp 960w" width="960" height="1200" alt="Portrait of Rubby Kurniawan" loading="eager" fetchpriority="high" decoding="async">
           </picture>
+          <figcaption class="hero__portrait-caption"><span>Indonesia (UTC+7)</span><span>B.Eng. Informatics</span></figcaption>
         </figure>
         <dl class="hero__stats" aria-label="Professional scope">
           <div class="stat"><dt class="stat__label">Professional experience</dt><dd class="stat__value">6+ years</dd></div>
@@ -140,24 +143,24 @@
               <span>Supported automated pricing calculations.</span>
             </span>
           </span>
+          <span class="project-card__cta">Read case study <span aria-hidden="true">→</span></span>
           <span class="inventory-flow">
             <span class="inventory-flow__metric"><strong>15</strong> transaction types</span>
-            <span class="sr-only">Flow: stock movements, stock balances, then cost of goods sold.</span>
-            <svg class="inventory-flow__steps" viewBox="0 0 360 78" aria-hidden="true">
+            <span class="sr-only">Flow: stock movements, stock balances, then cost of goods sold and pricing.</span>
+            <svg class="inventory-flow__steps" viewBox="0 0 270 168" aria-hidden="true">
               <g class="inventory-flow__nodes">
-                <rect x="1" y="10" width="104" height="58" rx="8"/>
-                <rect x="128" y="10" width="104" height="58" rx="8"/>
-                <rect x="255" y="10" width="104" height="58" rx="8"/>
+                <rect x="1" y="1" width="268" height="42" rx="8"/>
+                <rect x="1" y="63" width="268" height="42" rx="8"/>
+                <rect x="1" y="125" width="268" height="42" rx="8"/>
               </g>
-              <path class="inventory-flow__edges" d="M107 39h17m-5-5 5 5-5 5m115-5h17m-5-5 5 5-5 5"/>
+              <path class="inventory-flow__edges" d="M135 46v13m-4-4 4 4 4-4m-4 53v13m-4-4 4 4 4-4"/>
               <g class="inventory-flow__labels" text-anchor="middle">
-                <text x="53" y="35">Stock</text><text x="53" y="54">movements</text>
-                <text x="180" y="35">Stock</text><text x="180" y="54">balances</text>
-                <text x="307" y="44">COGS</text>
+                <text x="135" y="28">Stock movements</text>
+                <text x="135" y="90">Stock balances</text>
+                <text x="135" y="152">COGS &amp; pricing</text>
               </g>
             </svg>
           </span>
-          <span class="project-card__cta">Read case study <span aria-hidden="true">→</span></span>
         </button>
         <h3 class="projects__subheading">More projects</h3>
         <div class="projects-grid projects-grid--more">
@@ -191,51 +194,6 @@
             </span>
             <span class="project-card__cta">Read project details <span aria-hidden="true">→</span></span>
           </button>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="section">
-      <div class="container">
-        <header class="section__head">
-          <h2 class="section__title">How I work</h2>
-        </header>
-        <div class="principles" id="expertise">
-          <article class="principle">
-            <svg class="principle__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 21a8 8 0 0 0-16 0"/>
-              <circle cx="10" cy="8" r="5"/>
-              <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>
-            </svg>
-            <h3>Cross-team collaboration</h3>
-            <p>Translate operational requirements with product, business, frontend, and mobile teams.</p>
-          </article>
-          <article class="principle">
-            <svg class="principle__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 20v-9"/>
-              <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"/>
-              <path d="M14.12 3.88 16 2"/>
-              <path d="M21 21a4 4 0 0 0-3.81-4"/>
-              <path d="M21 5a4 4 0 0 1-3.55 3.97"/>
-              <path d="M22 13h-4"/>
-              <path d="M3 21a4 4 0 0 1 3.81-4"/>
-              <path d="M3 5a4 4 0 0 0 3.55 3.97"/>
-              <path d="M6 13H2"/>
-              <path d="m8 2 1.88 1.88"/>
-              <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"/>
-            </svg>
-            <h3>Production debugging</h3>
-            <p>Trace slow queries and locking across application and database layers.</p>
-          </article>
-          <article class="principle">
-            <svg class="principle__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <ellipse cx="12" cy="5" rx="9" ry="3"/>
-              <path d="M3 5v14a9 3 0 0 0 18 0V5"/>
-              <path d="M3 12a9 3 0 0 0 18 0"/>
-            </svg>
-            <h3>Data consistency</h3>
-            <p>Design transaction workflows that keep stock and costing aligned.</p>
-          </article>
         </div>
       </div>
     </section>
@@ -355,6 +313,51 @@
       </div>
     </section>
 
+    <section id="about" class="section">
+      <div class="container">
+        <header class="section__head">
+          <h2 class="section__title">How I work</h2>
+        </header>
+        <div class="principles" id="expertise">
+          <article class="principle">
+            <svg class="principle__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 21a8 8 0 0 0-16 0"/>
+              <circle cx="10" cy="8" r="5"/>
+              <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>
+            </svg>
+            <h3>Cross-team collaboration</h3>
+            <p>Translate operational requirements with product, business, frontend, and mobile teams.</p>
+          </article>
+          <article class="principle">
+            <svg class="principle__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20v-9"/>
+              <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"/>
+              <path d="M14.12 3.88 16 2"/>
+              <path d="M21 21a4 4 0 0 0-3.81-4"/>
+              <path d="M21 5a4 4 0 0 1-3.55 3.97"/>
+              <path d="M22 13h-4"/>
+              <path d="M3 21a4 4 0 0 1 3.81-4"/>
+              <path d="M3 5a4 4 0 0 0 3.55 3.97"/>
+              <path d="M6 13H2"/>
+              <path d="m8 2 1.88 1.88"/>
+              <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"/>
+            </svg>
+            <h3>Production debugging</h3>
+            <p>Trace slow queries and locking across application and database layers.</p>
+          </article>
+          <article class="principle">
+            <svg class="principle__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/>
+              <path d="M3 5v14a9 3 0 0 0 18 0V5"/>
+              <path d="M3 12a9 3 0 0 0 18 0"/>
+            </svg>
+            <h3>Data consistency</h3>
+            <p>Design transaction workflows that keep stock and costing aligned.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="education" class="section section--surface">
       <div class="container">
         <header class="section__head">
@@ -433,6 +436,24 @@
       <div class="dialog__panel">
         <button type="button" class="dialog__close" data-dialog-close aria-label="Close project details">&times;</button>
         <div class="dialog__content"></div>
+      </div>
+    </dialog>
+    <dialog class="dialog cv-dialog" id="cv-summary" aria-labelledby="cv-summary-title">
+      <div class="dialog__panel">
+        <form method="dialog">
+          <button class="dialog__close" type="submit" aria-label="Close CV summary" autofocus>&times;</button>
+        </form>
+        <h2 class="dialog__title" id="cv-summary-title">Rubby Kurniawan</h2>
+        <p class="dialog__meta">Backend Engineer</p>
+        <p>I build Go services for collateral management at PNM and have 6+ years of backend experience across production APIs, inventory systems, and PostgreSQL.</p>
+        <dl class="cv-summary__facts">
+          <div><dt>Availability</dt><dd>Remote work and relocation in Europe</dd></div>
+          <div><dt>Core stack</dt><dd>Go, Ruby on Rails, PostgreSQL, gRPC</dd></div>
+        </dl>
+        <div class="cv-summary__actions">
+          <a class="btn btn--primary" href="/cv.pdf" download="Rubby-Kurniawan-CV.pdf">Download CV</a>
+          <a class="btn btn--ghost" href="mailto:rubbyk21@gmail.com">Email me</a>
+        </div>
       </div>
     </dialog>
   </main>

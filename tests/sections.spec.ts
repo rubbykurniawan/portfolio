@@ -36,12 +36,19 @@ test('CV links download the supplied PDF on desktop and mobile', async ({ page, 
   expect(pdf.subarray(0, 5).toString('ascii')).toBe('%PDF-');
 
   await page.goto('/');
-  for (const section of ['.site-header', '#home', '#contact']) {
+  const cvSummary = page.locator('.site-header').getByRole('button', { name: 'CV summary' });
+  await cvSummary.press('Enter');
+  await expect(page.locator('#cv-summary')).toBeVisible();
+  for (const section of ['#cv-summary', '#home', '#contact']) {
     const [download] = await Promise.all([
       page.waitForEvent('download'),
       page.locator(section).getByRole('link', { name: 'Download CV' }).click(),
     ]);
     expect((await readFile(await download.path())).equals(pdf)).toBe(true);
+    if (section === '#cv-summary') {
+      await page.keyboard.press('Escape');
+      await expect(cvSummary).toBeFocused();
+    }
   }
   await page.setViewportSize({ width: 360, height: 740 });
   await page.getByRole('button', { name: 'Open menu' }).click();
@@ -50,6 +57,16 @@ test('CV links download the supplied PDF on desktop and mobile', async ({ page, 
     page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Download CV' }).click(),
   ]);
   expect((await readFile(await download.path())).equals(pdf)).toBe(true);
+  await page.keyboard.press('Escape');
+  for (const width of [360, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const summaryButton = page.getByRole('button', { name: 'CV summary', exact: true });
+    await expect(summaryButton).toHaveCount(1);
+    await summaryButton.press('Enter');
+    await expect(page.locator('#cv-summary')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(summaryButton).toBeFocused();
+  }
 });
 
 test('footer memakai tahun berjalan', async ({ page }) => {

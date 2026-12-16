@@ -64,7 +64,7 @@ test('Contact tidak tetap aktif setelah kembali ke Technical Skills', async ({ p
   const contact = page.locator('.nav__link[href="#contact"]');
   await expect(contact).toHaveAttribute('aria-current', 'location');
   await page.locator('#skills').scrollIntoViewIfNeeded();
-  await expect(page.locator('.nav__link[aria-current="location"]')).toHaveCount(0);
+  await expect(page.locator('.nav__link[href="#skills"]')).toHaveAttribute('aria-current', 'location');
 });
 
 test('Experience anchor clears the sticky header at each navigation breakpoint', async ({ page }) => {

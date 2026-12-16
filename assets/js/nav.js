@@ -12,7 +12,7 @@ export function initNav() {
   const links = [...document.querySelectorAll('.nav__link')];
   if (!toggle || !sheet || !scrim || !header || !actions) return;
 
-  const mobile = window.matchMedia('(max-width: 767px)');
+  const mobile = window.matchMedia('(max-width: 899px)');
   let open = false;
 
   function focusables() {

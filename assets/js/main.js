@@ -12,3 +12,13 @@ initExperienceDisclosures();
 initReveal();
 initContactActions();
 initYear();
+
+const cvSummary = document.getElementById('cv-summary');
+let cvTrigger;
+for (const button of document.querySelectorAll('[data-open-cv]')) {
+  button.addEventListener('click', () => {
+    cvTrigger = button;
+    cvSummary.showModal();
+  });
+}
+cvSummary?.addEventListener('close', () => cvTrigger?.focus());
