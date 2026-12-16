@@ -48,6 +48,7 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/chatbot.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -467,6 +468,39 @@
       </ul>
     </div>
   </footer>
+  <button class="chat-launcher" id="open-portfolio-chat" type="button" aria-haspopup="dialog" aria-controls="portfolio-chat" hidden>
+    <span class="chat-launcher__icon" aria-hidden="true"></span>
+    Ask about Rubby
+  </button>
+  <dialog class="chat-panel" id="portfolio-chat" aria-labelledby="portfolio-chat-title">
+    <header class="chat-panel__header">
+      <span class="chat-panel__mark" aria-hidden="true">RK</span>
+      <div>
+        <h2 id="portfolio-chat-title">Portfolio assistant</h2>
+        <p>Portfolio, hiring, and backend project advice</p>
+      </div>
+      <form method="dialog">
+        <button class="chat-panel__close" type="submit" aria-label="Close portfolio assistant" autofocus>&times;</button>
+      </form>
+    </header>
+    <div class="chat-panel__body">
+      <div class="chat-log" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></div>
+      <div class="chat-prompts" role="group" aria-label="Suggested questions">
+        <button type="button" data-chat-topic="projects">View projects</button>
+        <button type="button" data-chat-topic="experience">Current role</button>
+        <button type="button" data-chat-topic="cv">Download CV</button>
+        <button type="button" data-chat-topic="contact">Get in touch</button>
+        <button type="button" data-chat-topic="consult">Plan a backend project</button>
+      </div>
+    </div>
+    <p class="chat-status" role="status"></p>
+    <p class="chat-note" id="chat-note">AI answers use Groq. Avoid sharing confidential information.</p>
+    <form class="chat-composer" aria-describedby="chat-note">
+      <label class="sr-only" for="portfolio-question">Your question</label>
+      <input id="portfolio-question" name="question" type="text" autocomplete="off" maxlength="800" placeholder="Type your question…" required>
+      <button class="btn btn--primary" type="submit">Send</button>
+    </form>
+  </dialog>
   <p class="feedback-toast" id="copy-status" role="status" aria-live="polite"></p>
   <script type="module" src="assets/js/main.js"></script>
 </body>

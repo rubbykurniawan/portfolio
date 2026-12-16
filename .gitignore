@@ -6,3 +6,8 @@ playwright-report/
 .DS_Store
 *.log
 dev-server.log
+
+dist/
+.env
+.env.*
+.netlify/
